@@ -2,160 +2,179 @@
 
 /* eslint-disable @next/next/no-html-link-for-pages -- Native home navigation avoids Vinext's production RSC prefetch failure. */
 
-import { useEffect, useRef, useState, type MouseEvent } from "react";
+import { ActionArrow } from "./ActionArrow";
+import { useEffect, useLayoutEffect, useRef, useState, type MouseEvent } from "react";
 import { usePathname } from "next/navigation";
-import { Briefcase } from "@phosphor-icons/react/dist/csr/Briefcase";
-import { InstagramLogo } from "@phosphor-icons/react/dist/csr/InstagramLogo";
-import { XLogo } from "@phosphor-icons/react/dist/csr/XLogo";
-import { YoutubeLogo } from "@phosphor-icons/react/dist/csr/YoutubeLogo";
-import { BookingTrigger, useBookingAvailability } from "./BookingExperience";
+import { Briefcase, InstagramLogo, LinkedinLogo, XLogo, YoutubeLogo } from "./UiIcons";
+import { BookingTrigger, useBookingAvailability, useBookingAvailabilityStatus } from "./BookingExperience";
 import { ThemeToggle } from "./ThemeToggle";
+import { getDocumentScrollTop } from "./document-scroll-lock";
 
 const links = [
   { href: "/work", label: "Work" },
+  { href: "/services", label: "Services" },
+  { href: "/pricing", label: "Pricing" },
   { href: "/#about", label: "About" },
-  { href: "/#services", label: "What I do" },
-  { href: "/#youtube", label: "YouTube" },
+  { href: "/#contact", label: "Contact" },
 ];
 
-const mobileLinks = [...links, { href: "/#contact", label: "Connect" }];
+const mobileLinks = links;
 const homepageSectionTargets = new Map([
   ["#work", "#work"],
   ["#about", "#about"],
-  ["#services", "#services"],
-  ["#what-i-do", "#services"],
   ["#youtube", "#youtube"],
   ["#contact", "#contact"],
 ]);
+// The 20px glass blur can sample the marquee before it reaches the visible bar.
+const CLIENT_LOGO_GLASS_MARGIN = 60;
 
 const mobileSocials = [
   { href: "https://www.instagram.com/sarthak.eai", label: "Instagram", icon: InstagramLogo },
   { href: "https://x.com/sarthakeai", label: "X", icon: XLogo },
   { href: "https://www.youtube.com/@sarthakeai", label: "YouTube", icon: YoutubeLogo },
+  { href: "https://www.linkedin.com/in/sarthakeai", label: "LinkedIn", icon: LinkedinLogo },
   { href: "https://www.upwork.com/freelancers/~01a047caaf8c8ed5b6", label: "Upwork", icon: Briefcase },
 ];
-
-const delhiTimeFormatter = new Intl.DateTimeFormat("en-GB", {
-  timeZone: "Asia/Kolkata",
-  hour: "2-digit",
-  minute: "2-digit",
-  second: "2-digit",
-  hour12: false,
-});
 
 export function SiteHeader() {
   const pathname = usePathname();
   const [menuOpen, setMenuOpen] = useState(false);
+  const [menuPresent, setMenuPresent] = useState(false);
   const [selectedHref, setSelectedHref] = useState<string | null>(null);
   const [pendingMobileNavigation, setPendingMobileNavigation] = useState<{ hash: string; reducedMotion: boolean } | null>(null);
   const [scrolled, setScrolled] = useState(false);
   const [pastTimeline, setPastTimeline] = useState(false);
+  const [activeHash, setActiveHash] = useState("");
   const [isMobile, setIsMobile] = useState(false);
   const headerRef = useRef<HTMLElement>(null);
   const navRef = useRef<HTMLElement>(null);
   const menuButtonRef = useRef<HTMLButtonElement>(null);
-  const desktopLocationRef = useRef<HTMLDivElement>(null);
-  const desktopTimeRef = useRef<HTMLTimeElement>(null);
-  const mobileLocationRef = useRef<HTMLDivElement>(null);
-  const mobileTimeRef = useRef<HTMLTimeElement>(null);
   const closeTimerRef = useRef<number | null>(null);
   const scrollTimerRef = useRef<number | null>(null);
   const navigationFrameRef = useRef<number | null>(null);
   const availabilityLabel = useBookingAvailability();
+  const availabilityStatus = useBookingAvailabilityStatus();
 
   useEffect(() => {
-    const updateClock = () => {
-      const time = delhiTimeFormatter.format(new Date());
-      if (desktopTimeRef.current) desktopTimeRef.current.textContent = time;
-      if (mobileTimeRef.current) mobileTimeRef.current.textContent = time;
-      desktopLocationRef.current?.setAttribute("aria-label", `New Delhi local time ${time}`);
-      mobileLocationRef.current?.setAttribute("aria-label", `New Delhi local time ${time}`);
+    // Browser scroll restoration and the startup top reset can disagree during
+    // reload. Those initial corrections must not slide the bar across the page.
+    const events = ["pointerdown", "touchstart", "wheel", "keydown"] as const;
+    const enableScrollMotion = () => {
+      headerRef.current?.setAttribute("data-scroll-interacted", "true");
+      events.forEach(event => window.removeEventListener(event, enableScrollMotion));
     };
-    updateClock();
-    const interval = window.setInterval(updateClock, 1000);
-    return () => window.clearInterval(interval);
+    events.forEach(event => window.addEventListener(event, enableScrollMotion, { passive: true }));
+    return () => events.forEach(event => window.removeEventListener(event, enableScrollMotion));
   }, []);
+
+  useEffect(() => {
+    const syncHash = () => setActiveHash(window.location.hash);
+    syncHash();
+    window.addEventListener("hashchange", syncHash);
+    window.addEventListener("popstate", syncHash);
+    return () => {
+      window.removeEventListener("hashchange", syncHash);
+      window.removeEventListener("popstate", syncHash);
+    };
+  }, [pathname]);
+
+  const isCurrentLink = (href: string) => href === "/work"
+    ? pathname === "/work" || pathname.startsWith("/work/")
+    : href === "/services"
+      ? pathname === "/services" || pathname.startsWith("/services/")
+      : href === "/pricing"
+        ? pathname === "/pricing" || pathname.startsWith("/pricing/")
+        : pathname === "/" && activeHash === href.slice(1);
 
   useEffect(() => {
     const media = window.matchMedia("(max-width: 50rem)");
     const sync = () => {
       setIsMobile(media.matches);
-      if (!media.matches) setMenuOpen(false);
+      if (!media.matches) {
+        setMenuOpen(false);
+        setMenuPresent(false);
+      }
     };
     sync();
     media.addEventListener("change", sync);
     return () => media.removeEventListener("change", sync);
   }, []);
 
-  useEffect(() => {
-    const mobileMedia = window.matchMedia("(max-width: 50rem)");
-    const timeline = pathname === "/" ? document.querySelector<HTMLElement>(".hero-timeline") : null;
-    const hero = timeline?.closest<HTMLElement>(".hero") ?? null;
-    let frame = 0;
-    let timelineBoundary = Number.POSITIVE_INFINITY;
-    let timelinePassed = false;
+  useLayoutEffect(() => {
+    if (pathname !== "/") return;
+    const header = headerRef.current;
+    const strip = document.querySelector(".client-strip");
+    if (!header || !strip) return;
 
-    const updateScrollState = () => {
-      const scrollTop = window.scrollY;
-      setScrolled(scrollTop > 20);
-
-      if (!mobileMedia.matches || !timeline) {
-        timelinePassed = false;
-        setPastTimeline(false);
+    const desktop = window.matchMedia("(min-width: 50.0625rem)");
+    let observer: IntersectionObserver | null = null;
+    const updateBand = () => {
+      observer?.disconnect();
+      observer = null;
+      if (!desktop.matches) {
+        header.removeAttribute("data-over-client-logos");
         return;
       }
-
-      // The timeline is no longer visible once its lower edge has passed
-      // behind the fixed mobile header. A small hysteresis prevents touch
-      // scrolling from toggling the header repeatedly on the same pixel.
-      const hysteresis = 4;
-      const nextTimelinePassed = timelinePassed
-        ? scrollTop > timelineBoundary - hysteresis
-        : scrollTop > timelineBoundary + hysteresis;
-      timelinePassed = nextTimelinePassed;
-      setPastTimeline(nextTimelinePassed);
+      const bottom = header.offsetHeight + CLIENT_LOGO_GLASS_MARGIN;
+      const logoBox = strip.getBoundingClientRect();
+      header.toggleAttribute("data-over-client-logos", logoBox.top <= bottom && logoBox.bottom >= -CLIENT_LOGO_GLASS_MARGIN);
+      const nextObserver = new IntersectionObserver(([entry]) => {
+        if (observer === nextObserver && entry) header.toggleAttribute("data-over-client-logos", entry.isIntersecting);
+      }, { rootMargin: `${CLIENT_LOGO_GLASS_MARGIN}px 0px ${bottom - document.documentElement.clientHeight}px 0px` });
+      observer = nextObserver;
+      nextObserver.observe(strip);
     };
+    updateBand();
+    window.addEventListener("resize", updateBand, { passive: true });
+    return () => {
+      window.removeEventListener("resize", updateBand);
+      observer?.disconnect();
+      observer = null;
+      header.removeAttribute("data-over-client-logos");
+    };
+  }, [pathname]);
 
-    const measureTimelineBoundary = () => {
-      if (!mobileMedia.matches || !timeline || !headerRef.current) {
-        timelineBoundary = Number.POSITIVE_INFINITY;
-      } else {
-        const timelineRect = timeline.getBoundingClientRect();
-        const headerHeight = headerRef.current.getBoundingClientRect().height;
-        timelineBoundary = window.scrollY + timelineRect.bottom - headerHeight;
+  useEffect(() => {
+    const mobileMedia = window.matchMedia("(max-width: 50rem)");
+    let frame = 0;
+    let previousScrolled: boolean | undefined;
+    let previousPassed: boolean | undefined;
+
+    const updateScrollState = () => {
+      const scrollTop = getDocumentScrollTop();
+      const nextScrolled = scrollTop > 20;
+      if (nextScrolled !== previousScrolled) {
+        previousScrolled = nextScrolled;
+        setScrolled(nextScrolled);
       }
-      updateScrollState();
+      // Read the saved document position while a modal fixes the body, too.
+      const nextPassed = mobileMedia.matches && scrollTop > 1;
+      if (nextPassed !== previousPassed) {
+        previousPassed = nextPassed;
+        setPastTimeline(nextPassed);
+      }
     };
-
     const onScroll = () => {
-      window.cancelAnimationFrame(frame);
-      frame = window.requestAnimationFrame(updateScrollState);
-    };
-    const onViewportChange = () => {
-      window.cancelAnimationFrame(frame);
-      frame = window.requestAnimationFrame(measureTimelineBoundary);
+      if (frame) return;
+      frame = window.requestAnimationFrame(() => {
+        frame = 0;
+        updateScrollState();
+      });
     };
 
-    const resizeObserver = typeof ResizeObserver === "undefined" ? null : new ResizeObserver(onViewportChange);
-    if (timeline) resizeObserver?.observe(timeline);
-    if (hero) resizeObserver?.observe(hero);
-
-    measureTimelineBoundary();
+    updateScrollState();
     window.addEventListener("scroll", onScroll, { passive: true });
-    window.addEventListener("resize", onViewportChange);
-    mobileMedia.addEventListener("change", onViewportChange);
-
+    mobileMedia.addEventListener("change", onScroll);
     return () => {
       window.cancelAnimationFrame(frame);
-      resizeObserver?.disconnect();
       window.removeEventListener("scroll", onScroll);
-      window.removeEventListener("resize", onViewportChange);
-      mobileMedia.removeEventListener("change", onViewportChange);
+      mobileMedia.removeEventListener("change", onScroll);
     };
   }, [pathname]);
 
   useEffect(() => {
     if (pathname !== "/") return;
+    if (performance.getEntriesByType("navigation").some((entry) => (entry as PerformanceNavigationTiming).type === "back_forward")) return;
     const target = homepageSectionTargets.get(window.location.hash);
     if (!target) return;
     let frame = window.requestAnimationFrame(() => {
@@ -167,13 +186,33 @@ export function SiteHeader() {
     return () => window.cancelAnimationFrame(frame);
   }, [pathname]);
 
-  useEffect(() => {
-    if (!menuOpen || !isMobile) return;
+  useLayoutEffect(() => {
+    if (!menuPresent || !isMobile) return;
     const root = document.documentElement;
     const body = document.body;
     const previousRootOverflow = root.style.overflow;
+    const previousScrollbarGap = root.style.getPropertyValue("--document-scrollbar-gap");
+    const previousBodyWidth = body.style.width;
     const previousBodyOverflow = body.style.overflow;
     const previousTouchAction = body.style.touchAction;
+    // Do not toggle scrollbar-gutter: that changes the vw basis used by fluid
+    // typography. Retain the measured border-box width directly: subtracting a
+    // fractional scrollbar gap via padding rounds differently and moves SVG ticks.
+    const scrollbarGap = getComputedStyle(root).scrollbarGutter.includes("stable")
+      ? 0 : Math.max(0, window.innerWidth - root.getBoundingClientRect().width);
+    const bodyWidth = body.getBoundingClientRect().width;
+    const initialViewportWidth = window.innerWidth;
+    const updateLockedWidth = () => {
+      if (scrollbarGap <= 0) return;
+      // Preserve fractional scrollbar compensation while a phone unfolds or rotates.
+      body.style.width = `${Math.max(0, bodyWidth + window.innerWidth - initialViewportWidth)}px`;
+    };
+    const fixedHeader = headerRef.current && getComputedStyle(headerRef.current).position === "fixed";
+    if (scrollbarGap > 0) {
+      updateLockedWidth();
+      window.addEventListener("resize", updateLockedWidth);
+      if (fixedHeader) root.style.setProperty("--document-scrollbar-gap", `${scrollbarGap}px`);
+    }
     root.style.overflow = "hidden";
     body.style.overflow = "hidden";
     body.style.touchAction = "none";
@@ -182,7 +221,7 @@ export function SiteHeader() {
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.key === "Escape") {
         setMenuOpen(false);
-        menuButtonRef.current?.focus();
+        menuButtonRef.current?.focus({ preventScroll: true });
         return;
       }
       if (event.key !== "Tab") return;
@@ -201,14 +240,57 @@ export function SiteHeader() {
     document.addEventListener("keydown", onKeyDown);
     return () => {
       root.style.overflow = previousRootOverflow;
+      body.style.width = previousBodyWidth;
+      if (previousScrollbarGap) root.style.setProperty("--document-scrollbar-gap", previousScrollbarGap);
+      else root.style.removeProperty("--document-scrollbar-gap");
       body.style.overflow = previousBodyOverflow;
       body.style.touchAction = previousTouchAction;
+      window.removeEventListener("resize", updateLockedWidth);
       document.removeEventListener("keydown", onKeyDown);
     };
-  }, [isMobile, menuOpen]);
+  }, [isMobile, menuPresent]);
 
   useEffect(() => {
-    if (menuOpen || !pendingMobileNavigation || pathname !== "/") return;
+    const nav = navRef.current;
+    if (!nav) return;
+    let frame = 0;
+    // Paint the covered, resting state before revealing content. This also
+    // restarts the entrance when reopening after visibility was hidden.
+    if (menuOpen) {
+      frame = window.requestAnimationFrame(() => {
+        frame = window.requestAnimationFrame(() => { nav.dataset.revealed = "true"; });
+      });
+    } else {
+      delete nav.dataset.revealed;
+    }
+    return () => window.cancelAnimationFrame(frame);
+  }, [menuOpen]);
+
+  useEffect(() => {
+    if (menuOpen || !menuPresent) return;
+    const nav = navRef.current;
+    if (!nav) return;
+    // Keep scroll locking and the header's fixed containing block unchanged
+    // until the overlay itself has finished fading (not a child transition).
+    const finish = () => {
+      setMenuPresent(false);
+      menuButtonRef.current?.focus({ preventScroll: true });
+    };
+    const onEnd = (event: TransitionEvent) => {
+      if (event.target === nav && event.propertyName === "opacity") finish();
+    };
+    nav.addEventListener("transitionend", onEnd);
+    const duration = Number.parseFloat(getComputedStyle(nav).transitionDuration) * 1000;
+    // Covers zero-duration styles, background tabs and interrupted transitions.
+    const timer = window.setTimeout(finish, duration + 50);
+    return () => {
+      window.clearTimeout(timer);
+      nav.removeEventListener("transitionend", onEnd);
+    };
+  }, [menuOpen, menuPresent]);
+
+  useEffect(() => {
+    if (menuPresent || !pendingMobileNavigation || pathname !== "/") return;
 
     let attempts = 0;
     const scrollWhenReady = () => {
@@ -239,7 +321,7 @@ export function SiteHeader() {
       if (navigationFrameRef.current !== null) window.cancelAnimationFrame(navigationFrameRef.current);
       navigationFrameRef.current = null;
     };
-  }, [menuOpen, pathname, pendingMobileNavigation]);
+  }, [menuPresent, pathname, pendingMobileNavigation]);
 
   useEffect(() => () => {
     if (closeTimerRef.current !== null) window.clearTimeout(closeTimerRef.current);
@@ -266,6 +348,7 @@ export function SiteHeader() {
   const toggleMenu = () => {
     clearNavigationTimers();
     setSelectedHref(null);
+    if (!menuOpen) setMenuPresent(true);
     setMenuOpen((open) => !open);
   };
 
@@ -276,6 +359,7 @@ export function SiteHeader() {
     event.preventDefault();
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     window.history.replaceState(null, "", "/");
+    setActiveHash("");
     window.scrollTo({ top: 0, behavior: reducedMotion ? "auto" : "smooth" });
   };
 
@@ -291,11 +375,12 @@ export function SiteHeader() {
     event.preventDefault();
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (window.location.hash !== hash) window.history.pushState(null, "", hash);
+    setActiveHash(hash);
     destination.scrollIntoView({ behavior: reducedMotion ? "auto" : "smooth", block: "start" });
   };
 
   const navigateFromMenu = (event: MouseEvent<HTMLAnchorElement>, href: string) => {
-    if (href === "/work") {
+    if (href === "/work" || href === "/services" || href === "/pricing") {
       closeMenu();
       return;
     }
@@ -309,6 +394,7 @@ export function SiteHeader() {
 
     if (href.startsWith("/#")) {
       const hash = href.slice(1);
+      setActiveHash(hash);
       setMenuOpen(false);
       if (pathname !== "/") {
         window.location.assign(href);
@@ -344,37 +430,34 @@ export function SiteHeader() {
   };
 
   return (
-    <header ref={headerRef} className={`site-header${pathname === "/" ? " is-timeline-aware" : ""}${pastTimeline ? " is-past-timeline" : ""}${scrolled ? " is-scrolled" : ""}${menuOpen ? " menu-open" : ""}`}>
+    <header ref={headerRef} className={`site-header${pathname === "/" ? " is-timeline-aware" : ""}${pastTimeline ? " is-past-timeline" : ""}${scrolled ? " is-scrolled" : ""}${menuPresent ? " menu-present" : ""}${menuOpen ? " menu-open" : ""}`}>
       <div className="site-header-inner">
       <a className="brand" href="/" aria-label="Sarthak, home" onClick={navigateHome}>
         <span className="brand-signature brand-logo-only" aria-hidden="true" />
       </a>
-      <div ref={desktopLocationRef} className="header-location" aria-label="New Delhi local time">
-        <span>New Delhi · <time ref={desktopTimeRef}>--:--:--</time></span>
-      </div>
       <nav className="nav nav-desktop" aria-label="Primary navigation" aria-hidden={isMobile ? true : undefined} inert={isMobile ? true : undefined}>
-        {links.map((link) => <a key={link.href} href={link.href} onClick={(event) => navigateFromHeader(event, link.href)}>{link.label}</a>)}
+        {links.map((link) => <a key={link.href} href={link.href} aria-current={isCurrentLink(link.href) ? (link.href === "/work" || link.href === "/services" || link.href === "/pricing") ? "page" : "location" : undefined} onClick={(event) => navigateFromHeader(event, link.href)}>{link.label}</a>)}
+        <span className="nav-divider" aria-hidden="true" />
         <BookingTrigger className="nav-cta availability-cta" aria-label={`${availabilityLabel}. Book a call with Sarthak`}>
-          <i className="availability-dot" aria-hidden="true" />
-          <span>{availabilityLabel}</span>
+          <i className="availability-dot" data-availability={availabilityStatus} aria-hidden="true" />
+          <span className="availability-label"><span>{availabilityLabel}</span></span>
         </BookingTrigger>
       </nav>
-      <nav ref={navRef} id="primary-navigation" className="mobile-nav" aria-label="Mobile navigation" aria-hidden={!isMobile || !menuOpen} inert={!isMobile || !menuOpen ? true : undefined}>
+      <nav ref={navRef} id="primary-navigation" className="mobile-nav" data-lenis-prevent aria-label="Mobile navigation" aria-hidden={!isMobile || !menuOpen} inert={!isMobile || !menuOpen ? true : undefined}>
         <div className="mobile-nav-content">
           <span className="mobile-nav-label">Menu</span>
           <div className="mobile-nav-list">
             {mobileLinks.map((link, index) => (
-              <a className={`mobile-nav-item${link.href === "/#contact" ? " mobile-nav-cta" : ""}${selectedHref === link.href ? " is-selected" : ""}`} key={link.href} href={link.href} onClick={(event) => navigateFromMenu(event, link.href)}>
+              <a className={`mobile-nav-item${link.href === "/#contact" ? " mobile-nav-cta" : ""}${selectedHref === link.href ? " is-selected" : ""}`} key={link.href} href={link.href} aria-current={isCurrentLink(link.href) ? (link.href === "/work" || link.href === "/services" || link.href === "/pricing") ? "page" : "location" : undefined} onClick={(event) => navigateFromMenu(event, link.href)}>
                 <span className="mobile-nav-index">{String(index + 1).padStart(2, "0")}</span>
                 <span className="mobile-nav-text">{link.label}</span>
-                <span className="mobile-nav-arrow" aria-hidden="true">↗</span>
+                <span className="mobile-nav-arrow" aria-hidden="true"><ActionArrow /></span>
               </a>
             ))}
           </div>
           <div className="mobile-nav-spacer" aria-hidden="true" />
           <div className="mobile-nav-utility">
-            <div ref={mobileLocationRef} className="mobile-local-time" aria-label="New Delhi local time">NEW DELHI · <time ref={mobileTimeRef}>--:--:--</time></div>
-            <BookingTrigger className="mobile-availability" aria-label={`${availabilityLabel}. Book a call with Sarthak`}><i aria-hidden="true" /><span>{availabilityLabel}</span></BookingTrigger>
+            <BookingTrigger className="mobile-availability" aria-label={`${availabilityLabel}. Book a call with Sarthak`}><i data-availability={availabilityStatus} aria-hidden="true" /><span>{availabilityLabel}</span></BookingTrigger>
             <div className="mobile-nav-socials">
               {mobileSocials.map((social) => {
                 const SocialIcon = social.icon;
@@ -387,7 +470,10 @@ export function SiteHeader() {
       <div className="header-actions">
         <ThemeToggle />
         <button ref={menuButtonRef} className="menu" type="button" onClick={toggleMenu} aria-label={menuOpen ? "Close navigation" : "Open navigation"} aria-expanded={menuOpen} aria-controls="primary-navigation">
-          <span /><span />
+          <svg width="24" height="20" viewBox="0 0 24 20" stroke="currentColor" strokeWidth="1" aria-hidden="true" focusable="false">
+            <line x1="0" y1="6.5" x2="24" y2="6.5" />
+            <line x1="0" y1="14.5" x2="24" y2="14.5" />
+          </svg>
         </button>
       </div>
       </div>

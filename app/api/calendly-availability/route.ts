@@ -2,8 +2,9 @@ import { env } from "cloudflare:workers";
 import { countSlotsForLocalToday, resolveValidTimeZone } from "../../calendly-day.mjs";
 
 const CALENDLY_API_BASE = "https://api.calendly.com";
-const CALENDLY_SCHEDULING_URL = "https://calendly.com/officialsarthakeai/30min";
-const CACHE_TTL_MS = 5 * 60 * 1000;
+const CALENDLY_SCHEDULING_URL = "https://calendly.com/sarthakeai/30min";
+const CACHE_TTL_MS = 60 * 1000;
+const MIN_REFRESH_INTERVAL_MS = 10_000;
 const AVAILABILITY_LOOKAHEAD_MS = 48 * 60 * 60 * 1000;
 
 type CalendlyUserResponse = {
@@ -33,16 +34,17 @@ type AvailabilityCache = {
 
 let availabilityCache: AvailabilityCache | null = null;
 let cachedEventTypeUri: string | null = null;
-let inFlightAvailability: Promise<string[]> | null = null;
+let lastAvailabilityAttempt = -Infinity;
 
 function getServerEnvironment(name: "CALENDLY_ACCESS_TOKEN" | "CALENDLY_EVENT_TYPE_URI") {
   const value = env[name];
   return typeof value === "string" ? value.trim() : undefined;
 }
 
-async function calendlyGet<T>(path: string, token: string): Promise<T> {
+async function calendlyGet<T>(path: string, token: string, signal: AbortSignal): Promise<T> {
   const response = await fetch(`${CALENDLY_API_BASE}${path}`, {
     method: "GET",
+    signal,
     headers: {
       Accept: "application/json",
       Authorization: `Bearer ${token}`,
@@ -67,17 +69,17 @@ function normalizeSchedulingUrl(value: string | undefined) {
   }
 }
 
-async function resolveEventTypeUri(token: string) {
+async function resolveEventTypeUri(token: string, signal: AbortSignal) {
   const configuredUri = getServerEnvironment("CALENDLY_EVENT_TYPE_URI");
   if (configuredUri) return configuredUri;
   if (cachedEventTypeUri) return cachedEventTypeUri;
 
-  const user = await calendlyGet<CalendlyUserResponse>("/users/me", token);
+  const user = await calendlyGet<CalendlyUserResponse>("/users/me", token, signal);
   const userUri = user.resource?.uri;
   if (!userUri) throw new Error("Calendly current user did not include a URI");
 
   const query = new URLSearchParams({ user: userUri, active: "true", count: "100" });
-  const eventTypes = await calendlyGet<CalendlyEventTypesResponse>(`/event_types?${query}`, token);
+  const eventTypes = await calendlyGet<CalendlyEventTypesResponse>(`/event_types?${query}`, token, signal);
   const targetUrl = normalizeSchedulingUrl(CALENDLY_SCHEDULING_URL);
   const activeEventTypes = eventTypes.collection?.filter((eventType) => eventType.active !== false) ?? [];
   const match = activeEventTypes.find((eventType) => normalizeSchedulingUrl(eventType.scheduling_url) === targetUrl)
@@ -92,7 +94,9 @@ async function resolveEventTypeUri(token: string) {
 }
 
 async function requestAvailableStartTimes(token: string) {
-  const eventTypeUri = await resolveEventTypeUri(token);
+  // One deadline for the entire cold lookup, below the client's 10s budget.
+  const signal = AbortSignal.timeout(8_000);
+  const eventTypeUri = await resolveEventTypeUri(token, signal);
   const startTime = new Date(Date.now() + 5_000);
   const endTime = new Date(startTime.getTime() + AVAILABILITY_LOOKAHEAD_MS);
   const query = new URLSearchParams({
@@ -100,7 +104,7 @@ async function requestAvailableStartTimes(token: string) {
     start_time: startTime.toISOString(),
     end_time: endTime.toISOString(),
   });
-  const availableTimes = await calendlyGet<CalendlyAvailableTimesResponse>(`/event_type_available_times?${query}`, token);
+  const availableTimes = await calendlyGet<CalendlyAvailableTimesResponse>(`/event_type_available_times?${query}`, token, signal);
   if (!Array.isArray(availableTimes.collection)) {
     throw new Error("Calendly availability response did not include a collection");
   }
@@ -111,21 +115,19 @@ async function requestAvailableStartTimes(token: string) {
 
 async function getAvailableStartTimes(token: string, forceRefresh: boolean) {
   const now = Date.now();
-  if (!forceRefresh && availabilityCache && availabilityCache.expiresAt > now) {
+  // Refresh is a public hint, not permission to bypass upstream protection.
+  const recentlyRequested = now - lastAvailabilityAttempt < MIN_REFRESH_INTERVAL_MS;
+  if (availabilityCache && availabilityCache.expiresAt > now && (!forceRefresh || recentlyRequested)) {
     return availabilityCache.startTimes;
   }
-  if (!forceRefresh && inFlightAvailability) return inFlightAvailability;
+  if (recentlyRequested) throw new Error("Calendly availability retry cooldown");
 
-  inFlightAvailability = requestAvailableStartTimes(token)
-    .then((startTimes) => {
-      availabilityCache = { startTimes, expiresAt: Date.now() + CACHE_TTL_MS };
-      return startTimes;
-    })
-    .finally(() => {
-      inFlightAvailability = null;
-    });
-
-  return inFlightAvailability;
+  lastAvailabilityAttempt = now;
+  // Cache resolved data only. A pending fetch belongs to its Worker request;
+  // sharing it globally can strand later visitors after that request is canceled.
+  const startTimes = await requestAvailableStartTimes(token);
+  availabilityCache = { startTimes, expiresAt: Date.now() + CACHE_TTL_MS };
+  return startTimes;
 }
 
 export const dynamic = "force-dynamic";
@@ -163,7 +165,8 @@ export async function GET(request: Request) {
     console.error(`[calendly-availability] ${message}`);
     return Response.json(
       { availableSlots: null },
-      { status: 502, headers: { "Cache-Control": "private, no-store" } },
+      { status: message.includes("retry cooldown") ? 503 : 502,
+        headers: { "Cache-Control": "private, no-store", "Retry-After": "10" } },
     );
   }
 }

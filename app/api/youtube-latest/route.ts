@@ -74,6 +74,7 @@ function chooseThumbnail(thumbnails: Record<string, YouTubeThumbnail> | undefine
 async function youtubeGet<T>(path: string, params: Record<string, string>, apiKey: string): Promise<T> {
   const query = new URLSearchParams({ ...params, key: apiKey });
   const response = await fetch(`${YOUTUBE_API_BASE}/${path}?${query}`, {
+    signal: AbortSignal.timeout(10_000),
     headers: { Accept: "application/json" },
     cache: "no-store",
   });

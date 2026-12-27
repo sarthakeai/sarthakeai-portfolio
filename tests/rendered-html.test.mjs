@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import "./cloudflare-node-runtime.mjs";
 import { readFile, stat } from "node:fs/promises";
 import test from "node:test";
 import { countSlotsForLocalToday, getLocalDateKey, resolveValidTimeZone } from "../app/calendly-day.mjs";
@@ -12,14 +13,34 @@ async function render(path = "/") {
   }, { waitUntil() {}, passThroughOnException() {} });
 }
 
-test("serves the standalone portfolio routes with unique indexable metadata", async () => {
+test("serves the standalone portfolio and service routes with unique indexable metadata", async () => {
   const routes = [
-    ["/work", "Sarthak Sharma | Selected Video Editing Work", "Selected video editing work by Sarthak Sharma across YouTube, short-form content, podcasts, brand videos and motion graphics."],
-    ["/work/short-form-video", "Short-Form Video Editing for Swan Bitcoin & Roxom | Sarthak Sharma", "Short-form video editing by Sarthak Sharma for Swan Bitcoin and Roxom, featuring interview-driven edits, captions, visual cutaways, motion graphics and sound design."],
-    ["/work/21st-capital-introduction", "21st Capital Brand Video Editing | Sarthak Sharma", "A company introduction video edited by Sarthak Sharma for 21st Capital using presenter-led editing, diagrams, motion graphics and sound design."],
-    ["/work/xiaomi-13-pro-review", "Xiaomi 13 Pro Review Video Editing | Sarthak Sharma", "A hands-on Xiaomi 13 Pro review created and edited by Sarthak Sharma for his technology YouTube channel."],
-    ["/work/motion-brand-animation", "Motion & Brand Animation | Sarthak Sharma", "Selected motion and brand animation work by Sarthak Sharma for Bitcoin Treasuries, HashrateUp × Swan and Swan."],
-    ["/work/21st-capital-interview", "Podcast & Interview Video Editing | Sarthak Sharma", "Interview video editing by Sarthak Sharma for 21st Capital, including editing, captions, motion graphics and layout design."],
+    ["/services", "Video Editing Services: YouTube & Shorts | Sarthak Sharma", "Hire Sarthak Sharma for YouTube long-form, Shorts & Reels, podcast editing, Bitcoin/fintech videos, and 2D brand motion graphics for global teams."],
+    ["/pricing", "Video Editing Pricing ($50–$450) & Retainers | Sarthak EAI", "Transparent video editing pricing by Sarthak Sharma: $50 paid test edit, $60 Shorts, $300–$450 YouTube edits, $400/min 2D motion, and -10% monthly retainers."],
+    ["/pricing/test-edit", "Paid Video Editing Test Edit ($50) | Sarthak Sharma", "Book a $50 paid test edit (1 vertical Short or 2-min YouTube sample cut, 1-day delivery, 1080p/4K MP4) to judge pacing, captions & sound on your footage."],
+    ["/pricing/shorts", "Short-Form Video Editing ($60/Short) | Sarthak Sharma", "Vertical 9:16 video editing for YouTube Shorts, Instagram Reels & X at $60 per Short (1-day delivery, 2 revisions, automatic 10% bulk discount at 5+ clips)."],
+    ["/pricing/long-form", "YouTube & Podcast Editing ($300–$450) | Sarthak Sharma", "Full YouTube & podcast video editing: $300 Standard talking-head/interview edit or $450 Complex motion-heavy breakdown (2–3 days, 2 revisions, 4K MP4)."],
+    ["/pricing/brand-motion", "Brand Intro & 2D Motion ($400/min) | Sarthak Sharma", "Company introduction videos, product launch edits & custom 2D brand motion graphics at $400 per finished minute (2–4 day delivery, 2 revisions, 4K MP4)."],
+    ["/pricing/shorts-pack", "Monthly Shorts Editing Pack ($54/Short) | Sarthak Sharma", "Monthly Shorts editing retainer: 8–30 vertical Shorts, Reels & X clips/mo at $54/Short with unified brand captions and 1-day delivery."],
+    ["/pricing/retainer", "YouTube Editing Retainer ($1080–$1620/mo) | Sarthak EAI", "Dedicated weekly YouTube & podcast video editor on monthly retainer - 4 episodes/month from $1080/mo (10% off single rates, reserved weekly slots, 4K MP4)."],
+    ["/pricing/hybrid", "Full-Channel Hybrid Editing Retainer (-10%) | Sarthak EAI", "Build a monthly channel editing mix combining YouTube episodes, vertical Shorts & 2D Brand Motion at 10% off single rates with priority weekly turnaround."],
+    ["/services/bitcoin-crypto-video-editing", "Bitcoin & Crypto Video Editor for Brands | Sarthak Sharma", "Hire a Bitcoin & fintech video editor trusted by Swan Bitcoin, Roxom, 21st Capital, Bitcoin Treasuries and BTC Sessions across YouTube, Shorts & motion."],
+    ["/services/youtube-video-editing", "Freelance YouTube Video Editor for Hire | Sarthak Sharma", "Hire a freelance YouTube video editor with 380+ long-form videos edited. Story-driven pacing, 2D motion graphics & sound design for creators and brands."],
+    ["/services/short-form-video-editing", "Short-Form Video Editor (Shorts, Reels & X) | Sarthak Sharma", "Hire a short-form video editor with 800+ vertical edits delivered for Swan Bitcoin, Roxom & creators. Sharp hooks, clean captions, motion & sound design."],
+    ["/services/podcast-video-editing", "Podcast & Interview Video Editor for Hire | Sarthak Sharma", "Hire a podcast and interview video editor for full YouTube episodes and vertical social clips. Clean multi-cam pacing, captions, layout design and sound polish."],
+    ["/services/motion-brand-animation", "Brand Intro & 2D Motion Graphics Editor | Sarthak Sharma", "Freelance editor for company intros, 2D motion graphics, explainer diagrams & logo animations. Trusted by 21st Capital, Swan Bitcoin & Bitcoin Treasuries."],
+    ["/services/video-editor-india", "Freelance Video Editor in India (Global) | Sarthak Sharma", "Hire Sarthak Sharma, a New Delhi freelance video editor working remotely with US, UK, EU & Indian brands across YouTube, Shorts, podcasts & 2D motion."],
+    ["/guides", "Video Editing Guides: Hiring & Pricing | Sarthak Sharma", "Practical guides on hiring a YouTube editor, pricing test edits vs retainers, turning Bitcoin podcasts into Shorts, and freelancers vs agencies."],
+    ["/guides/how-to-hire-a-youtube-video-editor", "How to Hire a YouTube Video Editor: Checklist & Red Flags", "A practical checklist for hiring a freelance YouTube video editor - what to test, how to judge pacing and retention, and red flags to avoid."],
+    ["/guides/video-editing-pricing-and-retainers", "Video Editing Pricing: Test Edits, Projects & Retainers", "What drives YouTube, podcast, and Shorts video editing pricing - and how to pick between a $50 test edit, per-project rates, or -10% monthly retainers."],
+    ["/guides/repurpose-bitcoin-podcast-into-shorts", "Turn a 60-Minute Bitcoin Podcast Into 15 X & Shorts Clips", "The editorial workflow used across Bitcoin & fintech media to mine hooks, design readable captions, and cut 15 high-retention vertical clips per episode."],
+    ["/guides/freelance-video-editor-vs-agency", "Freelance Video Editor vs Video Editing Agency (Guide)", "Compare hiring a dedicated freelance video editor vs a subscription editing agency across consistency, turnaround, communication, motion craft & budget."],
+    ["/work", "Video Editing Portfolio: YouTube & Shorts | Sarthak Sharma", "Selected video editing portfolio by Sarthak Sharma across YouTube long-form, short-form Shorts & Reels, podcasts, brand introductions and 2D motion graphics."],
+    ["/work/shorts", "Short-Form Video Portfolio (Shorts & Reels) | Sarthak EAI", "16 vertical short-form edits by Sarthak Sharma for Swan Bitcoin and Roxom. Retention hooks, clean captions, visual cutaways, 2D motion and sound design."],
+    ["/work/21st-capital-introduction", "Brand Introduction Video Editing Case Study | Sarthak Sharma", "One-minute company intro edited by Sarthak Sharma for 21st Capital with presenter-led pacing, financial diagrams, 2D motion graphics and sound design."],
+    ["/work/xiaomi-13-pro-review", "YouTube Long-Form Video Editing Case Study | Sarthak Sharma", "Hands-on Xiaomi 13 Pro YouTube tech review created and edited by Sarthak Sharma. Narrative pacing, B-roll rhythm, 2D motion graphics and sound design."],
+    ["/work/motion-brand-animation", "2D Motion & Logo Animation Portfolio | Sarthak Sharma", "2D brand motion graphics and logo animations by Sarthak Sharma for Bitcoin Treasuries, HashrateUp × Swan and Swan. Custom identity motion and sound design."],
+    ["/work/21st-capital-interview", "Podcast & Interview Editing Case Study | Sarthak Sharma", "Long-form podcast and interview editing by Sarthak Sharma for 21st Capital. Conversational pacing, multi-speaker layouts, captions and supporting motion."],
   ];
 
   for (const [path, title, description] of routes) {
@@ -27,13 +48,41 @@ test("serves the standalone portfolio routes with unique indexable metadata", as
     assert.equal(response.status, 200, path);
     const html = await response.text();
     const encodedTitle = title.replaceAll("&", "&amp;");
+    const encodedDescription = description.replaceAll("&", "&amp;");
+    assert.equal((html.match(/<title>/g) ?? []).length, 1, path);
     assert.match(html, new RegExp(`<title>${encodedTitle.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}<\\/title>`), path);
-    assert.match(html, new RegExp(`<meta name="description" content="${description.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}"\\/>`), path);
+    assert.match(html, new RegExp(`<meta name="description" content="${encodedDescription.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}"\\/>`), path);
     assert.match(html, new RegExp(`<link rel="canonical" href="https://sarthakeai\\.com${path.replaceAll("/", "\\/")}"\\/>`), path);
     assert.equal((html.match(/rel="canonical"/g) ?? []).length, 1, path);
     assert.doesNotMatch(html, /noindex|localhost|chatgpt\.site/, path);
     assert.doesNotMatch(html, /__sourcePage|__renderObservation/, path);
+    if (path.startsWith("/work/")) {
+      assert.match(html, /"uploadDate":"202\d-\d{2}-\d{2}T00:00:00Z"/, path);
+    }
+    if (path.startsWith("/services/")) {
+      assert.match(html, /"@type":"Service"/, path);
+      assert.match(html, /"@type":"FAQPage"/, path);
+    }
+    if (path.startsWith("/guides/")) {
+      assert.match(html, /"@type":"Article"/, path);
+      assert.match(html, /"@type":"FAQPage"/, path);
+    }
+    if (path === "/pricing") {
+      assert.match(html, /"@type":"OfferCatalog"/, path);
+      assert.match(html, /"@type":"FAQPage"/, path);
+    }
+    if (path.startsWith("/pricing/")) {
+      assert.match(html, /"@type":"Service"/, path);
+      assert.match(html, /"@type":"Offer"/, path);
+    }
   }
+
+  // Legacy short-form alias stays accessible while consolidating SEO equity into /work/shorts.
+  const aliasResponse = await render("/work/short-form-video");
+  assert.equal(aliasResponse.status, 200);
+  const aliasHtml = await aliasResponse.text();
+  assert.match(aliasHtml, /<link rel="canonical" href="https:\/\/sarthakeai\.com\/work\/shorts"\/>/);
+  assert.match(aliasHtml, /<meta name="robots" content="noindex, follow"\/>/);
 
   const sitemapResponse = await render("/sitemap.xml");
   assert.equal(sitemapResponse.status, 200);
@@ -41,6 +90,7 @@ test("serves the standalone portfolio routes with unique indexable metadata", as
   for (const [path] of [["/"], ...routes]) {
     assert.match(sitemap, new RegExp(`https://sarthakeai\\.com${path === "/" ? "/" : path.replaceAll("/", "\\/")}`));
   }
+  assert.doesNotMatch(sitemap, /work\/short-form-video/);
   assert.doesNotMatch(sitemap, /work\/swan-bitcoin|work\/roxom/);
   assert.doesNotMatch(sitemap, /https:\/\/sarthakeai\.com\/about(?:<|\s)/);
   assert.doesNotMatch(sitemap, /localhost|chatgpt\.site|www\.sarthakeai\.com/);
@@ -69,21 +119,64 @@ test("serves the standalone portfolio routes with unique indexable metadata", as
   assert.equal(missingResponse.status, 404);
 });
 
+test("Shorts is a standalone page reusing every original video, poster and caption in order", async () => {
+  const html = await (await render("/work/shorts")).text();
+  const original = await (await render("/work/short-form-video")).text();
+  const matches = (source, pattern) => [...source.matchAll(pattern)].map((match) => match[1]);
+  for (const pattern of [/<source src="([^"]+)"/g, /<video[^>]*poster="([^"]+)"/g, /<figcaption>(.*?)<\/figcaption>/g]) {
+    const current = matches(html, pattern);
+    assert.equal(current.length, 16);
+    assert.deepEqual(current, matches(original, pattern));
+  }
+  assert.match(html, /<h1 data-project-reveal="true">Short-Form Edits<\/h1>/);
+  assert.match(html, /X · YouTube Shorts · Instagram/);
+  assert.doesNotMatch(html, /aria-label="Short-form project viewer"/);
+  assert.doesNotMatch(html, /shorts-desktop-page/);
+  const shortsRoute = await readFile(new URL("../app/work/shorts/page.tsx", import.meta.url), "utf8");
+  assert.match(shortsRoute, /return <ProjectCaseStudy /);
+  assert.doesNotMatch(shortsRoute, /ShortsRouteContent|ShortFormRouteViewer|matchMedia/);
+  assert.doesNotMatch(html, /class="case-study-meta"/);
+  const galleryPosition = html.indexOf('class="case-study-media is-portrait"');
+  const introPosition = html.indexOf('class="case-study-meta shorts-project-meta"');
+  assert.ok(introPosition > html.indexOf('data-project-reveal="true">Short-Form Edits</h1>') && introPosition < galleryPosition);
+  assert.ok(html.indexOf('class="case-study-story shorts-project-approach"') > galleryPosition);
+  assert.match(html, /href="\/work\/21st-capital-introduction"/);
+  assert.match(html, /"item":"https:\/\/sarthakeai.com\/work\/shorts"/);
+  for (const path of ["/", "/work"]) {
+    const index = await (await render(path)).text();
+    assert.match(index, path === "/work"
+      ? /<a[^>]*href="\/work\/shorts"[^>]*>Short-Form Edits<\/a>/
+      : /<a[^>]*href="\/work\/shorts"[^>]*>Vertical edits for Swan &amp; Roxom<\/a>/);
+  }
+});
+
+test("next project cycles back to the dedicated Shorts page rather than the legacy viewer", async () => {
+  const routes = ["shorts", "21st-capital-introduction", "xiaomi-13-pro-review", "motion-brand-animation", "21st-capital-interview"];
+  for (let index = 0; index < routes.length; index++) {
+    const html = await (await render(`/work/${routes[index]}`)).text();
+    const nextHref = html.match(/class="case-study-next" href="([^"]+)"/)?.[1];
+    assert.equal(nextHref, `/work/${routes[(index + 1) % routes.length]}`);
+  }
+});
+
 test("server-renders the complete Sarthak portfolio", async () => {
   const response = await render();
   assert.equal(response.status, 200);
   assert.match(response.headers.get("content-type") ?? "", /^text\/html\b/i);
   const html = await response.text();
-  assert.match(html, /<title>Sarthak Sharma - Video Editor for Brands &amp; Creators<\/title>/);
-  assert.match(html, /<meta name="description" content="Video editor and creator working with brands and creators worldwide across YouTube, short-form, podcasts and motion graphics\. Based in New Delhi, India\."\/>/);
+  assert.match(html, /<title>Video Editor for YouTube, Shorts &amp; Brands \| Sarthak Sharma<\/title>/);
+  assert.equal((html.match(/<title>/g) ?? []).length, 1);
+  assert.match(html, /<meta name="author" content="Sarthak Sharma"\/>/);
+  assert.doesNotMatch(html, /<meta name="keywords"|noindex/);
+  assert.match(html, /<meta name="description" content="Hire Sarthak Sharma, a freelance video editor in India editing YouTube videos, Shorts, podcasts, brand intros &amp; motion graphics for global brands &amp; creators\."\/>/);
   assert.match(html, /<link rel="canonical" href="https:\/\/sarthakeai\.com\/?"\/>/);
-  assert.match(html, /<meta property="og:title" content="Sarthak Sharma - Video Editor for Brands &amp; Creators"\/>/);
-  assert.match(html, /<meta property="og:description" content="Video editor and creator working with brands and creators worldwide across YouTube, short-form, podcasts and motion graphics\. Based in New Delhi, India\."\/>/);
+  assert.match(html, /<meta property="og:title" content="Video Editor for YouTube, Shorts &amp; Brands \| Sarthak Sharma"\/>/);
+  assert.match(html, /<meta property="og:description" content="Hire Sarthak Sharma, a freelance video editor in India editing YouTube videos, Shorts, podcasts, brand intros &amp; motion graphics for global brands &amp; creators\."\/>/);
   assert.match(html, /<meta property="og:url" content="https:\/\/sarthakeai\.com\/?"\/>/);
-  assert.match(html, /<meta property="og:site_name" content="Sarthak Sharma"\/>/);
+  assert.match(html, /<meta property="og:site_name" content="Sarthak EAI"\/>/);
   assert.match(html, /<meta property="og:image" content="https:\/\/sarthakeai\.com\/og-white\.png"\/>/);
-  assert.match(html, /<meta name="twitter:title" content="Sarthak Sharma - Video Editor for Brands &amp; Creators"\/>/);
-  assert.match(html, /<meta name="twitter:description" content="Video editor and creator working with brands and creators worldwide across YouTube, short-form, podcasts and motion graphics\. Based in New Delhi, India\."\/>/);
+  assert.match(html, /<meta name="twitter:title" content="Video Editor for YouTube, Shorts &amp; Brands \| Sarthak Sharma"\/>/);
+  assert.match(html, /<meta name="twitter:description" content="Hire Sarthak Sharma, a freelance video editor in India editing YouTube videos, Shorts, podcasts, brand intros &amp; motion graphics for global brands &amp; creators\."\/>/);
   assert.match(html, /<meta name="twitter:image" content="https:\/\/sarthakeai\.com\/og-white\.png"\/>/);
   assert.match(html, /<link rel="icon" href="\/favicon\.ico" type="image\/x-icon" sizes="any"\/>/);
   assert.match(html, /<link rel="icon" href="\/favicon-16x16\.png" type="image\/png" sizes="16x16"\/>/);
@@ -95,7 +188,38 @@ test("server-renders the complete Sarthak portfolio", async () => {
   assert.equal((html.match(/"@type":"Person"/g) ?? []).length, 1);
   assert.match(html, /"name":"Sarthak Sharma"/);
   assert.match(html, /"url":"https:\/\/sarthakeai\.com\/"/);
-  assert.match(html, /"alternateName":\["Sarthak EAI","sarthakeai\.com"\]/);
+  const entities = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)]
+    .flatMap(([, json]) => JSON.parse(json));
+  const service = entities.find(entity => entity["@type"] === "Service");
+  assert.equal(service["@id"], "https://sarthakeai.com/#service");
+  assert.equal(service.hasOfferCatalog["@type"], "OfferCatalog");
+  assert.equal(service.hasOfferCatalog.itemListElement.length, 5);
+  const profilePage = entities.find(entity => entity["@type"] === "ProfilePage");
+  assert.equal(profilePage["@id"], "https://sarthakeai.com/#profile");
+  const faqPage = entities.find(entity => entity["@type"] === "FAQPage");
+  assert.ok(faqPage && faqPage.mainEntity.length >= 5);
+  assert.match(html, /id="faq"/);
+  const website = entities.find(entity => entity["@type"] === "WebSite");
+  const person = entities.find(entity => entity["@type"] === "Person");
+  assert.equal(website["@context"], "https://schema.org");
+  assert.equal(website["@id"], "https://sarthakeai.com/#website");
+  assert.equal(website.name, "Sarthak EAI");
+  assert.deepEqual(website.alternateName, ["sarthakeai", "sarthakeai.com"]);
+  assert.equal(website.url, "https://sarthakeai.com/");
+  assert.equal(website.publisher["@id"], person["@id"]);
+  assert.equal(person["@id"], "https://sarthakeai.com/#person");
+  assert.equal(person.name, "Sarthak Sharma");
+  assert.equal(person.alternateName, "Sarthak EAI");
+  assert.equal(person.jobTitle, "Video Editor");
+  assert.equal(person.url, website.url);
+  assert.equal(person.address.addressLocality, "New Delhi");
+  assert.deepEqual(person.sameAs, [
+    "https://www.instagram.com/sarthak.eai",
+    "https://x.com/sarthakeai",
+    "https://www.youtube.com/@sarthakeai",
+    "https://www.linkedin.com/in/sarthakeai",
+    "https://www.upwork.com/freelancers/~01a047caaf8c8ed5b6",
+  ]);
   assert.match(html, /"image":"https:\/\/sarthakeai\.com\/sarthak-about-1600\.webp"/);
   assert.match(html, /https:\/\/www\.upwork\.com\/freelancers\/~01a047caaf8c8ed5b6/);
   assert.doesNotMatch(html, /"@type":"(?:Review|AggregateRating)"/);
@@ -121,7 +245,7 @@ test("server-renders the complete Sarthak portfolio", async () => {
   assert.doesNotMatch(html, /Testimonial navigation|Previous testimonial|Next testimonial/);
   assert.match(html, /id="work"[\s\S]+id="about"[\s\S]+Client testimonials/i);
   assert.match(html, /id="about"/);
-  assert.match(html, /id="services"/);
+  assert.doesNotMatch(html, /id="services"|What I do|\/#services/);
   assert.match(html, /id="youtube"/);
   assert.match(html, /id="contact"/);
   assert.doesNotMatch(html, />Swan Bitcoin short-form</);
@@ -135,19 +259,20 @@ test("server-renders the complete Sarthak portfolio", async () => {
   assert.match(html, />Brand introductions\.</);
   assert.match(html, />Motion &amp; brand animation\.</);
   assert.match(html, />Podcasts &amp; interviews\.</);
-  assert.equal((html.match(/<article data-project-id="[^"]+" class="project editorial-project-card"/g) ?? []).length, 4);
-  assert.equal((html.match(/class="short-card(?: [^"]*)?"/g) ?? []).length, 5);
+  assert.equal((html.match(/<article data-project-id="[^"]+" data-reveal="true" class="project editorial-project-card"/g) ?? []).length, 4);
+  assert.equal((html.match(/class="short-card(?: [^"]*)?"/g) ?? []).length, 6);
   assert.match(html, /class="button button-secondary shorts-see-more"[^>]*>See more/);
   assert.match(html, /\/work\/swan\/swan-short-01-poster\.webp/);
   assert.doesNotMatch(html, /\/work\/swan\/swan-short-10-poster\.webp/);
-  assert.match(html, /\/work\/swan\/swan-short-04-economic-armor\.jpg/);
+  assert.match(html, /\/work\/swan\/swan-short-04-economic-armor\.webp/);
   assert.doesNotMatch(html, /\/work\/roxom\/roxom-short-01-poster\.webp/);
   assert.match(html, /\/work\/youtube\/xiaomi-13-pro-poster\.webp/);
   assert.match(html, /\/work\/21st-capital\/21st-capital-intro-poster\.webp/);
   assert.match(html, /\/work\/motion\/motion-bitcoin-treasuries-poster\.webp/);
   assert.match(html, /\/work\/youtube\/21st-capital-interview-poster\.webp/);
   assert.doesNotMatch(html, /\.mp4/);
-  assert.equal((html.match(/class="footer-directory-link/g) ?? []).length, 10);
+  assert.equal((html.match(/class="footer-directory-link/g) ?? []).length, 19);
+  assert.match(html, /class="footer-column footer-column-services"/);
   assert.match(html, /class="footer-upper"/);
   assert.match(html, /class="footer-directory"/);
   assert.match(html, /class="footer-divider"/);
@@ -158,22 +283,24 @@ test("server-renders the complete Sarthak portfolio", async () => {
   assert.match(html, /Email Sarthak at work@sarthakeai\.com/);
   assert.doesNotMatch(html, /class="footer-link-copy"/);
   assert.match(html, />YouTube</);
+  assert.match(html, />LinkedIn</);
   assert.match(html, />Upwork</);
   assert.doesNotMatch(html, /footer-nav-index/);
   assert.match(html, /© 2026 Sarthak Sharma/);
   assert.match(html, /All Rights Reserved\./);
-  assert.match(html, /aria-label="Back to top"/);
-  assert.match(html, /class="footer-back-to-top" href="#top" aria-label="Back to top">↑<\/a>/);
+  assert.match(html, /aria-label="Return to top"/);
+  assert.match(html, /class="footer-top-link" href="#top" aria-label="Return to top"><svg class="footer-top-link-icon"/);
   assert.doesNotMatch(html, /footer-accordion/);
   assert.doesNotMatch(html, /hero-meta/);
   assert.doesNotMatch(html, /aria-label="At a glance"/);
   assert.match(html, /My role/);
-  assert.match(html, /350\+/);
+  assert.match(html, /380\+/);
+  assert.match(html, /800\+/);
   assert.match(html, /long-form videos/);
-  assert.match(html, /class="text-link youtube-cta"/);
+  assert.match(html, /class="button button-primary youtube-cta"/);
   assert.equal((html.match(/class="youtube-video-card/g) ?? []).length, 3);
-  assert.match(html, />24K\+<\/strong>/);
-  assert.doesNotMatch(html, /24\.5K\+/);
+  assert.equal((html.match(/class="youtube-loading-thumbnail"/g) ?? []).length, 3);
+  assert.doesNotMatch(html, /24(?:\.5)?K\+/);
   assert.doesNotMatch(html, /1\.7K VIEWS|10K VIEWS|899 VIEWS|YEARS AGO/i);
   assert.match(html, /aria-label="Previous YouTube video"/);
   assert.match(html, /aria-label="Next YouTube video"/);
@@ -183,7 +310,7 @@ test("server-renders the complete Sarthak portfolio", async () => {
   assert.doesNotMatch(html, /Some people I.ve worked with/);
   assert.match(html, /Selected brands &amp; creators/i);
   assert.match(html, /Selected brands and creators Sarthak has worked with/);
-  assert.match(html, /Across YouTube, short-form, podcasts and social content\./);
+  assert.match(html, /Across YouTube, Shorts, podcasts and 2D motion\./);
   assert.match(html, /\/collaborators\/21st-capital\.svg/);
   assert.match(html, /\/collaborators\/btc-sessions\.webp/);
   assert.match(html, /\/collaborators\/roxom-tv\.png/);
@@ -195,10 +322,10 @@ test("server-renders the complete Sarthak portfolio", async () => {
   assert.match(html, /brands and creators around the world/);
   assert.match(html, /Book a 30-minute call\./);
   assert.match(html, /Send me a project message\./);
-  assert.match(html, />Connect <span/);
+  assert.match(html, /class="connect-label">Connect<\/span>/);
   assert.match(html, /checking availability/i);
   assert.doesNotMatch(html, /\b2 slots available\b/i);
-  assert.match(html, /class="header-location"/);
+  assert.doesNotMatch(html, /class="header-location"/);
   assert.match(html, /New Delhi/i);
   assert.match(html, /\/sarthak-about-960\.webp/);
   assert.doesNotMatch(html, /Press|to copy email/);
@@ -209,6 +336,7 @@ test("server-renders the complete Sarthak portfolio", async () => {
   assert.match(html, /https:\/\/www\.youtube\.com\/@sarthakeai/);
   assert.match(html, /https:\/\/www\.instagram\.com\/sarthak\.eai/);
   assert.match(html, /https:\/\/x\.com\/sarthakeai/);
+  assert.match(html, /https:\/\/www\.linkedin\.com\/in\/sarthakeai/);
   assert.doesNotMatch(html, /codex-preview|react-loading-skeleton|Your site is taking shape|Ready for your video|coming soon|Client names and links can be added/i);
 });
 
@@ -243,7 +371,7 @@ test("keeps both testimonials real, stacked, exact, and accessible", async () =>
 });
 
 test("keeps interaction scoped and accessibility preferences explicit", async () => {
-  const [page, aboutContent, aboutStory, pageFrame, siteFooter, layout, header, booking, availabilityRoute, contactForm, contactSubmit, portfolio, shortFormViewer, shortFormRoute, workPage, workShortFormCard, caseStudyMedia, nativePortfolioVideo, mediaPlayback, data, youtubeShowcase, youtubeData, youtubeRoute, theme, timeline, css, worker, viteConfig, swanLogo, favicon, nextConfig, motionRoute, caseStudyData, projectCaseStudy, documentScrollLock] = await Promise.all([
+  const [page, aboutContent, aboutStory, pageFrame, siteFooter, layout, header, booking, availabilityRoute, contactForm, contactSubmit, portfolio, shortFormViewer, shortFormRoute, workPage, workShortFormCard, caseStudyMedia, nativePortfolioVideo, mediaPlayback, data, youtubeShowcase, youtubeData, youtubeRoute, theme, timeline, css, worker, viteConfig, swanLogo, favicon, nextConfig, motionRoute, caseStudyData, projectCaseStudy, documentScrollLock, clientLogoMarquee] = await Promise.all([
     readFile(new URL("../app/page.tsx", import.meta.url), "utf8"),
     readFile(new URL("../app/about-content.ts", import.meta.url), "utf8"),
     readFile(new URL("../app/AboutStoryExperience.tsx", import.meta.url), "utf8"),
@@ -279,12 +407,14 @@ test("keeps interaction scoped and accessibility preferences explicit", async ()
     readFile(new URL("../app/case-study-data.ts", import.meta.url), "utf8"),
     readFile(new URL("../app/ProjectCaseStudy.tsx", import.meta.url), "utf8"),
     readFile(new URL("../app/document-scroll-lock.ts", import.meta.url), "utf8"),
+    readFile(new URL("../app/ClientLogoMarquee.tsx", import.meta.url), "utf8"),
   ]);
   assert.doesNotMatch(page, /^"use client"/);
-  assert.doesNotMatch(layout, /next\/headers|generateMetadata/);
+  assert.doesNotMatch(layout, /generateMetadata/);
+  assert.match(layout, /headers\(\)\)\.get\("x-site-script-nonce"\)/);
   assert.match(layout, /metadataBase/);
-  assert.match(layout, /const title = "Sarthak Sharma - Video Editor for Brands & Creators"/);
-  assert.match(layout, /siteName: "Sarthak Sharma"/);
+  assert.match(layout, /const title = "Video Editor for YouTube, Shorts & Brands \| Sarthak Sharma"/);
+  assert.match(layout, /siteName: "Sarthak EAI"/);
   assert.match(layout, /icon:\s*\[[\s\S]*?\/favicon\.ico[\s\S]*?favicon-16x16\.png[\s\S]*?favicon-32x32\.png[\s\S]*?favicon-48x48\.png/);
   assert.match(layout, /shortcut: "\/favicon\.ico"/);
   assert.match(layout, /manifest: "\/site\.webmanifest"/);
@@ -294,16 +424,16 @@ test("keeps interaction scoped and accessibility preferences explicit", async ()
   assert.match(favicon, /<g fill="#000000"/);
   assert.match(favicon, /fill="#ff0000"/);
   assert.doesNotMatch(favicon, /prefers-color-scheme|<style>/);
-  assert.match(layout, /history\.scrollRestoration = 'manual'/);
+  assert.match(layout, /history\.scrollRestoration = 'auto'/);
   assert.match(layout, /history\.replaceState/);
   assert.match(layout, /window\.scrollTo\(0, 0\)/);
   assert.match(layout, /const isReload = navigation\?\.type === 'reload'/);
   assert.match(layout, /if \(isReload && location\.hash\) history\.replaceState/);
   assert.match(layout, /const hashTarget = isReload \? undefined : hashTargets\[location\.hash\]/);
-  assert.match(layout, /'#what-i-do': '#services'/);
+  assert.doesNotMatch(layout, /#services|#what-i-do/);
   assert.match(layout, /addEventListener\('pageshow'/);
   assert.doesNotMatch(layout, /event\.persisted \|\| location\.hash \|\| navigation\?\.type === 'back_forward'/);
-  assert.match(layout, /requestAnimationFrame\(\(\) => requestAnimationFrame\(resetToTop\)\)/);
+  assert.match(layout, /requestAnimationFrame\(\(\) => \{ topFrame = requestAnimationFrame\(resetToTop\); \}\)/);
   assert.match(layout, /addEventListener\('DOMContentLoaded', startTracking/);
   assert.match(layout, /addEventListener\('load', alignToHash/);
   assert.match(layout, /new ResizeObserver\(alignToHash\)/);
@@ -352,14 +482,14 @@ test("keeps interaction scoped and accessibility preferences explicit", async ()
   assert.doesNotMatch(css, /--playhead-default-position/);
   assert.match(css, /\.timeline-playhead::before\s*\{[^}]+width:\s*var\(--playhead-triangle-width\)[^}]+height:\s*var\(--playhead-triangle-height\)/s);
   assert.doesNotMatch(css, /@media \(max-width: 50rem\)[\s\S]+\.timeline-playhead\s*\{[^}]+(?:width|height):/s);
-  assert.match(css, /@media \(max-width: 50rem\)[\s\S]+\.site-header\s*\{[^}]+position:\s*relative[^}]+height:\s*calc\(4\.5rem \+ env\(safe-area-inset-top\)\)/s);
+  assert.match(css, /@media \(max-width: 50rem\)[\s\S]+\.site-header\s*\{[^}]+position:\s*fixed[^}]+height:\s*var\(--site-header-height\)/s);
+  assert.match(css, /\.site-header\s*\{[^}]+width:\s*calc\(100% - var\(--document-scrollbar-gap, 0px\)\)/s);
   assert.match(css, /\.site-header\.is-timeline-aware\s*\{[^}]+position:\s*fixed/s);
-  assert.match(css, /\.site-header\.is-timeline-aware\.is-past-timeline:not\(\.menu-open\)\s*\{[^}]+transform:\s*translate3d\(0, calc\(-100% - 1px\), 0\)/s);
-  assert.match(css, /@media \(max-width: 50rem\)[\s\S]+\.hero\s*\{[^}]+--hero-timeline-top:\s*5\.25rem/s);
+  assert.match(css, /\.site-header\.is-past-timeline:not\(\.menu-present\)\s*\{[^}]*transform: translate3d\(0, calc\(-100% - 1px\), 0\)/);
+  assert.match(css, /@media \(max-width: 50rem\)[\s\S]+\.hero\s*\{[^}]+--hero-timeline-top:\s*calc\(var\(--site-header-height\) \+ \.75rem\)/s);
   assert.match(css, /@media \(max-width: 50rem\)[\s\S]+\.timeline-clip-a\s*\{[^}]+width:\s*64%[^}]*\}[\s\S]+\.timeline-clip-b\s*\{[^}]+left:\s*64%[^}]+width:\s*36%/s);
-  assert.match(header, /const timeline = pathname === "\/" \? document\.querySelector<HTMLElement>\("\.hero-timeline"\) : null/);
-  assert.match(header, /timelineBoundary = window\.scrollY \+ timelineRect\.bottom - headerHeight/);
-  assert.match(header, /new ResizeObserver\(onViewportChange\)/);
+  assert.match(header, /const scrollTop = getDocumentScrollTop\(\)/);
+  assert.match(header, /const nextScrolled = scrollTop > 20/);
   assert.match(header, /window\.addEventListener\("scroll", onScroll, \{ passive: true \}\)/);
   assert.doesNotMatch(css, /timeline-sticky|is-stuck|timeline-marker|timeline-mobile|timeline-playhead-hit|timeline-navigation-active|timeline-scroll-offset|timeline-header-offset/);
   assert.doesNotMatch(page, /className="portrait"/);
@@ -386,7 +516,7 @@ test("keeps interaction scoped and accessibility preferences explicit", async ()
   assert.match(header, /window\.location\.assign\(href\)/);
   assert.match(header, /const navigateFromHeader = \(event: MouseEvent<HTMLAnchorElement>, href: string\)/);
   assert.match(header, /if \(!hash \|\| pathname !== "\/"\) return/);
-  assert.match(header, /\{links\.map\(\(link\) => <a key=\{link\.href\} href=\{link\.href\} onClick=\{\(event\) => navigateFromHeader\(event, link\.href\)\}>/);
+  assert.match(header, /\{links\.map\(\(link\) => <a key=\{link\.href\} href=\{link\.href\}[^>]*onClick=\{\(event\) => navigateFromHeader\(event, link\.href\)\}>/);
   assert.match(header, /const scrollWhenReady = \(\) => \{/);
   assert.match(header, /if \(attempts < 60\) \{\s*navigationFrameRef\.current = window\.requestAnimationFrame\(scrollWhenReady\)/);
   assert.match(header, /destination\.scrollIntoView\(\{ behavior: pendingMobileNavigation\.reducedMotion \? "auto" : "smooth", block: "start" \}\)/);
@@ -397,7 +527,7 @@ test("keeps interaction scoped and accessibility preferences explicit", async ()
   assert.match(booking, /availability\.slots === 1 \? "slot" : "slots"/);
   assert.match(booking, /Checking availability/);
   assert.match(booking, /View availability/);
-  assert.match(booking, /Today’s slots filled/);
+  assert.match(booking, /Book this week/);
   assert.match(booking, /left today/);
   assert.match(header, /className="mobile-availability"[\s\S]*?<span>\{availabilityLabel\}<\/span>/);
   assert.match(header, /InstagramLogo/);
@@ -405,22 +535,18 @@ test("keeps interaction scoped and accessibility preferences explicit", async ()
   assert.match(header, /YoutubeLogo/);
   assert.match(header, /Briefcase/);
   assert.match(css, /\.mobile-nav-utility\s*\{[^}]+--mobile-utility-gap:[^}]+gap:\s*var\(--mobile-utility-gap\)/s);
-  assert.match(css, /\.mobile-nav-socials svg\s*\{[^}]+width:\s*1\.5rem[^}]+height:\s*1\.5rem/s);
+  assert.match(css, /\.mobile-nav-socials svg\s*\{[^}]+width:\s*1\.2rem[^}]+height:\s*1\.2rem/s);
   assert.match(booking, /Intl\.DateTimeFormat\(\)\.resolvedOptions\(\)\.timeZone/);
   assert.match(booking, /timeZone: getVisitorTimeZone\(\)/);
   assert.match(booking, /\/api\/calendly-availability/);
   assert.doesNotMatch(header, /\/api\/calendly-availability|CALENDLY_BOOKING_COMPLETE_EVENT/);
   assert.equal(([header, booking].join("\n").match(/\/api\/calendly-availability/g) ?? []).length, 1);
-  assert.match(header, /Asia\/Kolkata/);
-  assert.match(header, /window\.setInterval\(updateClock, 1000\)/);
-  assert.match(header, /window\.clearInterval\(interval\)/);
-  assert.match(header, /header-location/);
-  assert.match(header, /mobile-local-time/);
+  assert.doesNotMatch(header, /header-location|mobile-local-time|delhiTimeFormatter/);
   assert.match(header, /availability-cta/);
   assert.match(header, /mobile-availability/);
-  assert.match(header, /New Delhi · <time ref=\{desktopTimeRef\}>--:--:--<\/time>/);
-  assert.match(header, /desktopTimeRef\.current\.textContent = time/);
-  assert.match(header, /\["#what-i-do", "#services"\]/);
+  assert.doesNotMatch(header, /#services|#what-i-do|What I do/);
+  assert.doesNotMatch(siteFooter, /#services|What I do/);
+  assert.doesNotMatch(data, /export const services/);
   assert.match(header, /window\.scrollTo\(\{ top: 0, behavior:/);
   assert.doesNotMatch(header, /from "next\/link"/);
   assert.match(header, /<a className="brand" href="\/" aria-label="Sarthak, home" onClick=\{navigateHome\}>/);
@@ -439,7 +565,7 @@ test("keeps interaction scoped and accessibility preferences explicit", async ()
   assert.match(css, /\.hero-left-anchor\s*\{[^}]+width:\s*100%[^}]+grid-template-columns:\s*minmax\(0, 1fr\)/s);
   assert.match(css, /\.hero-left-anchor > :is\(\.hero-portrait, h1, \.hero-intro\)\s*\{[^}]+grid-column:\s*1[^}]+margin-inline-start:\s*0/s);
   assert.match(css, /@media \(max-width: 28rem\)[\s\S]+\.hero \.hero-left-anchor > p\.hero-intro\s*\{[^}]+width:\s*min\(calc\(100% \+ \.5rem\), 39rem\)[^}]+font-size:\s*\.9375rem[^}]+line-height:\s*1\.64[^}]+text-align:\s*left[^}]+text-wrap-style:\s*auto/s);
-  assert.match(css, /@media \(max-width: 50rem\)[\s\S]+\.standalone-page\.work-index-page\s*\{[^}]+padding-top:\s*clamp\(3\.5rem, 10vw, 4rem\)/s);
+  assert.match(css, /@media \(max-width: 50rem\)[\s\S]+\.standalone-page\.work-index-page\s*\{[^}]+padding-top:\s*1\.5rem/s);
   assert.match(page, /<p className="hero-intro hero-reveal hero-delay-2">I’m a video editor and creator based in India\. I edit YouTube videos, shorts, podcasts and social content for brands and creators around the world\.<\/p>/);
   assert.match(css, /@media \(max-width: 50rem\)[\s\S]+\.hero-portrait\s*\{[^}]+border-radius:\s*12px/s);
   assert.match(css, /\.hero-portrait img\s*\{[^}]+object-fit:\s*cover/s);
@@ -459,21 +585,22 @@ test("keeps interaction scoped and accessibility preferences explicit", async ()
   assert.match(css, /font-size:\s*clamp\(1\.8rem, 7\.7vw, 2\.125rem\)/);
   assert.match(css, /transform:\s*translateY\(\.625rem\)/);
   assert.match(header, /className="mobile-nav-content"/);
-  assert.match(css, /\.mobile-nav\s*\{[^}]+background-color:\s*transparent[^}]+visibility:\s*hidden[^}]+transition:\s*background-color var\(--motion-medium\) var\(--ease-premium\), visibility 0s linear var\(--motion-medium\)/s);
-  assert.match(css, /\.menu-open \.mobile-nav\s*\{[^}]+background-color:\s*var\(--bg\)[^}]+transition-delay:\s*0s/s);
-  assert.doesNotMatch(css, /\.mobile-nav\s*\{[^}]+opacity:/s);
-  assert.match(css, /\.menu-open \.mobile-nav\s*\{[^}]+visibility:\s*visible[^}]+transition-delay:\s*0s/s);
-  assert.match(css, /\.mobile-nav-content\s*\{[^}]+opacity:\s*0[^}]+transform:\s*translateY\(\.25rem\)[^}]+transition:\s*opacity var\(--motion-medium\) var\(--ease-premium\), transform var\(--motion-medium\) var\(--ease-premium\)/s);
-  assert.match(css, /\.menu-open \.mobile-nav-content\s*\{[^}]+opacity:\s*1[^}]+transform:\s*none/s);
+  assert.match(css, /\.mobile-nav\s*\{[^}]+background-color:\s*var\(--bg\)[^}]+visibility:\s*hidden[^}]+opacity:\s*0[^}]+transition:\s*opacity var\(--motion-medium\) var\(--ease-premium\)/s);
+  assert.match(css, /\.menu-present \.mobile-nav\s*\{[^}]+visibility:\s*visible/s);
+  assert.match(css, /\.menu-open \.mobile-nav\s*\{[^}]+opacity:\s*1/s);
+  assert.match(css, /\.mobile-nav-content\s*\{[^}]+opacity:\s*0[^}]+transform:\s*translate3d\(0, 14px, 0\)[^}]+transition:\s*opacity 240ms var\(--ease-premium\), transform 240ms var\(--ease-premium\)/s);
+  assert.match(css, /\.menu-open \.mobile-nav\[data-revealed\] \.mobile-nav-content\s*\{[^}]+opacity:\s*1[^}]+transform:\s*none/s);
   assert.match(css, /\.mobile-nav-item\s*\{[^}]+opacity:\s*1[^}]+transition:\s*transform var\(--motion-fast\) var\(--ease-premium\)/s);
   assert.doesNotMatch(css, /\.mobile-nav-item\s*\{[^}]+transition:\s*opacity/s);
-  assert.match(css, /\.menu-open \.mobile-nav-item\s*\{[^}]+transition:\s*transform var\(--motion-medium\) var\(--ease-premium\) var\(--row-open-delay\)/s);
-  assert.match(css, /--row-open-delay:\s*245ms/);
+  assert.match(css, /\.site-header\.menu-open \.mobile-nav\[data-revealed\] \.mobile-nav-item\s*\{[^}]+transition:\s*transform 320ms var\(--ease-premium\) var\(--row-open-delay\)/s);
+  assert.match(css, /\.mobile-nav-item:nth-child\(5\)\s*\{\s*--row-open-delay:\s*125ms/);
   assert.match(css, /\.mobile-nav-item\.is-selected/);
-  assert.match(css, /scroll-margin-top:\s*5\.25rem/);
+  assert.match(css, /scroll-padding-top:\s*var\(--site-header-height\)/);
+  assert.match(css, /section\[id\]\s*\{\s*scroll-margin-top:\s*0;/);
   assert.match(css, /min-height:\s*100dvh/);
   assert.match(css, /\.mobile-nav-utility\s*\{[^}]+align-items:\s*center[^}]+text-align:\s*center/s);
-  assert.match(css, /\.mobile-availability\s*\{[^}]+min-height:\s*2\.875rem[^}]+border:\s*1px solid var\(--line\)[^}]+border-radius:\s*99rem/s);
+  assert.match(css, /\.mobile-availability\s*\{[^}]+min-height:\s*2\.875rem[^}]+border-radius:\s*var\(--control-radius\)/s);
+  assert.match(css, /\.mobile-availability::before\s*\{[^}]+border:\s*1px solid var\(--line\)/s);
   assert.match(css, /\.mobile-nav-socials\s*\{[^}]+justify-content:\s*center/s);
   assert.match(css, /env\(safe-area-inset-top\)/);
   assert.match(css, /env\(safe-area-inset-bottom\)/);
@@ -488,9 +615,9 @@ test("keeps interaction scoped and accessibility preferences explicit", async ()
   assert.match(portfolio, /project-open-media-only/);
   assert.match(portfolio, /const showMobileProjectCta = project\.id === "short-form-video" \|\| isXiaomiProject;/);
   assert.match(portfolio, /const hideProjectOverlay = mediaOnly && !showMobileProjectCta;/);
-  assert.match(portfolio, /!hideProjectOverlay \? <span>View project/);
-  assert.match(portfolio, /<h3 className="portfolio-category-heading" id="short-form-heading">/);
-  assert.match(portfolio, /<h3 className="portfolio-category-heading" id=\{`\$\{project\.id\}-heading`\}>/);
+  assert.match(portfolio, /!hideProjectOverlay \? <span>View <b/);
+  assert.match(portfolio, /<h3 className="portfolio-category-heading" id="short-form-heading" data-reveal>/);
+  assert.match(portfolio, /<h3 className="portfolio-category-heading" id=\{`\$\{project\.id\}-heading`\} data-reveal>/);
   assert.match(portfolio, /const hideCardProjectLink = project\.id === "youtube-long-form" \|\| project\.id === "podcast-interview"/);
   assert.match(portfolio, /!hideCardProjectLink && project\.externalUrl/);
   assert.match(portfolio, /project-eyebrow-separator/);
@@ -501,7 +628,7 @@ test("keeps interaction scoped and accessibility preferences explicit", async ()
   assert.match(portfolio, /selectedProject\.media/);
   assert.match(portfolio, /project\.category === "Short-form video"/);
   assert.match(portfolio, /shortProjects\.flatMap/);
-  assert.match(portfolio, /const shortInitialCount = 5/);
+  assert.match(portfolio, /const shortInitialCount = 6/);
   assert.match(portfolio, /shortMedia\.slice\(0, shortInitialCount\)/);
   assert.doesNotMatch(portfolio, /shortMedia\.slice\(shortInitialCount/);
   assert.match(portfolio, /const mobileShortMedia = shortMedia/);
@@ -515,7 +642,8 @@ test("keeps interaction scoped and accessibility preferences explicit", async ()
   assert.match(portfolio, /roles: \["Editing", "Captions", "Motion Graphics", "Sound Design"\]/);
   assert.match(portfolio, /<ShortFormProjectViewer open={shortFormViewerOpen}/);
   assert.doesNotMatch(portfolio, /video-modal-short-grid/);
-  assert.match(shortFormViewer, /caseStudies\.find\(\(study\) => study\.slug === "short-form-video"\)/);
+  assert.match(shortFormViewer, /const shortFormStudy = getCaseStudy\("short-form-video"\)/);
+  assert.match(shortFormViewer, /const nextShortFormStudy = getNextCaseStudy\("short-form-video"\)/);
   assert.match(shortFormViewer, /<CaseStudyMedia media=\{shortFormStudy\.media\}/);
   assert.match(shortFormViewer, /stopMediaWithin\(dialog\)/);
   assert.match(shortFormViewer, /dialog\.scrollTop = 0/);
@@ -523,8 +651,8 @@ test("keeps interaction scoped and accessibility preferences explicit", async ()
   assert.match(shortFormViewer, /<h2>Vertical edits<\/h2>/);
   assert.match(shortFormRoute, /<ShortFormRouteViewer \/>/);
   assert.match(workPage, /<WorkShortFormCard key=\{study\.slug\} study=\{study\}/);
-  assert.match(workShortFormCard, /<ShortFormProjectViewer open=\{viewerOpen\}/);
-  assert.match(workShortFormCard, /triggerRef\.current = event\.currentTarget/);
+  assert.equal((workShortFormCard.match(/<a href="\/work\/shorts"/g) ?? []).length, 3);
+  assert.doesNotMatch(workShortFormCard, /ShortsProjectLink|ShortFormProjectViewer|preventDefault/);
   assert.match(portfolio, /className=\{`short-card/);
   assert.match(portfolio, /data-reveal/);
   assert.match(portfolio, /className="short-card-control"/);
@@ -546,7 +674,7 @@ test("keeps interaction scoped and accessibility preferences explicit", async ()
   assert.match(nativePortfolioVideo, /video\.pause\(\)/);
   assert.match(nativePortfolioVideo, /activateMedia\(id, video\)/);
   assert.match(nativePortfolioVideo, /detail\.activeVideo === videoRef\.current/);
-  assert.match(nativePortfolioVideo, /preload=\{hasActivated \? "auto" : "metadata"\}/);
+  assert.match(nativePortfolioVideo, /preload=\{hasActivated \? "auto" : "none"\}/);
   assert.match(nativePortfolioVideo, /poster=\{hasPlayed \? undefined : poster\}/);
   assert.match(nativePortfolioVideo, /onTimeUpdate=\{\(event\) => setCurrentTime/);
   assert.doesNotMatch(nativePortfolioVideo, /showNativeControls|setShowNativeControls/);
@@ -593,10 +721,9 @@ test("keeps interaction scoped and accessibility preferences explicit", async ()
   assert.match(data, /roles: string\[\]/);
   assert.match(data, /export type ProjectMedia/);
   assert.match(data, /title: "Vertical edits for Swan & Roxom"/);
-  assert.match(data, /const selectedShortFormOrder = \[\s*"swan-01",\s*"swan-02",\s*"swan-04",\s*"roxom-04",\s*"swan-03",\s*"swan-05",\s*"roxom-01",\s*"swan-06",\s*"swan-07",\s*"roxom-02",\s*"swan-08",\s*"swan-09",\s*"roxom-03",\s*"swan-10",\s*\] as const;/s);
+  assert.match(data, /const selectedShortFormOrder = \[\s*"swan-01",\s*"swan-02",\s*"swan-04",\s*"roxom-04",\s*"swan-03",\s*"swan-05",\s*"roxom-01",\s*"swan-06",\s*"swan-07",\s*"roxom-02",\s*"swan-08",\s*"swan-09",\s*"roxom-03",\s*"swan-10",\s*"swan-12",\s*"swan-11",\s*\] as const;/s);
   assert.match(data, /export const selectedShortFormMedia: ProjectMedia\[\] = selectedShortFormOrder\.map/);
   assert.match(portfolio, /const shortMedia = selectedShortFormMedia;/);
-  assert.match(shortFormViewer, /caseStudies\.find/);
   assert.match(data, /title: "Roxom social edits"/);
   assert.match(data, /title: "Xiaomi 13 Pro review"/);
   assert.match(data, /title: "21st Capital introduction"/);
@@ -618,7 +745,7 @@ test("keeps interaction scoped and accessibility preferences explicit", async ()
   assert.doesNotMatch(page, /\(About me\)/i);
   assert.match(aboutStory, /className="about-story-trigger"/);
   assert.doesNotMatch(aboutStory, /button-primary about-story-trigger|cta-outline about-story-trigger/);
-  assert.match(aboutStory, /Read my story <span aria-hidden="true">↗<\/span>/);
+  assert.match(aboutStory, /Read my story <span aria-hidden="true"><ActionArrow \/><\/span>/);
   assert.match(aboutStory, /role="dialog"/);
   assert.match(aboutStory, /aria-modal=\{(?:mobilePhase|phase) === "open" \? "true" : undefined\}/);
   assert.match(aboutStory, /aria-expanded=\{desktopOpen \|\| mobileOpen\}/);
@@ -637,29 +764,27 @@ test("keeps interaction scoped and accessibility preferences explicit", async ()
   assert.match(aboutStory, /<strong>\{aboutStoryBio\.name\}<\/strong>\{aboutStoryBio\.details\}/);
   assert.match(aboutStory, /event\.key === "Escape"/);
   assert.match(aboutStory, /returnFocus\?\.focus/);
-  assert.match(css, /\.about-story-dialog\s*\{[^}]+width:\s*min\(96vw, 112\.5rem\)[^}]+overflow-y:\s*auto[^}]+border-radius:\s*0/s);
+  assert.match(css, /\.about-story-dialog\s*\{[^}]+width:\s*min\(94vw, 70rem\)[^}]+grid-template-columns:\s*45% 55%[^}]+border-radius:\s*\.875rem/s);
   assert.match(css, /@media \(max-width:\s*47\.9375rem\)[\s\S]+\.about-story-mobile-overlay\s*\{[^}]+position:\s*fixed[^}]+inset:\s*0[^}]+display:\s*grid[^}]+padding:\s*var\(--mobile-story-inset\)/s);
-  assert.match(css, /\.about-story-mobile\s*\{[^}]+height:\s*calc\(100dvh - \(2 \* var\(--mobile-story-inset\)\)\)[^}]+overflow-y:\s*auto[^}]+border-top:\s*3px solid var\(--accent\)/s);
-  assert.match(css, /\.editorial-overlay > \.editorial-panel\s*\{[^}]+translate3d\(0, \.75rem, 0\)[^}]+transition-property:\s*opacity, transform[^}]+transition-duration:\s*150ms/s);
+  assert.match(css, /\.about-story-mobile\s*\{[^}]+height:\s*calc\(100dvh - \(2 \* var\(--mobile-story-inset\)\)\)[^}]+overflow-y:\s*auto[^}]+border-radius:\s*\.75rem/s);
+  assert.match(css, /\.editorial-overlay > \.editorial-panel\s*\{[^}]+translate3d\(0, var\(--reveal-slide-distance\), 0\)[^}]+transition-property:\s*opacity, transform[^}]+transition-duration:\s*150ms/s);
   assert.doesNotMatch(css, /@keyframes editorial-(?:backdrop|panel)/);
-  assert.match(css, /\.about-story-mobile-head h2\s*\{[^}]+font-size:\s*clamp\(44px, 12\.5vw, 52px\)/s);
-  assert.match(css, /\.about-story-mobile-portrait\s*\{[^}]+aspect-ratio:\s*5\s*\/\s*6/s);
-  assert.match(css, /\.about-story-mobile-portrait img\s*\{[^}]+height:\s*100%[^}]+object-fit:\s*cover[^}]+object-position:\s*center 52%/s);
-  assert.match(css, /\.about-story-mobile-copy\s*\{[^}]+font-size:\s*clamp\(\.8125rem, 3\.45vw, \.875rem\)[^}]+font-style:\s*italic[^}]+line-height:\s*1\.6/s);
-  assert.match(css, /\.about-story-mobile-copy p \+ p\s*\{[^}]+margin-top:\s*1rem/s);
+  assert.match(css, /\.about-story-mobile-head h2\s*\{[^}]+font-size:\s*clamp\(2\.2rem, 9\.8vw, 2\.65rem\)/s);
+  assert.match(css, /\.about-story-mobile-portrait\s*\{[^}]+aspect-ratio:\s*4\s*\/\s*5/s);
+  assert.match(css, /\.about-story-mobile-portrait img\s*\{[^}]+height:\s*100%[^}]+object-fit:\s*cover[^}]+object-position:\s*center 82%/s);
+  assert.match(css, /\.about-story-mobile-copy\s*\{[^}]+font-style:\s*italic[^}]+line-height:\s*1\.62/s);
   assert.match(css, /\.about-story-trigger\s*\{[^}]+display:\s*inline-flex[^}]+gap:\s*\.7rem[^}]+border-bottom:\s*1px solid var\(--line\)[^}]+background:\s*transparent[^}]+font-size:\s*clamp\(1rem,[^}]+1\.125rem/s);
   assert.match(css, /\.about-story-trigger span\s*\{[^}]+color:\s*var\(--accent\)[^}]+transition:\s*transform 220ms var\(--ease-out\)/s);
   assert.match(css, /\.about-story-trigger:hover span\s*\{[^}]+translate\(\.18rem, -\.12rem\)/s);
   assert.doesNotMatch(css, /about-story-(?:mobile-)?panel-in|editorial-panel-in[^}]+scale\(/s);
-  assert.match(css, /\.about-story-body\s*\{[^}]+grid-template-columns:\s*minmax\(16\.875rem, 18rem\) minmax\(0, 1fr\)[^}]+gap:\s*clamp\(2\.625rem, 3\.4vw, 3\.25rem\)/s);
-  assert.match(css, /\.about-story-portrait\s*\{[^}]+max-width:\s*18rem[^}]+height:\s*28\.5rem/s);
-  assert.match(css, /@media \(max-width: 50rem\)[\s\S]+\.about-story-portrait\s*\{[^}]+aspect-ratio:\s*3\s*\/\s*4/s);
-  assert.match(aboutStory, /aboutStoryParagraphs\.slice\(0, 3\)[\s\S]+aboutStoryParagraphs\.slice\(3, 7\)[\s\S]+aboutStoryParagraphs\.slice\(7\)/);
-  assert.match(css, /\.about-story-columns\s*\{[^}]+grid-template-columns:\s*repeat\(3, minmax\(0, 1fr\)\)/s);
-  assert.match(css, /\.about-story-columns p\s*\{[^}]+color:\s*var\(--muted-strong\)[^}]+font-family:\s*var\(--font-geist-sans\), sans-serif[^}]+font-size:\s*clamp\(\.84375rem,[^}]+font-style:\s*italic[^}]+font-weight:\s*400[^}]+line-height:\s*1\.5/s);
-  assert.match(css, /\.about-story-columns p \+ p\s*\{[^}]+margin-top:\s*1rem/s);
-  assert.match(css, /\.about-story-columns \.about-story-intro\s*\{[^}]+color:\s*var\(--muted-strong\)/s);
-  assert.doesNotMatch(css, /\.about-story-columns \.about-story-intro\s*\{[^}]+font(?:-size|-style|-weight)?:/s);
+  assert.match(css, /\.about-story-portrait::after\s*\{[^}]+linear-gradient\(180deg, transparent 74%, rgba\(10, 10, 9, \.68\) 100%\)/s);
+  assert.match(css, /\.about-story-portrait img\s*\{[^}]+object-fit:\s*cover[^}]+object-position:\s*center 88%/s);
+  assert.match(css, /@media \(min-width: 48rem\) and \(max-width: 64rem\)[\s\S]+\.about-story-portrait\s*\{[^}]+aspect-ratio:\s*3\s*\/\s*4/s);
+  assert.match(aboutStory, /2016 · The Beginning[\s\S]+2020 · Turning Point[\s\S]+First Client · Upwork[\s\S]+The Craft[\s\S]+Today/);
+  assert.match(css, /\.about-story-timeline\s*\{[^}]+border-inline-start:\s*1px solid var\(--line\)/s);
+  assert.match(css, /\.about-story-node p\s*\{[^}]+color:\s*var\(--muted-strong\)[^}]+font-family:\s*var\(--font-geist-sans\), sans-serif[^}]+font-size:\s*\.95rem[^}]+font-style:\s*italic[^}]+font-weight:\s*400[^}]+line-height:\s*1\.64/s);
+  assert.match(css, /\.about-story-node p \+ p\s*\{[^}]+margin-top:\s*\.9rem/s);
+  assert.match(css, /\.about-story-intro\s*\{[^}]+color:\s*var\(--ink\)[^}]+font-style:\s*italic/s);
   assert.match(css, /\.about-story-intro strong\s*\{[^}]+font-style:\s*italic[^}]+font-weight:\s*700/s);
   assert.match(nextConfig, /source:\s*"\/about"[\s\S]+destination:\s*"\/#about"[\s\S]+permanent:\s*true/);
   assert.match(motionRoute, /getCaseStudy\("motion-brand-animation"\)/);
@@ -677,13 +802,16 @@ test("keeps interaction scoped and accessibility preferences explicit", async ()
   assert.match(page, /loadYouTubeShowcaseData/);
   assert.match(page, /<YouTubeShowcase initialData=\{youtubeShowcaseData\}/);
   assert.match(youtubeShowcase, /youtube-nocookie\.com\/embed\/\$\{videoId\}/);
-  assert.match(youtubeShowcase, /const \[carouselIndex, setCarouselIndex\] = useState\(0\)/);
-  assert.match(youtubeShowcase, /const \[playersMounted, setPlayersMounted\] = useState\(false\)/);
-  assert.match(youtubeShowcase, /playersMounted \? \(/);
+  assert.match(youtubeShowcase, /carouselIndex/);
+  assert.doesNotMatch(youtubeShowcase, /youtube-subscriber-stat/);
+  assert.match(youtubeShowcase, /const \[playerMounted, setPlayerMounted\] = useState\(false\)/);
+  assert.match(youtubeShowcase, /playerMounted && <iframe/);
+  assert.match(youtubeShowcase, /src=\{video.thumbnail\}/);
+  assert.doesNotMatch(youtubeShowcase, /cardRef|rootMargin: "400px 0px"/);
+  assert.match(youtubeShowcase, /data-media-player="youtube"/);
   assert.match(youtubeShowcase, /className="youtube-native-player"/);
-  assert.match(youtubeShowcase, /loading="lazy"/);
+  assert.match(youtubeShowcase, /loading="eager"/);
   assert.match(youtubeShowcase, /IntersectionObserver/);
-  assert.match(youtubeShowcase, /rootMargin: "400px 0px"/);
   assert.match(youtubeShowcase, /rootMargin: "800px 0px"/);
   assert.match(youtubeShowcase, /prewarmYouTubeResources/);
   assert.match(youtubeShowcase, /https:\/\/i\.ytimg\.com/);
@@ -695,16 +823,14 @@ test("keeps interaction scoped and accessibility preferences explicit", async ()
   assert.match(youtubeShowcase, /playsinline: "1"/);
   assert.match(youtubeShowcase, /origin,/);
   assert.doesNotMatch(youtubeShowcase, /ShareIcon|ClockIcon|YouTubeMarkIcon|PlayIcon|getYouTubeUrl|shareVideo/);
-  assert.doesNotMatch(youtubeShowcase, /youtube-player-meta|youtube-player-actions|youtube-watch-link|youtube-play|youtube-video-poster|youtube-facade/);
+  assert.doesNotMatch(youtubeShowcase, /youtube-player-meta|youtube-player-actions|youtube-watch-link|youtube-play(?:["\s]|>)|youtube-video-poster|youtube-facade/);
   assert.match(youtubeShowcase, /LBFTXoNNu_Q: 23/);
   assert.match(youtubeShowcase, /"5MWtToYnA00": 59/);
   assert.match(youtubeShowcase, /"2MW4freUkg8": 76/);
   assert.match(youtubeShowcase, /params\.set\("start", String\(startTime\)\)/);
   assert.match(youtubeShowcase, /enablejsapi: "1"/);
   assert.match(youtubeShowcase, /pausePlayersExcept/);
-  assert.match(youtubeShowcase, /pausePlayerIfHiddenAfterNavigation/);
   assert.match(youtubeShowcase, /activePlayerIdRef/);
-  assert.match(youtubeShowcase, /Math\.floor\(value \/ 1_000\)/);
   assert.doesNotMatch(youtubeShowcase, /formatViewCount|formatRelativeDate|youtube-video-details/);
   assert.doesNotMatch(youtubeShowcase, /youtube-duration/);
   assert.match(youtubeRoute, /loadYouTubeShowcaseData/);
@@ -714,19 +840,15 @@ test("keeps interaction scoped and accessibility preferences explicit", async ()
   assert.match(youtubeRoute, /durationSeconds <= LONG_FORM_MIN_SECONDS/);
   assert.match(youtubeRoute, /LONG_FORM_MIN_SECONDS = 180/);
   assert.match(youtubeRoute, /YOUTUBE_CACHE_TTL_MS/);
-  assert.match(css, /\.youtube-video-row\s*\{[^}]+display:\s*flex[^}]+translate3d\(var\(--youtube-track-offset, 0\)/s);
-  assert.match(css, /\.youtube-video-card\s*\{[^}]+flex:\s*0 0 46\.5%/s);
-  assert.match(css, /@media \(max-width: 64rem\)[\s\S]*?\.youtube-video-card\s*\{[^}]+flex-basis:\s*84%/);
-  assert.match(css, /@media \(max-width: 50rem\)[\s\S]*?\.youtube-video-card\s*\{[^}]+flex-basis:\s*100%/);
-  assert.match(css, /\.youtube-video-row\s*\{[^}]+touch-action:\s*pan-y/);
+  assert.match(css, /\.youtube-video-row\s*\{[^}]+display:\s*grid[^}]+grid-template-columns:\s*repeat\(3, minmax\(0, 1fr\)\)[^}]+gap:\s*20px/s);
+  assert.match(css, /@media \(max-width: 64rem\)[\s\S]*?\.youtube-video-row\s*\{[^}]+grid-template-columns:\s*repeat\(2, minmax\(0, 1fr\)\)/);
+  assert.match(css, /@media \(max-width: 40rem\)[\s\S]*?\.youtube-video-row\s*\{[^}]+display:\s*flex[^}]+translate3d/);
   assert.doesNotMatch(css, /\.youtube-video-row[^}]+scroll-snap-type/);
   assert.match(css, /\.youtube-video-frame\s*\{[^}]+border-radius:\s*0/);
   assert.match(css, /\.youtube-native-player\s*\{[^}]+position:\s*absolute[^}]+inset:\s*0[^}]+width:\s*100%[^}]+height:\s*100%[^}]+border:\s*0/s);
-  assert.doesNotMatch(css, /youtube-video-poster|youtube-facade|youtube-player-meta|youtube-player-actions|youtube-watch-link|\.youtube-play/);
-  assert.match(css, /\.youtube-navigation\s*\{\s*display:\s*flex/);
-  assert.match(css, /\.youtube-pagination\s*\{[^}]+gap:\s*\.5rem/);
-  assert.match(css, /\.youtube-arrows button\s*\{[^}]+width:\s*3rem[^}]+border-radius:\s*50%[^}]+background:\s*var\(--accent\)[^}]+color:\s*#fff/s);
-  assert.equal((data.match(/id: "swan-\d{2}"/g) ?? []).length, 10);
+  assert.doesNotMatch(css, /youtube-video-poster|youtube-facade|youtube-player-meta|youtube-player-actions|youtube-watch-link|\.youtube-play(?:\s|[,:{.#>]|$)/);
+  assert.match(css, /\.youtube-pagination\s*\{[^}]+display:\s*flex/);
+  assert.equal((data.match(/id: "swan-\d{2}"/g) ?? []).length, 12);
   assert.equal((data.match(/id: "roxom-\d{2}"/g) ?? []).length, 4);
   assert.doesNotMatch(portfolio, /project-meta-line/);
   assert.doesNotMatch(workPage, /project-eyebrow/);
@@ -742,7 +864,7 @@ test("keeps interaction scoped and accessibility preferences explicit", async ()
   assert.match(data, /export const clients: Client\[\] = \[/);
   assert.match(data, /name: "Swan Bitcoin"/);
   assert.match(data, /name: "Simply Bitcoin"/);
-  assert.match(data, /name: "Swan Bitcoin"[\s\S]+name: "Bitcoin Treasuries"[\s\S]+name: "Simply Bitcoin"[\s\S]+name: "Roxom"/);
+  assert.match(data, /name: "Bitcoin Treasuries"[\s\S]+name: "Swan Bitcoin"[\s\S]+name: "Simply Bitcoin"[\s\S]+name: "Roxom"/);
   assert.match(data, /width: number/);
   assert.match(data, /size\?: "standard" \| "wide" \| "tall" \| "padded"/);
   assert.match(data, /name: "BTC Sessions"[^\n]+size: "padded"/);
@@ -750,24 +872,35 @@ test("keeps interaction scoped and accessibility preferences explicit", async ()
   assert.match(page, /data-logo-presence=/);
   assert.match(css, /\.client-strip\s*\{[^}]+overflow:\s*hidden/s);
   assert.doesNotMatch(css, /\.client-strip[^}]+mask-image:/s);
-  assert.match(css, /data-theme-treatment="invert"/);
   assert.match(css, /data-logo-presence="strong"/);
-  assert.match(css, /\.client-logo-set img \{[^}]+filter:\s*none;[^}]+opacity:\s*\.82/s);
-  assert.match(css, /Approved dark-mode logo treatment/);
-  assert.match(css, /html\[data-theme="dark"\] \.client-logo-set img\[data-theme-treatment="invert"\][^}]+brightness\(\.9\) contrast\(\.9\)[^}]+opacity:\s*\.82/s);
-  assert.match(css, /html\[data-theme="dark"\] \.client-logo-set img\[data-logo-presence="strong"\][^}]+opacity:\s*\.88/s);
+  assert.match(css, /\.client-logo-set img \{[^}]+opacity:\s*\.82/s);
+  assert.match(css, /html\[data-theme="dark"\] \.client-logo-set img \{[^}]+opacity:\s*1\b/s);
+  assert.doesNotMatch(css, /\.client-logo-set[^{}]*\{[^{}]*\b(?:background(?:-color)?|box-shadow):/);
+  assert.doesNotMatch(css, /\.client-logo-set[^{}]*\{[^}]*\bfilter:\s*(?:grayscale|invert|brightness|contrast|saturate)\(/);
   assert.match(swanLogo, /#00305E/);
+  assert.doesNotMatch(swanLogo, /prefers-color-scheme/);
+  assert.match(css, /html\[data-theme="dark"\] \.client-logo-variant\[data-logo-theme="dark"\]\s*\{ display: inline-flex; \}/);
   assert.doesNotMatch(swanLogo, /currentColor/);
-  assert.match(css, /img\[src\$="\/collaborators\/swan-bitcoin\.svg"\][^}]+brightness\(0\) invert\(1\) brightness\(\.9\) contrast\(\.9\)/);
   assert.match(css, /\.client-strip::-webkit-scrollbar/);
-  assert.match(css, /animation:\s*collaborator-marquee 34s linear infinite/);
-  assert.match(css, /translate3d\(-50%, 0, 0\)/);
-  assert.match(css, /\.client-logo-set\[aria-hidden="true"\]\s*\{\s*display:\s*none/);
+  assert.doesNotMatch(css, /animation:\s*collaborator-marquee|@keyframes collaborator-marquee/);
+  assert.match(css, /\.client-strip\s*\{[^}]+cursor:\s*grab[^}]+touch-action:\s*pan-y[^}]+user-select:\s*none/s);
+  assert.match(css, /\.client-strip\.is-dragging\s*\{[^}]+cursor:\s*grabbing/s);
+  assert.match(clientLogoMarquee, /requestAnimationFrame/);
+  assert.match(clientLogoMarquee, /setPointerCapture/);
+  assert.match(clientLogoMarquee, /getCoalescedEvents/);
+  assert.match(clientLogoMarquee, /wrapPosition/);
+  assert.match(clientLogoMarquee, /velocity = autoplayVelocity \+ excessVelocity \* decay/);
+  assert.match(clientLogoMarquee, /prefers-reduced-motion: reduce/);
+  assert.match(clientLogoMarquee, /ResizeObserver/);
+  assert.match(clientLogoMarquee, /removeEventListener/);
+  assert.doesNotMatch(clientLogoMarquee, /useState/);
+  assert.match(css, /\.site-header\.is-scrolled\s*\{\s*--header-surface:/s);
+  assert.doesNotMatch(css, /\.site-header\.is-scrolled\s*\{[^}]+height:/s);
   assert.match(theme, /localStorage\.setItem\("theme"/);
-  assert.match(theme, /\*,\*::before,\*::after\{transition:none !important\}/);
+  assert.match(theme, /\*:not\(\.theme-toggle\):not\(\.theme-toggle \*\).*\{transition:none !important\}/);
   assert.match(theme, /void document\.body\.offsetHeight/);
   assert.match(theme, /requestAnimationFrame\(\(\) => \{\s*requestAnimationFrame\(\(\) => style\.remove\(\)\)/s);
-  assert.match(booking, /https:\/\/calendly\.com\/officialsarthakeai\/30min/);
+  assert.match(booking, /https:\/\/calendly\.com\/sarthakeai\/30min/);
   assert.match(booking, /url\.searchParams\.set\("hide_event_type_details", "1"\)/);
   assert.match(booking, /url\.searchParams\.set\("hide_gdpr_banner", "1"\)/);
   assert.match(booking, /url\.searchParams\.set\("embed_domain"/);
@@ -780,7 +913,7 @@ test("keeps interaction scoped and accessibility preferences explicit", async ()
   assert.match(availabilityRoute, /CALENDLY_EVENT_TYPE_URI/);
   assert.match(availabilityRoute, /\/event_type_available_times/);
   assert.match(availabilityRoute, /AVAILABILITY_LOOKAHEAD_MS = 48 \* 60 \* 60 \* 1000/);
-  assert.match(availabilityRoute, /CACHE_TTL_MS = 5 \* 60 \* 1000/);
+  assert.match(availabilityRoute, /CACHE_TTL_MS = 60 \* 1000/);
   assert.match(availabilityRoute, /resolveValidTimeZone/);
   assert.match(availabilityRoute, /countSlotsForLocalToday/);
   assert.doesNotMatch(availabilityRoute, /NEXT_PUBLIC_CALENDLY/);
@@ -791,13 +924,15 @@ test("keeps interaction scoped and accessibility preferences explicit", async ()
   assert.match(contactForm, /textarea name="message"[^>]+required/);
   assert.match(contactForm, /event\.nativeEvent\.isComposing \|\| event\.key !== "Enter" \|\| \(!event\.ctrlKey && !event\.metaKey\)/);
   assert.match(contactForm, /event\.currentTarget\.form\?\.requestSubmit\(\)/);
-  assert.match(contactForm, /aria-label="Your Name" placeholder="Your Name"/);
-  assert.match(contactForm, /aria-label="Your Email" placeholder="Your Email"/);
-  assert.match(contactForm, /aria-label="Your Message" placeholder="Your Message"/);
-  assert.doesNotMatch(contactForm, /<span>Name<\/span>|<span>Email<\/span>|<span>Message<\/span>/);
-  assert.match(contactForm, /Message sent\. I’ll get back to you soon\./);
+  assert.match(contactForm, /<span className="contact-field-label">Name<\/span>[\s\S]*?placeholder="Full name"/);
+  assert.match(contactForm, /<span className="contact-field-label">Email<\/span>[\s\S]*?placeholder="Work email"/);
+  assert.match(contactForm, /<span className="contact-field-label">Project details<\/span>[\s\S]*?placeholder="Project scope, deliverable format, timeline, and links to footage or references\."/);
+  assert.match(contactForm, /Thanks, I got your message\./);
+  assert.match(contactForm, /Within 6 hours/);
+  assert.match(contactForm, /Send another message/);
   assert.match(contactForm, /Something went wrong\. Please try again or email me directly\./);
-  assert.match(contactForm, /mailto:officialsarthakeai@gmail\.com/);
+  assert.match(contactForm, /mailto:work@sarthakeai\.com/);
+  assert.doesNotMatch(contactForm, /officialsarthakeai@gmail\.com/);
   assert.match(contactForm, /<div className="contact-form-actions">\s*<button className="contact-submit" type="submit" disabled=\{sending\}>[\s\S]*?<p className="contact-form-hint">/);
   assert.match(booking, /role="dialog"/);
   assert.match(booking, /aria-modal=\{phase === "open" \? "true" : undefined\}/);
@@ -812,12 +947,14 @@ test("keeps interaction scoped and accessibility preferences explicit", async ()
   assert.equal((booking.match(/className="overlay-focus-sentinel"/g) ?? []).length, 2);
   assert.match(css, /\.overlay-focus-sentinel\s*\{[^}]+clip-path:\s*inset\(50%\)/s);
   assert.match(booking, /className="booking-availability"/);
-  assert.match(booking, /className="booking-wordmark"/);
+  assert.match(booking, /className="booking-progress"/);
+  assert.match(booking, /role="status"/);
   assert.doesNotMatch(booking, /Book a call<\/p>|Let&rsquo;s connect\.<\/h2>/);
   assert.match(booking, /setCalendarSlow/);
   assert.match(booking, /Open Calendly/);
   assert.match(booking, /Booking controls must be used within BookingProvider/);
-  assert.match(booking, /requestIdleCallback/);
+  assert.doesNotMatch(booking, /requestAnimationFrame\(prepareCalendar\)/);
+  assert.match(layout, /type="speculationrules"/);
   assert.match(booking, /onPointerEnter/);
   assert.match(booking, /onPointerDown/);
   assert.match(booking, /context\.prepareCalendar\(\)/);
@@ -828,16 +965,17 @@ test("keeps interaction scoped and accessibility preferences explicit", async ()
   assert.doesNotMatch(booking, /\.load\(\)/);
   assert.match(page, /<PageFrame>/);
   assert.match(pageFrame, /<BookingProvider>/);
-  assert.equal((page.match(/<BookingTrigger/g) ?? []).length, 2);
+  assert.equal((page.match(/<ConnectButton/g) ?? []).length, 2);
   assert.match(page, /<ContactForm \/>/);
-  assert.match(page, /<div className="contact-form-intro">[\s\S]*?<p className="contact-route-label">Prefer to write\?<\/p>[\s\S]*?Send me a project message\.[\s\S]*?<a className="contact-email" href="mailto:work@sarthakeai\.com"><EnvelopeSimple[\s\S]*?work@sarthakeai\.com/);
+  assert.match(page, /<div className="contact-form-intro">[\s\S]*?<p className="contact-route-label">Prefer to write\?<\/p>[\s\S]*?Send me a project message\.[\s\S]*?Or email[\s\S]*?<a className="contact-email" href="mailto:work@sarthakeai\.com">work@sarthakeai\.com<\/a>[\s\S]*?<CopyEmailButton email="work@sarthakeai\.com" variant="ghost" \/>/);
+  assert.match(page, /<div className="contact-mobile-email-card">[\s\S]*?Or email[\s\S]*?work@sarthakeai\.com[\s\S]*?<CopyEmailButton email="work@sarthakeai\.com" variant="compact" \/>/);
   assert.doesNotMatch(page, /EmailShortcut|Press E/);
   assert.doesNotMatch(page, /officialsarthakeai@gmail\.com/);
   assert.match(css, /\.contact-form\s*\{/);
   assert.match(css, /\.contact-bottom, \.contact-form-intro\s*\{[^}]+grid-template-columns:\s*minmax\(12rem, \.75fr\) minmax\(0, 1\.25fr\)/s);
   assert.match(css, /\.contact-email\s*\{[^}]+border-bottom:\s*1px solid var\(--line\)/s);
   assert.match(css, /\.contact-form-actions\s*\{[^}]+display:\s*grid[^}]+gap:\s*\.65rem/);
-  assert.match(css, /\.contact-submit\s*\{[^}]+width:\s*100%[^}]+min-height:\s*3\.5rem[^}]+border-radius:\s*\.35rem[^}]+background:\s*var\(--ink\)[^}]+color:\s*var\(--bg\)/);
+  assert.match(css, /\.contact-submit\s*\{[^}]+width:\s*100%[^}]+min-height:\s*3\.5rem[^}]+border-radius:\s*\.75rem[^}]+background:\s*var\(--ink\)[^}]+color:\s*var\(--bg\)/);
   assert.doesNotMatch(css, /email-shortcut/);
   assert.match(theme, /role="switch"/);
   assert.match(theme, /aria-checked/);
@@ -846,9 +984,12 @@ test("keeps interaction scoped and accessibility preferences explicit", async ()
   assert.match(theme, /<svg/);
   assert.match(theme, /stroke="currentColor"/);
   assert.doesNotMatch(theme, /☀|☾|🌙/);
-  assert.doesNotMatch(theme, /prefers-color-scheme/);
-  assert.match(layout, /stored === 'dark' \? 'dark' : 'light'/);
-  assert.doesNotMatch(layout, /prefers-color-scheme/);
+  assert.match(theme, /prefers-color-scheme: dark/);
+  assert.match(theme, /localStorage\.removeItem\("theme"\)/);
+  assert.match(layout, /prefers-color-scheme: dark/);
+  assert.match(layout, /value === 'dark' \|\| value === 'light'/);
+  assert.match(layout, /data-theme="light"/);
+  assert.match(layout, /<meta name="color-scheme" content="light dark"\s*\/>/);
   assert.match(header, /aria-expanded/);
   assert.match(header, /body\.style\.overflow = "hidden"/);
   assert.match(css, /:focus-visible/);
@@ -859,10 +1000,9 @@ test("keeps interaction scoped and accessibility preferences explicit", async ()
   assert.match(css, /\.project-preview-triptych/);
   assert.match(css, /\.project-preview-triptych\s*\{[^}]+gap:\s*4px/s);
   assert.match(css, /\.project-preview-triptych figure\s*\{[^}]+border-radius:\s*clamp\(\.5rem, \.8vw, \.65rem\)[^}]+background:\s*transparent/s);
-  assert.match(css, /\.work-index-media \.work-index-short-form-preview\s*\{[^}]+gap:\s*3px[^}]+background:\s*transparent[^}]+transition:\s*transform 520ms var\(--ease-out\), filter 220ms ease-out/s);
-  assert.match(css, /\.work-index-media \.work-index-short-form-preview img\s*\{[^}]+object-fit:\s*cover[^}]+transform:\s*none[^}]+filter:\s*none[^}]+transition:\s*none/s);
-  assert.match(css, /\.work-index-media:hover > \.work-index-short-form-preview\s*\{[^}]+transform:\s*scale\(1\.025\)[^}]+filter:\s*saturate\(\.92\)/s);
-  assert.doesNotMatch(css, /\.work-index-media:hover \.work-index-short-form-preview img/);
+  assert.match(css, /\.work-index-media \.work-index-short-form-preview\s*\{[^}]+gap:\s*3px[^}]+background:\s*transparent[^}]+transition:\s*filter 220ms ease-out/s);
+  assert.match(css, /\.work-index-media:hover > \.work-index-short-form-preview\s*\{\s*filter:\s*saturate\(\.92\);\s*\}/);
+  assert.match(css, /\.work-index-media:hover \.work-index-short-form-preview img\s*\{[^}]+transform:\s*scale\(1\.025\)/);
   assert.doesNotMatch(css, /\.footer-inner::before/);
   assert.match(css, /\.footer-divider\s*\{[^}]+height:\s*1px[^}]+background:\s*var\(--footer-line\)/s);
   assert.match(css, /\.nonshort-category-grid\s*\{[^}]+repeat\(2, minmax\(0, 1fr\)\)/s);
@@ -871,7 +1011,7 @@ test("keeps interaction scoped and accessibility preferences explicit", async ()
   assert.match(css, /\.xiaomi-thumbnail-shell \.poster-fade\s*\{[^}]+opacity:\s*1[^}]+transition:\s*opacity 220ms ease-out/s);
   assert.doesNotMatch(css, /\.xiaomi-thumbnail-shell \.poster-fade\s*\{[^}]+scale:/s);
   assert.match(css, /\.shorts-grid\s*\{[^}]+repeat\(10, minmax\(0, 1fr\)\)/s);
-  assert.match(css, /\.button\.shorts-see-more\s*\{[^}]+min-height:\s*2\.75rem[^}]+padding:\s*0 1\.25rem[^}]+border-radius:\s*\.625rem[^}]+font-size:\s*\.875rem[^}]+font-weight:\s*600/s);
+  assert.match(css, /\.button\.shorts-see-more\s*\{[^}]+min-height:\s*2\.75rem[^}]+padding:\s*0 1\.25rem[^}]+border-radius:\s*var\(--control-radius\)[^}]+font-size:\s*\.875rem[^}]+font-weight:\s*600/s);
   assert.match(css, /\.short-card\s*\{[^}]+aspect-ratio:\s*9\s*\/\s*16/s);
   assert.match(css, /\.short-card\s*\{[^}]+border-radius:\s*clamp\(1rem, 1\.35vw, 1\.25rem\)/s);
   assert.doesNotMatch(css, /shorts-expanded-wrapper|shorts-expanded-grid/);
@@ -899,18 +1039,18 @@ test("keeps interaction scoped and accessibility preferences explicit", async ()
   assert.match(css, /@media \(max-width: 42rem\)[\s\S]+\.portfolio-category-section \.portfolio-category-heading\s*\{[^}]+font-size:\s*var\(--portfolio-mobile-category-title-size\)[^}]+font-weight:\s*620[^}]+line-height:\s*\.98[^}]+letter-spacing:\s*-\.055em[^}]+text-align:\s*start/);
   assert.match(css, /@media \(max-width: 42rem\)[\s\S]+\.shorts-grid\s*\{[^}]+repeat\(2, minmax\(0, 1fr\)\)/);
   assert.match(css, /@media \(max-width: 42rem\)[\s\S]+\.mobile-short-project-card \.project-visual\s*\{\s*aspect-ratio:\s*27 \/ 16/);
-  assert.match(css, /@media \(max-width: 42rem\)[\s\S]+\.mobile-short-project-card \.project-preview-triptych\s*\{[^}]+repeat\(3, minmax\(0, 1fr\)\)[^}]+gap:\s*3px[^}]+background:\s*var\(--bg\)[^}]+transition:\s*transform 520ms var\(--ease-out\), filter 220ms ease-out/);
-  assert.match(css, /@media \(max-width: 42rem\)[\s\S]+\.mobile-short-project-card \.project-preview-triptych figure\s*\{[^}]+border-radius:\s*0[^}]+background:\s*transparent/);
-  assert.match(css, /@media \(max-width: 42rem\)[\s\S]+\.mobile-short-project-card \.project-preview-triptych img\s*\{[^}]+object-fit:\s*cover[^}]+transition:\s*none/);
-  assert.match(css, /@media \(max-width: 42rem\) and \(hover: hover\) and \(pointer: fine\)\s*\{[^}]+\.mobile-short-project-card:hover \.project-preview-triptych\s*\{[^}]+transform:\s*scale\(1\.025\)[^}]+filter:\s*saturate\(\.92\)/s);
-  assert.match(css, /\.mobile-short-project-card:hover \.project-preview-triptych img\s*\{[^}]+transform:\s*none[^}]+filter:\s*none/s);
-  assert.match(css, /@media \(max-width: 42rem\)[\s\S]+\.mobile-short-project-card \.project-open-mobile-cta\s*\{[^}]+align-items:\s*flex-end[^}]+justify-content:\s*flex-end[^}]+padding:\s*1rem/);
+  assert.match(css, /@media \(max-width: 42rem\)[\s\S]+\.mobile-short-project-card \.project-preview-triptych\s*\{[^}]+repeat\(3, minmax\(0, 1fr\)\)[^}]+gap:\s*3px[^}]+background:\s*var\(--bg\)[^}]+transition:\s*filter 220ms ease-out/);
+  assert.match(css, /\.mobile-short-project-card \.project-preview-triptych figure\s*\{[^}]+overflow:\s*hidden[^}]+border-radius:\s*\.3125rem/);
+  assert.match(css, /\.mobile-short-project-card \.project-preview-triptych img\s*\{[^}]+object-fit:\s*cover[^}]+transition:\s*transform 250ms ease/);
+  assert.match(css, /\.mobile-short-project-card:hover \.project-preview-triptych\s*\{\s*filter:\s*saturate\(\.92\);\s*\}/);
+  assert.match(css, /\.project-open\s*\{[^}]+align-items:\s*flex-end[^}]+justify-content:\s*flex-end[^}]+padding:\s*\.75rem/);
   assert.match(css, /@media \(max-width: 42rem\)[\s\S]+\.video-modal-short-form \.video-modal-media-portrait\s*\{[^}]+repeat\(2, minmax\(0, 1fr\)\)/);
   assert.match(css, /@media \(max-width: 42rem\)[\s\S]+\.short-form-project-viewer :is\(\.short-form-viewer-description, \.short-form-viewer-supporting-copy\)\s*\{\s*display:\s*none/);
   assert.match(css, /@media \(max-width: 42rem\)[\s\S]+\.short-form-project-viewer \.case-study-media\.is-portrait\s*\{[^}]+repeat\(2, minmax\(0, 1fr\)\)[^}]+gap:\s*\.5rem 6px/);
   assert.match(css, /@keyframes mobile-project-modal-panel-in\s*\{\s*from\s*\{[^}]+translateY\(2rem\)[^}]+\}\s*to\s*\{[^}]+translateY\(0\)/);
   assert.match(css, /@media \(max-width: 42rem\)[\s\S]+\.video-modal-inner\s*\{[^}]+animation-name:\s*mobile-project-modal-panel-in[^}]+animation-duration:\s*480ms/);
-  assert.match(css, /@media \(max-width: 42rem\)[\s\S]+\.short-form-project-viewer \.video-modal-inner\s*\{[^}]+max-height:\s*84dvh[^}]+border-radius:\s*1\.25rem 1\.25rem 0 0/);
+  assert.match(css, /@media \(max-width: 42rem\)[\s\S]+\.short-form-project-viewer\s*\{[^}]+--project-modal-height-cap:\s*84dvh/);
+  assert.match(css, /@media \(max-width: 42rem\)[\s\S]+\.short-form-project-viewer \.video-modal-inner\s*\{[^}]+border-radius:\s*1rem/);
   assert.match(css, /@media \(max-width: 42rem\)[\s\S]+\.short-form-project-viewer \.case-study-roles\s*\{[^}]+flex-wrap:\s*nowrap[^}]+gap:\s*\.9rem/);
   assert.doesNotMatch(css, /\.portfolio-native-video:not\(\[controls\]\)::-webkit-media-controls/);
   assert.match(css, /@media \(max-width: 42rem\)[\s\S]+\.short-form-viewer-desktop-copy\s*\{\s*display:\s*none[\s\S]+?\.short-form-viewer-mobile-copy\s*\{\s*display:\s*block/);
@@ -921,12 +1061,13 @@ test("keeps interaction scoped and accessibility preferences explicit", async ()
   assert.match(projectCaseStudy, />The edit \/ approach</);
   assert.match(projectCaseStudy, /className="case-study-next"/);
   assert.match(caseStudyMedia, /role="region" aria-label=\{`Selected media for/);
-  assert.match(shortFormViewer, /className="short-form-viewer-meta"/);
-  assert.match(shortFormViewer, /shortFormStudy\.platforms\.join/);
+  assert.doesNotMatch(shortFormViewer, /short-form-viewer-meta|case-study-details|short-form-viewer-supporting-copy/);
   assert.match(portfolio, /className="filter-label-compact"/);
   assert.match(portfolio, /lockDocumentScroll\(\)/);
   assert.match(shortFormViewer, /lockDocumentScroll\(\)/);
   assert.match(documentScrollLock, /body\.style\.position = "fixed"/);
+  assert.match(documentScrollLock, /root\.style\.setProperty\("--document-scrollbar-gap", `\$\{scrollbarGap\}px`\)/);
+  assert.match(documentScrollLock, /root\.style\.removeProperty\("--document-scrollbar-gap"\)/);
   assert.match(documentScrollLock, /window\.scrollTo\(0, scrollY\)/);
   assert.match(css, /\.case-study-meta\s*\{[^}]+repeat\(3, minmax\(0, 1fr\)\)/s);
   assert.match(css, /\.case-study-page > \.standalone-page-header\s*\{[^}]*border-bottom:\s*0/);
@@ -947,26 +1088,24 @@ test("keeps interaction scoped and accessibility preferences explicit", async ()
   assert.match(css, /\.button\s*\{[^}]+border-radius:\s*var\(--control-radius\)/s);
   assert.match(css, /\.button\s*\{[^}]+min-height:\s*3\.5rem[^}]+font-size:\s*1rem[^}]+font-weight:\s*600/s);
   assert.match(page, /className="button button-secondary" href="#work"/);
-  assert.match(page, /className="button button-primary cta-outline hero-connect"/);
-  assert.match(page, /className="button button-primary cta-outline contact-connect"/);
-  assert.match(css, /\.button\.button-primary\.cta-outline\s*\{[^}]+border-color:\s*var\(--accent\)[^}]+border-radius:\s*var\(--control-radius\)[^}]+background:\s*transparent[^}]+color:\s*var\(--accent\)[^}]+transition:\s*transform var\(--press-speed\) ease-out, border-color 200ms ease-out, background-color 200ms ease-out, color 200ms ease-out/s);
-  assert.match(css, /@media \(hover: hover\) and \(pointer: fine\)\s*\{[^}]+\.button\.button-primary\.cta-outline:hover\s*\{[^}]+background:\s*var\(--accent\)[^}]+color:\s*#fff[^}]+transform:\s*translateY\(-2px\)/s);
-  assert.match(css, /\.button\.button-primary\.cta-outline:active\s*\{[^}]+background:\s*var\(--accent\)[^}]+color:\s*#fff/s);
-  assert.match(css, /\.youtube-subscriber-stat strong\s*\{[^}]+font-size:\s*clamp\(1\.875rem, 2\.8vw, 2\.5rem\)/s);
+  assert.match(page, /<ConnectButton className="hero-connect"/);
+  assert.match(page, /<ConnectButton className="contact-connect"/);
+  assert.doesNotMatch(css, /\.youtube-subscriber-stat/);
   assert.doesNotMatch(css, /\.hero-connect\s*\{[^}]+text-transform:\s*uppercase/s);
   assert.match(css, /\.about-portrait/);
   assert.match(css, /\.booking-overlay\s*\{[^}]+--booking-overlay-x:\s*clamp\(2rem, 5vw, 6rem\)[^}]+--booking-overlay-y:\s*clamp\(1rem, 3vh, 2rem\)[^}]+padding:\s*var\(--booking-overlay-y\) var\(--booking-overlay-x\)/s);
-  assert.match(css, /\.booking-dialog\s*\{[^}]+width:\s*100%[^}]+height:\s*calc\(100dvh - \(2 \* var\(--booking-overlay-y\)\)\)[^}]+grid-template-rows:\s*auto minmax\(0, 1fr\)[^}]+background:\s*var\(--booking-stage\)/s);
+  assert.match(css, /\.booking-dialog\s*\{[^}]+width:\s*min\(100%, 60rem\)[^}]+height:\s*auto[^}]+max-height:\s*calc\(100dvh - \(2 \* var\(--booking-overlay-y\)\)\)[^}]+grid-template-rows:\s*auto minmax\(0, 1fr\)[^}]+background:\s*var\(--booking-stage\)/s);
   assert.match(css, /\.booking-dialog\s*\{[^}]+overflow:\s*hidden/s);
-  assert.match(css, /\.booking-calendar\s*\{[^}]+width:\s*min\(83rem, calc\(100% - 6rem\)\)[^}]+height:\s*min\(var\(--booking-calendar-height, 46\.875rem\), 100%\)[^}]+align-self:\s*center[^}]+justify-self:\s*center/s);
+  assert.match(css, /\.booking-calendar\s*\{[^}]+width:\s*100%[^}]+height:\s*min\(calc\(max\(var\(--booking-calendar-height, var\(--booking-calendar-fallback\)\), var\(--booking-calendar-min-height, 0px\)\) - var\(--booking-embed-trim-top\) - var\(--booking-embed-trim-bottom\) \+ 2 \* var\(--booking-frame-space\)\), calc\(100dvh - 2 \* var\(--booking-overlay-y\) - var\(--booking-topbar-height\) - 4px\)\)[^}]+padding:\s*var\(--booking-frame-space\)/s);
   assert.match(css, /\.booking-calendar iframe\s*\{[^}]+width:\s*100%[^}]+height:\s*100%[^}]+min-height:\s*0[^}]+opacity:\s*0/s);
-  assert.match(css, /\.booking-calendar:is\(\[data-flow="details"\], \[data-flow="confirmation"\]\)\s*\{[^}]+height:\s*min\(var\(--booking-calendar-height, 50rem\), 100%\)/s);
-  assert.match(css, /\.booking-wordmark\s*\{[^}]+width:\s*max-content[^}]+font-size:\s*clamp\(5\.5rem, 11vw, 12\.5rem\)[^}]+letter-spacing:\s*-\.025em[^}]+white-space:\s*nowrap[^}]+pointer-events:\s*none/s);
-  assert.match(css, /@media \(max-width: 50rem\)[\s\S]+\.booking-overlay\s*\{[^}]+--booking-overlay-x:\s*clamp\(\.625rem, 3vw, 1rem\)[^}]+--booking-overlay-y:\s*clamp\(\.625rem, 3vw, 1rem\)/s);
-  assert.match(css, /@media \(max-width: 50rem\)[\s\S]+\.booking-calendar\s*\{[^}]+height:\s*min\(var\(--booking-calendar-height, 44rem\), 100%\)/s);
+  assert.doesNotMatch(css, /\.booking-calendar:is\(\[data-flow="details"\], \[data-flow="confirmation"\]\)/, "booking steps must not change the iframe viewport");
+  assert.match(css, /\.booking-progress\s*\{[^}]+height:\s*3px[^}]+overflow:\s*hidden/s);
+  assert.match(css, /@media \(prefers-reduced-motion: no-preference\)\s*\{[^}]+\.booking-progress::before\s*\{[^}]+animation:\s*booking-progress-sweep/s);
+  assert.match(css, /@media \(max-width: 64rem\)[\s\S]+\.booking-overlay\s*\{[^}]+--booking-overlay-x:\s*clamp\(\.625rem, 3vw, 1rem\)[^}]+--booking-overlay-y:\s*clamp\(\.625rem, 3vw, 1rem\)/s);
+  assert.match(css, /@media \(max-width: 64rem\)[\s\S]+\.booking-dialog\s*\{[^}]+--booking-frame-space:\s*1rem[^}]+width:\s*min\(100%, 30rem\)/s);
   assert.match(css, /\.editorial-overlay\s*\{[^}]+visibility:\s*hidden[^}]+pointer-events:\s*none[^}]+transition-property:\s*opacity, visibility/s);
-  assert.match(css, /\.editorial-close\s*\{[^}]+min-height:\s*2\.75rem[^}]+align-items:\s*center[^}]+font:\s*\.71875rem/s);
-  assert.match(css, /\.editorial-close > span, \.editorial-close > i\s*\{[^}]+display:\s*inline-flex[^}]+align-items:\s*center[^}]+line-height:\s*1/s);
+  assert.match(css, /\.editorial-close\s*\{[^}]+width:\s*2\.75rem[^}]+height:\s*2\.75rem[^}]+min-height:\s*2\.75rem[^}]+border-radius:\s*50%/s);
+  assert.match(css, /\.editorial-close > svg\s*\{[^}]+display:\s*block/s);
   assert.doesNotMatch(css, /\.editorial-close i\s*\{[^}]+font-size:/s);
   assert.match(css, /--booking-stage:\s*#f2f0ea/);
   assert.match(css, /html\[data-theme="dark"\][\s\S]+--booking-stage:\s*#0f0f0e/s);
@@ -977,8 +1116,8 @@ test("keeps interaction scoped and accessibility preferences explicit", async ()
   assert.match(css, /prefers-reduced-transparency:\s*reduce/);
   assert.match(css, /prefers-contrast:\s*more/);
   assert.match(css, /\.footer-upper[^}]+grid-template-columns:\s*minmax\(0, 1fr\) auto/s);
-  assert.match(css, /\.footer-directory[^}]+grid-template-columns:\s*repeat\(2, minmax\(0, 1fr\)\)/s);
-  assert.match(css, /\.footer-link-icon\s*\{[^}]+width:\s*1\.3125rem[^}]+height:\s*1\.3125rem/s);
+  assert.match(css, /\.footer-directory[^}]+grid-template-columns:\s*minmax\(0, \.75fr\) minmax\(0, \.95fr\) minmax\(0, 1\.2fr\)/s);
+  assert.match(css, /\.footer-link-icon\s*\{[^}]+width:\s*1\.15rem[^}]+height:\s*1\.15rem/s);
   assert.match(siteFooter, /href:\s*"mailto:work@sarthakeai\.com"/);
   assert.match(siteFooter, /<p className="footer-quote">TRUST THE PROCESS\.<\/p>/);
   assert.doesNotMatch(page, /<small>work@sarthakeai\.com<\/small>/);
@@ -991,7 +1130,7 @@ test("keeps interaction scoped and accessibility preferences explicit", async ()
   assert.match(css, /@media \(max-width: 42rem\)[\s\S]+\.footer-quote[^}]+justify-self:\s*center[^}]+text-align:\s*center/);
   assert.match(css, /@media \(max-width: 42rem\)[\s\S]+\.footer-copyright[^}]+justify-self:\s*center[^}]+text-align:\s*center/);
   assert.match(css, /\.footer-quote\s*\{[^}]+font:[^}]+var\(--font-geist-mono\)[^}]+letter-spacing:\s*\.12em/);
-  assert.match(css, /\.footer-back-to-top/);
+  assert.match(css, /\.footer-top-link/);
   assert.match(css, /\.footer-copyright\s*\{[^}]+text-align:\s*end/s);
   assert.doesNotMatch(css, /footer-nav-row|footer-nav-index|footer-social-links|social-icon/);
 });
@@ -1016,12 +1155,12 @@ test("counts only future Calendly starts on the visitor's local calendar day", (
 
 test("keeps initial visual assets lightweight", async () => {
   const [portrait, aboutPortrait, darkLogo, lightLogo] = await Promise.all([
-    stat(new URL("../public/sarthak-sharma.webp", import.meta.url)),
+    stat(new URL("../public/sarthak-sharma-2026-hq.webp", import.meta.url)),
     stat(new URL("../public/sarthak-about-1600.webp", import.meta.url)),
     stat(new URL("../public/eai-logo-dark.svg", import.meta.url)),
     stat(new URL("../public/eai-logo-light.svg", import.meta.url)),
   ]);
-  assert.ok(portrait.size < 20_000, `hero portrait is ${portrait.size} bytes`);
+  assert.ok(portrait.size < 400_000, `full-resolution hero portrait is ${portrait.size} bytes`);
   assert.ok(aboutPortrait.size < 800_000, `About portrait is ${aboutPortrait.size} bytes`);
   assert.ok(darkLogo.size < 3_000, `dark logo is ${darkLogo.size} bytes`);
   assert.ok(lightLogo.size < 3_000, `light logo is ${lightLogo.size} bytes`);
@@ -1034,7 +1173,7 @@ test("keeps portfolio media optimized and poster-led", async () => {
     "motion/motion-hashrateup-swan-preview.mp4",
     "motion/motion-swan-logo-preview.mp4",
     ...Array.from({ length: 4 }, (_, index) => `roxom/roxom-short-${String(index + 1).padStart(2, "0")}-preview.mp4`),
-    ...Array.from({ length: 10 }, (_, index) => `swan/swan-short-${String(index + 1).padStart(2, "0")}-preview.mp4`),
+    ...Array.from({ length: 12 }, (_, index) => `swan/swan-short-${String(index + 1).padStart(2, "0")}-preview.mp4`),
   ];
   const posterPaths = [
     "youtube/xiaomi-13-pro-poster.webp",
@@ -1044,15 +1183,16 @@ test("keeps portfolio media optimized and poster-led", async () => {
     "motion/motion-hashrateup-swan-poster.webp",
     "motion/motion-swan-logo-poster.webp",
     ...Array.from({ length: 4 }, (_, index) => `roxom/roxom-short-${String(index + 1).padStart(2, "0")}-poster.webp`),
-    ...Array.from({ length: 10 }, (_, index) => `swan/swan-short-${String(index + 1).padStart(2, "0")}-poster.webp`),
+    ...Array.from({ length: 12 }, (_, index) => `swan/swan-short-${String(index + 1).padStart(2, "0")}-poster.webp`),
   ];
   const videoStats = await Promise.all(videoPaths.map((path) => stat(new URL(`../public/work/${path}`, import.meta.url))));
   const posterStats = await Promise.all(posterPaths.map((path) => stat(new URL(`../public/work/${path}`, import.meta.url))));
   const totalVideoBytes = videoStats.reduce((total, file) => total + file.size, 0);
   const totalPosterBytes = posterStats.reduce((total, file) => total + file.size, 0);
-  assert.equal(videoStats.length, 18);
-  assert.equal(posterStats.length, 20);
-  assert.ok(totalVideoBytes < 82_000_000, `portfolio previews total ${totalVideoBytes} bytes`);
-  assert.ok(totalPosterBytes < 650_000, `portfolio posters total ${totalPosterBytes} bytes`);
+  assert.equal(videoStats.length, 20);
+  assert.equal(posterStats.length, 22);
+  assert.ok(totalVideoBytes < 100_000_000, `portfolio previews total ${totalVideoBytes} bytes`);
+  assert.ok(Math.max(...videoStats.map((file) => file.size)) < 25 * 1024 * 1024, "each preview stays within the hosting asset limit");
+  assert.ok(totalPosterBytes < 750_000, `portfolio posters total ${totalPosterBytes} bytes`);
   assert.ok(Math.max(...posterStats.map((file) => file.size)) < 50_000, "every portfolio poster stays below 50 KB");
 });

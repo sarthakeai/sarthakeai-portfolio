@@ -14,6 +14,11 @@ const isCodexSeatbeltSandbox = process.env.CODEX_SANDBOX === "seatbelt";
 const localBindingConfig = {
   main: "./worker/index.ts",
   compatibility_flags: ["nodejs_compat"],
+  ratelimits: [{
+    name: "PUBLIC_API_RATE_LIMITER",
+    namespace_id: "2026103001",
+    simple: { limit: 30, period: 60 as const },
+  }],
   assets: {
     binding: "ASSETS",
     run_worker_first: ["/work/**/*.mp4"],

@@ -5,7 +5,7 @@ export const aboutBodyCopy = [
 
 export const aboutPersonalNote = "Away from the timeline: photography, films, music, travel, cars and motorcycles.";
 
-export const homepageAboutIntro = "I started creating videos out of curiosity and ended up finding the part I loved most - the edit itself. Today, I work with brands and creators around the world, shaping YouTube videos, podcasts and social content with a focus on story, pacing and detail.";
+export const homepageAboutIntro = "I started creating videos out of curiosity and ended up finding the part I loved most - the edit itself. Today, I work with brands and creators around the world, using 2D motion, custom visuals, and AI tools when a scene needs something stock footage can't give.";
 
 export const aboutStoryBio = {
   name: "Sarthak Sharma",
@@ -20,7 +20,7 @@ export const aboutStoryParagraphs = [
   "From there, one project slowly became another.",
   "Over the years, I've had the opportunity to work with companies such as Swan Bitcoin, Roxom and Zimo Media, along with creators including BTC Sessions, Simply Bitcoin and others. What started with me figuring things out alone on a phone eventually turned into working with people and teams around the world.",
   "My approach to editing has changed a lot along the way. Earlier, I was mostly focused on making an edit look good. Today, I care much more about what the edit is actually doing for the story.",
-  "I'm less interested in adding things just because they look impressive. I'm more interested in pacing, structure, emotion, visual language and the small details that make someone want to keep watching. I like edits with depth - where the visuals, sound and story all feel connected instead of feeling like separate layers placed on top of each other.",
+  "I'm less interested in adding things just because they look impressive. I care about creative taste, pacing, visual language and the small details that make someone keep watching. I also use AI across custom 2D elements, original visuals and generated video scenes so my ideas aren't limited by generic stock - keeping visuals, sound and story built together.",
   "That is also why documentary-style work interests me so much. I enjoy having enough room to build an idea, create atmosphere and let a story develop instead of rushing from one moment to the next. It is the direction I would love to explore even more in the future.",
   "Today, I'm at a point I genuinely never expected when I first started making videos. I get to create, edit and work with people around the world doing something I actually enjoy.",
   "And I still approach it with the same curiosity that started everything.",

@@ -1,10 +1,20 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
+
+function applyDocumentTheme(next: "dark" | "light") {
+  document.documentElement.dataset.theme = next;
+  document.documentElement.style.colorScheme = next;
+  // The startup script sets an inline canvas color before CSS loads.
+  // Follow the live theme token afterwards, including the scrollbar gutter.
+  document.documentElement.style.backgroundColor = "var(--bg)";
+  document.querySelector('meta[name="theme-color"]')?.setAttribute("content", next === "dark" ? "#161614" : "#ffffff");
+}
 
 function suppressThemeTransitions(updateTheme: () => void) {
   const style = document.createElement("style");
-  style.textContent = "*,*::before,*::after{transition:none !important}";
+  // Keep the Sun/Moon switch pill gliding smoothly while preventing page-wide multi-speed theme flashes.
+  style.textContent = "*:not(.theme-toggle):not(.theme-toggle *),*:not(.theme-toggle):not(.theme-toggle *)::before,*:not(.theme-toggle):not(.theme-toggle *)::after{transition:none !important}";
   document.head.appendChild(style);
   updateTheme();
   void document.body.offsetHeight;
@@ -31,19 +41,46 @@ function MoonIcon() {
 }
 
 export function ThemeToggle() {
-  const [dark, setDark] = useState<boolean | null>(null);
+  const [dark, setDark] = useState(false);
+  const manualRef = useRef(false);
 
   useEffect(() => {
-    const frame = requestAnimationFrame(() => setDark(document.documentElement.dataset.theme === "dark"));
-    return () => cancelAnimationFrame(frame);
+    const media = window.matchMedia("(prefers-color-scheme: dark)");
+    const frame = requestAnimationFrame(() => {
+      const isDark = document.documentElement.dataset.theme === "dark";
+      document.querySelector('meta[name="theme-color"]')?.setAttribute("content", isDark ? "#161614" : "#ffffff");
+      setDark(isDark);
+    });
+
+    const onSystemChange = (event: MediaQueryListEvent) => {
+      let stored: string | null = null;
+      try { stored = localStorage.getItem("theme"); } catch { /* Ignore storage blocks. */ }
+      if (manualRef.current || stored === "dark" || stored === "light") return;
+      const next = event.matches ? "dark" : "light";
+      suppressThemeTransitions(() => {
+        applyDocumentTheme(next);
+        setDark(next === "dark");
+      });
+    };
+
+    media.addEventListener("change", onSystemChange);
+    return () => {
+      cancelAnimationFrame(frame);
+      media.removeEventListener("change", onSystemChange);
+    };
   }, []);
 
   const toggleTheme = () => {
     const next = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+    const matchesSystem = next === (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+    manualRef.current = !matchesSystem;
     suppressThemeTransitions(() => {
-      document.documentElement.dataset.theme = next;
-      document.documentElement.style.colorScheme = next;
-      localStorage.setItem("theme", next);
+      applyDocumentTheme(next);
+      // Theme switching still works when browser privacy settings block storage.
+      try {
+        if (matchesSystem) localStorage.removeItem("theme");
+        else localStorage.setItem("theme", next);
+      } catch { /* Keep the in-memory theme. */ }
       setDark(next === "dark");
     });
   };
@@ -55,7 +92,7 @@ export function ThemeToggle() {
       onClick={toggleTheme}
       role="switch"
       aria-label={dark ? "Switch to light mode" : "Switch to dark mode"}
-      aria-checked={dark ?? false}
+      aria-checked={dark}
       title={dark ? "Use light theme" : "Use dark theme"}
     >
       <span className="theme-track" aria-hidden="true">

@@ -3,10 +3,7 @@
 /* eslint-disable @next/next/no-img-element -- The supplied portfolio posters are the exact approved local thumbnails. */
 /* eslint-disable jsx-a11y/media-has-caption -- Timed-text files were not supplied for the portfolio preview edits. */
 
-import { CornersIn } from "@phosphor-icons/react/dist/csr/CornersIn";
-import { CornersOut } from "@phosphor-icons/react/dist/csr/CornersOut";
-import { SpeakerHigh } from "@phosphor-icons/react/dist/csr/SpeakerHigh";
-import { SpeakerSlash } from "@phosphor-icons/react/dist/csr/SpeakerSlash";
+import { CornersIn, CornersOut, SpeakerHigh, SpeakerSlash } from "./UiIcons";
 import { type CSSProperties, useCallback, useEffect, useRef, useState } from "react";
 import { activateMedia, MEDIA_PLAYBACK_EVENT, type MediaPlaybackEvent } from "./media-playback";
 
@@ -20,12 +17,14 @@ export function NativePortfolioVideo({
   src,
   poster,
   className,
+  priority = true,
 }: {
   id: string;
   title: string;
   src: string;
   poster: string;
   className?: string;
+  priority?: boolean;
 }) {
   const [isPlaying, setIsPlaying] = useState(false);
   const [hasActivated, setHasActivated] = useState(false);
@@ -176,7 +175,7 @@ export function NativePortfolioVideo({
         className={`portfolio-native-video${className ? ` ${className}` : ""}`}
         controls={false}
         playsInline
-        preload={hasActivated ? "auto" : "metadata"}
+        preload={hasActivated ? "auto" : "none"}
         poster={hasPlayed ? undefined : poster}
         aria-label={title}
         onLoadedMetadata={(event) => {
@@ -219,7 +218,7 @@ export function NativePortfolioVideo({
       </video>
 
       <div className={`video-modal-poster portfolio-native-video-idle${hasPlayed ? " is-resume" : ""}`}>
-        {!hasPlayed ? <img src={poster} alt="" draggable={false} /> : null}
+        {!hasPlayed ? <img src={poster} alt={title} loading={priority ? "eager" : "lazy"} fetchPriority={priority ? "high" : "auto"} decoding="async" draggable={false} /> : null}
         <button className={`portfolio-native-center-control${isPlaying ? " is-playing" : ""}`} type="button" onClick={(event) => { if (revealingTouchControlsRef.current) revealingTouchControlsRef.current = false; else togglePlayback(); if (event.detail > 0) event.currentTarget.blur(); }} aria-label={`${isPlaying ? "Pause" : "Play"} ${title}`}>
           <span aria-hidden="true" />
         </button>

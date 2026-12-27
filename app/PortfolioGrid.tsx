@@ -3,12 +3,15 @@
 /* eslint-disable @next/next/no-img-element -- Static WebP posters are pre-sized and optimized for this project. */
 /* eslint-disable jsx-a11y/media-has-caption -- Supplied portfolio previews use their source/open captions; separate timed-text files were not provided. */
 
+import { ActionArrow } from "./ActionArrow";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { activateMedia, MEDIA_PLAYBACK_EVENT, stopAllMedia, stopMediaWithin, type MediaPlaybackEvent } from "./media-playback";
 import { lockDocumentScroll } from "./document-scroll-lock";
 import { categories, projects, selectedShortFormMedia, shortFormProjectCopy, type Project, type ProjectMedia } from "./portfolio-data";
 import { NativePortfolioVideo } from "./NativePortfolioVideo";
 import { ShortFormProjectViewer } from "./ShortFormProjectViewer";
+import { ShortsProjectLink } from "./ShortsNavigation";
+import { ModalCloseButton } from "./ModalCloseButton";
 
 type ViewTransitionDocument = Document & {
   startViewTransition?: (update: () => void) => void;
@@ -94,8 +97,8 @@ function PortfolioVideo({ media, projectLabel, ratio }: { media: ProjectMedia; p
     if (!started) {
       return (
         <div className={`video-modal-poster video-modal-poster-${ratio}`}>
-          <PosterImage media={media} alt="" sizes="(max-width: 50rem) calc(100vw - 3rem), 64rem" />
-          <button type="button" onClick={startPlayback} aria-label={`Play ${media.title} — ${projectLabel} inside this website`}>
+          <PosterImage media={media} alt={`${media.title} - ${projectLabel}`} sizes="(max-width: 50rem) calc(100vw - 3rem), 64rem" />
+          <button type="button" onClick={startPlayback} aria-label={`Play ${media.title} - ${projectLabel} inside this website`}>
             <span aria-hidden="true" />
           </button>
         </div>
@@ -107,7 +110,7 @@ function PortfolioVideo({ media, projectLabel, ratio }: { media: ProjectMedia; p
         <iframe
           data-media-player="youtube"
           src={`https://www.youtube-nocookie.com/embed/${youtubeId}?autoplay=1&rel=0&playsinline=1`}
-          title={`${media.title} — ${projectLabel}`}
+          title={`${media.title} - ${projectLabel}`}
           allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen"
           allowFullScreen
           loading="lazy"
@@ -118,26 +121,37 @@ function PortfolioVideo({ media, projectLabel, ratio }: { media: ProjectMedia; p
 
   if (media.externalUrl) {
     return (
-      <a className={`video-modal-external video-modal-external-${ratio}`} href={media.externalUrl} target="_blank" rel="noopener noreferrer" aria-label={`Watch ${media.title} — ${projectLabel}, opens in a new tab`}>
-        <PosterImage media={media} alt={`${media.title} — ${projectLabel}`} sizes="(max-width: 50rem) calc(100vw - 3rem), 64rem" />
-        <span>Watch project <b aria-hidden="true">↗</b></span>
+      <a className={`video-modal-external video-modal-external-${ratio}`} href={media.externalUrl} target="_blank" rel="noopener noreferrer" aria-label={`Watch ${media.title} - ${projectLabel}, opens in a new tab`}>
+        <PosterImage media={media} alt={`${media.title} - ${projectLabel}`} sizes="(max-width: 50rem) calc(100vw - 3rem), 64rem" />
+        <span>Watch project <b aria-hidden="true"><ActionArrow /></b></span>
       </a>
     );
   }
 
   if (!media.videoUrl) {
-    return <img className="video-modal-still" src={media.poster} alt={`${media.title} — ${projectLabel}`} width={media.width} height={media.height} loading="lazy" decoding="async" />;
+    return <img className="video-modal-still" src={media.poster} alt={`${media.title} - ${projectLabel}`} width={media.width} height={media.height} loading="lazy" decoding="async" />;
   }
 
   return (
     <NativePortfolioVideo
       id={media.id}
-      title={`${media.title} — ${projectLabel}`}
+      title={`${media.title} - ${projectLabel}`}
       src={media.videoUrl}
       poster={media.poster}
     />
   );
 }
+
+const modalPricing = (id: string) =>
+  id === "youtube-long-form"
+    ? ["/pricing/long-form", "See YouTube pricing"]
+    : id === "podcast-interview"
+      ? ["/pricing/long-form", "See podcast pricing"]
+      : id === "21st-capital-introduction"
+        ? ["/pricing/brand-motion", "See brand intro pricing"]
+        : id === "motion-brand-animation"
+          ? ["/pricing/brand-motion", "See 2D motion pricing"]
+          : ["/pricing", "See pricing"];
 
 const categoryHeadings: Record<string, string> = {
   "Short-form video": "Short-form video.",
@@ -208,9 +222,9 @@ function ShortPreviewCard({
       className={`short-card${isPlaying ? " is-playing" : ""}`}
       data-reveal={reveal ? "" : undefined}
     >
-      <button className="short-card-open" type="button" onClick={(event) => { event.stopPropagation(); onOpen(event.currentTarget); }} aria-label={`View ${media.title} — ${project.client ?? project.title}`}>
+      <button className="short-card-open" type="button" onClick={(event) => { event.stopPropagation(); onOpen(event.currentTarget); }} aria-label={`View ${media.title} - ${project.client ?? project.title}`}>
         <figure>
-          <PosterImage media={media} alt="" sizes="(max-width: 42rem) 45vw, (max-width: 64rem) 30vw, 18vw" />
+          <PosterImage media={media} alt={`${media.title} - short-form video edit by Sarthak Sharma`} sizes="(max-width: 42rem) 45vw, (max-width: 64rem) 30vw, 18vw" />
           {hasStarted && media.videoUrl ? (
             <video ref={videoRef} playsInline preload="none" poster={media.poster} aria-hidden="true" onPlay={(event) => { activateMedia(media.id, event.currentTarget); setIsPlaying(true); }} onPause={() => setIsPlaying(false)} onEnded={() => setIsPlaying(false)}>
               <source src={media.videoUrl} type="video/mp4" />
@@ -248,30 +262,32 @@ function EditorialProjectCard({
   const hideProjectOverlay = mediaOnly && !showMobileProjectCta;
 
   return (
-    <article data-project-id={project.id} className={`project editorial-project-card${className ? ` ${className}` : ""}`} style={{ viewTransitionName: `project-${project.id}` }}>
+    <article data-project-id={project.id} data-reveal className={`project editorial-project-card${className ? ` ${className}` : ""}`} style={{ viewTransitionName: `project-${project.id}` }}>
       <div className={`project-visual ${project.tone}${hasPreviewMedia ? " has-media" : ""}`}>
         {hasPreviewMedia ? (
           <div className={`project-preview ${previewMedia.length > 1 ? "project-preview-triptych" : "project-preview-single"}`}>
             {previewMedia.map((media) => (
               <figure className={isXiaomiProject ? "xiaomi-thumbnail-shell" : undefined} key={media.id}>
-                <PosterImage media={media} alt={`${media.title} — ${project.client ?? project.title}`} sizes={previewMedia.length > 1 ? "(max-width: 42rem) calc((100vw - 3rem) / 3), 14rem" : "(max-width: 50rem) calc(100vw - 2.5rem), (max-width: 92rem) 45vw, 42rem"} priority={priority} fadeIn={isXiaomiProject} />
+                <PosterImage media={media} alt={`${media.title} - ${project.client ?? project.title}`} sizes={previewMedia.length > 1 ? "(max-width: 42rem) calc((100vw - 3rem) / 3), 14rem" : "(max-width: 50rem) calc(100vw - 2.5rem), (max-width: 92rem) 45vw, 42rem"} priority={priority} fadeIn={isXiaomiProject} />
               </figure>
             ))}
           </div>
         ) : <div className="project-art" aria-label={`${project.title} visual`}><strong>{project.artLabel}</strong></div>}
-        <button className={`project-open${showMobileProjectCta ? " project-open-mobile-cta" : ""}${hideProjectOverlay ? " project-open-media-only" : ""}`} type="button" onClick={(event) => onOpen(event.currentTarget)} aria-label={`View details for ${project.title}`}>
-          {!hideProjectOverlay ? <span>View project <b aria-hidden="true">↗</b></span> : null}
-        </button>
+        {project.id === "short-form-video" ? <ShortsProjectLink className="project-open project-open-mobile-cta" aria-label={`View details for ${project.title}`}>
+          <span>View <b aria-hidden="true"><ActionArrow /></b></span>
+        </ShortsProjectLink> : <button className={`project-open${showMobileProjectCta ? " project-open-mobile-cta" : ""}${hideProjectOverlay ? " project-open-media-only" : ""}`} type="button" onClick={(event) => onOpen(event.currentTarget)} aria-label={`View details for ${project.title}`}>
+          {!hideProjectOverlay ? <span>View <b aria-hidden="true"><ActionArrow /></b></span> : null}
+        </button>}
       </div>
       <div className="project-info">
         <div className="project-copy">
-          <h3>{project.caseStudySlug ? <a href={`/work/${project.caseStudySlug}`} onClick={(event) => { if (project.id !== "short-form-video") return; event.preventDefault(); onOpen(event.currentTarget); }}>{project.title}</a> : project.title}</h3>
+          <h3>{project.id === "short-form-video" ? <ShortsProjectLink>{project.title}</ShortsProjectLink> : project.caseStudySlug ? <a href={`/work/${project.caseStudySlug}`}>{project.title}</a> : project.title}</h3>
           <p>{project.description}</p>
-          <div className="project-role">
+          {project.roles.length > 0 ? <div className="project-role">
             <span className="project-label">My role</span>
             <ul aria-label={`Roles for ${project.title}`}>{project.roles.map((role) => <li key={role}>{role}</li>)}</ul>
-          </div>
-          {!hideCardProjectLink && project.externalUrl ? <a className="project-external-link" href={project.externalUrl} target="_blank" rel="noopener noreferrer">Watch project <span aria-hidden="true">↗</span></a> : null}
+          </div> : null}
+          {!hideCardProjectLink && project.externalUrl ? <a className="project-external-link" href={project.externalUrl} target="_blank" rel="noopener noreferrer">Watch project <span aria-hidden="true"><ActionArrow /></span></a> : null}
         </div>
         {project.result ? <div className="project-result"><strong>{project.result.value}</strong><span>{project.result.label}</span></div> : null}
       </div>
@@ -293,7 +309,7 @@ export function PortfolioGrid() {
   const shortProjects = projects.filter((project) => project.category === "Short-form video");
   const shortBase = shortProjects[0];
   const shortMedia = selectedShortFormMedia;
-  const shortFormProject: Project | null = shortBase ? {
+  const shortFormProject: Project | null = shortBase && shortMedia.length > 0 ? {
     ...shortBase,
     id: "short-form-video",
     title: shortFormProjectCopy.title,
@@ -303,7 +319,7 @@ export function PortfolioGrid() {
     description: shortFormProjectCopy.description,
     roles: [...new Set(shortProjects.flatMap((project) => project.roles))],
     media: shortMedia,
-    caseStudySlug: "short-form-video",
+    caseStudySlug: "shorts",
   } : null;
   const mobileShortMedia = shortMedia;
   const mobileShortFormProject: Project | null = shortFormProject ? {
@@ -314,8 +330,13 @@ export function PortfolioGrid() {
   const nonShortProjects = projects.filter((project) => project.category !== "Short-form video");
   const visibleNonShort = active === "All" ? nonShortProjects : nonShortProjects.filter((project) => project.category === active);
   const showShortForm = active === "All" || active === "Short-form video";
-  const visibleCategoryCount = (showShortForm ? 1 : 0) + visibleNonShort.length;
-  const shortInitialCount = 5;
+  const visibleCategories = new Set(visibleNonShort.map((project) => project.category));
+  if (showShortForm && shortFormProject) visibleCategories.add(shortFormProject.category);
+  const visibleCategoryCount = visibleCategories.size;
+  const workStatus = visibleCategoryCount > 0
+    ? `Showing ${visibleCategoryCount} portfolio ${visibleCategoryCount === 1 ? "category" : "categories"}.`
+    : active === "All" ? "No projects to show right now." : "No projects in this category right now.";
+  const shortInitialCount = 6;
 
   useEffect(() => {
     if (!filterReadyRef.current) {
@@ -354,6 +375,7 @@ export function PortfolioGrid() {
   };
 
   const closeShortFormProject = useCallback(() => setShortFormViewerOpen(false), []);
+  const restoreShortFormFocus = useCallback(() => shortFormReturnFocusRef.current?.focus({ preventScroll: true }), []);
 
   const closeProject = () => {
     stopMediaWithin(dialogRef.current);
@@ -397,7 +419,7 @@ export function PortfolioGrid() {
 
   return (
     <>
-      <div ref={filtersRef} className="filters" role="group" aria-label="Filter selected work">
+      <div ref={filtersRef} className="filters" data-reveal role="group" aria-label="Filter selected work">
         {categories.map((category) => (
           <button ref={(button) => { filterButtonRefs.current[category] = button; }} key={category} type="button" aria-label={category} aria-pressed={active === category} aria-controls="project-grid" className={active === category ? "active" : ""} onClick={() => selectCategory(category)}>
             <span className="filter-label-full">{categoryLabels[category].full}</span>
@@ -405,16 +427,16 @@ export function PortfolioGrid() {
           </button>
         ))}
       </div>
-      <p className="sr-only" aria-live="polite">Showing {visibleCategoryCount} portfolio {visibleCategoryCount === 1 ? "category" : "categories"}.</p>
+      <p className={visibleCategoryCount > 0 ? "sr-only" : "portfolio-empty"} aria-live="polite">{workStatus}</p>
       <div className="portfolio-sections" id="project-grid">
         {showShortForm && shortFormProject ? (
           <section className="portfolio-category-section short-form-section" id="short-form-section" aria-labelledby="short-form-heading">
-            <h3 className="portfolio-category-heading" id="short-form-heading"><a href="/work/short-form-video" onClick={(event) => { event.preventDefault(); openShortFormProject(event.currentTarget); }}>{categoryHeadings["Short-form video"]}</a></h3>
+            <h3 className="portfolio-category-heading" id="short-form-heading" data-reveal><ShortsProjectLink>{categoryHeadings["Short-form video"]}</ShortsProjectLink></h3>
             {mobileShortFormProject ? (
               <div className="short-form-mobile-content">
                 <EditorialProjectCard
                   project={mobileShortFormProject}
-                  priority
+                  priority={false}
                   previewCount={3}
                   mediaOnly
                   className="mobile-short-project-card"
@@ -429,7 +451,7 @@ export function PortfolioGrid() {
                   ))}
                 </div>
                 {shortMedia.length > 10 ? (
-                  <button className="button button-secondary shorts-see-more" type="button" aria-haspopup="dialog" onClick={(event) => openShortFormProject(event.currentTarget)}>
+                  <button className="button button-secondary shorts-see-more" data-reveal type="button" aria-haspopup="dialog" onClick={(event) => openShortFormProject(event.currentTarget)}>
                     See more
                   </button>
                 ) : null}
@@ -438,28 +460,28 @@ export function PortfolioGrid() {
         ) : null}
         {visibleNonShort.length ? (
           <div className={`nonshort-category-grid${visibleNonShort.length === 1 ? " is-single" : ""}`}>
-            {visibleNonShort.map((project, index) => (
+            {visibleNonShort.map((project) => (
               <section className={`portfolio-category-section nonshort-category-section nonshort-category-${project.id}`} key={project.id} aria-labelledby={`${project.id}-heading`}>
-                <h3 className="portfolio-category-heading" id={`${project.id}-heading`}>{categoryHeadings[project.category]}</h3>
-                <EditorialProjectCard project={project} priority={active === "All" && index < 2} onOpen={(trigger) => openProject(project, trigger)} />
+                <h3 className="portfolio-category-heading" id={`${project.id}-heading`} data-reveal>{categoryHeadings[project.category]}</h3>
+                <EditorialProjectCard project={project} priority={false} onOpen={(trigger) => openProject(project, trigger)} />
               </section>
             ))}
           </div>
         ) : null}
       </div>
 
-      <ShortFormProjectViewer open={shortFormViewerOpen} onClose={closeShortFormProject} onRestoreFocus={() => shortFormReturnFocusRef.current?.focus()} />
+      <ShortFormProjectViewer open={shortFormViewerOpen} onClose={closeShortFormProject} onRestoreFocus={restoreShortFormFocus} />
 
       {selectedProject ? (
-        <div className="video-modal" role="dialog" aria-modal="true" aria-labelledby="video-modal-title" aria-describedby="video-modal-description" onPointerDown={(event) => { if (event.target === event.currentTarget) closeProject(); }}>
-          <div ref={dialogRef} className="video-modal-inner">
+        <div className="video-modal" data-project={selectedProject.id} role="dialog" aria-modal="true" aria-labelledby="video-modal-title" aria-describedby="video-modal-description" onPointerDown={(event) => { if (event.target === event.currentTarget) closeProject(); }}>
+          <div ref={dialogRef} className="video-modal-inner" data-lenis-prevent>
             <div className="video-modal-head">
               <div>
                 {selectedProject.client || selectedProject.contentType ? <div className="project-eyebrow">{selectedProject.client ? <span>{selectedProject.client}</span> : null}{selectedProject.client && selectedProject.contentType ? <span className="project-eyebrow-separator" aria-hidden="true">·</span> : null}{selectedProject.contentType ? <span>{selectedProject.contentType}</span> : null}</div> : null}
                 <h2 id="video-modal-title">{selectedProject.title}</h2>
                 <p id="video-modal-description">{selectedProject.description}</p>
               </div>
-              <button ref={closeButtonRef} type="button" onClick={closeProject} aria-label="Close project details">Close</button>
+              <ModalCloseButton ref={closeButtonRef} onClick={closeProject} aria-label="Close project details" />
             </div>
             {selectedProject.media?.length ? (
               <div className={`video-modal-media video-modal-media-${selectedProject.ratio}`}>
@@ -473,14 +495,20 @@ export function PortfolioGrid() {
             ) : (
               <div className={`video-modal-art ${selectedProject.tone}`} aria-hidden="true"><strong>{selectedProject.artLabel}</strong></div>
             )}
-            <div className="video-modal-details">
-              <div className="project-role video-modal-role">
+            {selectedProject.roles.length > 0 || selectedProject.result ? <div className="video-modal-details">
+              {selectedProject.roles.length > 0 ? <div className="project-role video-modal-role">
                 <span className="project-label">My role</span>
                 <ul>{selectedProject.roles.map((role) => <li key={role}>{role}</li>)}</ul>
-              </div>
+              </div> : null}
               {selectedProject.result ? <div className="project-result"><strong>{selectedProject.result.value}</strong><span>{selectedProject.result.label}</span></div> : null}
+            </div> : null}
+            <div className="video-modal-actions">
+              {selectedProject.externalUrl ? <a className="text-link" href={selectedProject.externalUrl} target="_blank" rel="noopener noreferrer">{getYouTubeId(selectedProject.externalUrl) ? "Watch on YouTube" : "Watch project"} <span aria-hidden="true"><ActionArrow /></span></a> : null}
+              {(() => {
+                const [href, label] = modalPricing(selectedProject.id);
+                return <a className="video-modal-pricing-link" href={href}>{label} <span aria-hidden="true"><ActionArrow /></span></a>;
+              })()}
             </div>
-            {selectedProject.externalUrl ? <a className="text-link" href={selectedProject.externalUrl} target="_blank" rel="noopener noreferrer">{getYouTubeId(selectedProject.externalUrl) ? "Watch on YouTube" : "Watch project"} <span aria-hidden="true">↗</span></a> : null}
           </div>
         </div>
       ) : null}

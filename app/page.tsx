@@ -1,37 +1,54 @@
 /* eslint-disable @next/next/no-img-element -- This site ships hand-optimized responsive image assets without the Next image runtime. */
 
-import { BookingTrigger } from "./BookingExperience";
+import { ActionArrow } from "./ActionArrow";
+import { ConnectButton } from "./ConnectButton";
 import { AboutStoryExperience } from "./AboutStoryExperience";
 import { CalendarBlank } from "@phosphor-icons/react/dist/ssr/CalendarBlank";
 import { ChatText } from "@phosphor-icons/react/dist/ssr/ChatText";
-import { EnvelopeSimple } from "@phosphor-icons/react/dist/ssr/EnvelopeSimple";
 import { ClientTestimonials } from "./ClientTestimonials";
+import { ClientLogoMarquee } from "./ClientLogoMarquee";
 import { ContactForm } from "./ContactForm";
+import { CopyEmailButton } from "./CopyEmailButton";
 import { HeroTimeline } from "./HeroTimeline";
+import { HomepageFaq } from "./HomepageFaq";
+import { ImageWithFallback } from "./ImageWithFallback";
 import { PageFrame } from "./PageFrame";
 import { PortfolioGrid } from "./PortfolioGrid";
+import { PricingTrio } from "./PricingTrio";
 import { YouTubeShowcase } from "./YouTubeShowcase";
 import { loadYouTubeShowcaseData } from "./api/youtube-latest/route";
 import { homepageAboutIntro } from "./about-content";
-import { clients, services, stats } from "./portfolio-data";
+import { homepageFaqs } from "./faq-data";
+import { clients, stats } from "./portfolio-data";
+import { RATES } from "./pricing-data";
+import { finderFormats, finderSteps } from "./pricing-seo";
+import { serviceOfferings } from "./services-data";
 
 function ClientLogoSet({ duplicate = false }: { duplicate?: boolean }) {
   return (
     <div className="client-logo-set" aria-hidden={duplicate ? true : undefined}>
       {clients.map((client) => {
-        const logo = (
-          <img
-            src={client.logo}
+        const artwork = (src: string) => (
+          <ImageWithFallback
+            src={src}
             alt={duplicate ? "" : client.name}
             width={client.width}
             height={client.height}
             loading="eager"
             decoding="async"
-            data-theme-treatment={client.theme ?? "invert"}
+            draggable={false}
             data-logo-size={client.size ?? "standard"}
             data-logo-presence={client.presence ?? "balanced"}
+            fallback={<span className="client-logo-name" dir="auto">{client.name}</span>}
           />
         );
+
+        const logo = client.darkLogo ? (
+          <>
+            <span className="client-logo-variant" data-logo-theme="light">{artwork(client.logo)}</span>
+            <span className="client-logo-variant" data-logo-theme="dark">{artwork(client.darkLogo)}</span>
+          </>
+        ) : artwork(client.logo);
 
         if (duplicate || !client.url) return <span key={client.name}>{logo}</span>;
         return <a key={client.name} href={client.url} target="_blank" rel="noopener noreferrer" aria-label={`${client.name}, opens in a new tab`}>{logo}</a>;
@@ -46,9 +63,20 @@ export default async function Home() {
     {
       "@context": "https://schema.org",
       "@type": "WebSite",
-      name: "Sarthak Sharma",
-      alternateName: ["Sarthak EAI", "sarthakeai.com"],
+      "@id": "https://sarthakeai.com/#website",
+      name: "Sarthak EAI",
+      alternateName: ["sarthakeai", "sarthakeai.com"],
       url: "https://sarthakeai.com/",
+      publisher: { "@id": "https://sarthakeai.com/#person" },
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "ProfilePage",
+      "@id": "https://sarthakeai.com/#profile",
+      url: "https://sarthakeai.com/",
+      name: "Sarthak Sharma - Freelance Video Editor Portfolio",
+      isPartOf: { "@id": "https://sarthakeai.com/#website" },
+      mainEntity: { "@id": "https://sarthakeai.com/#person" },
     },
     {
       "@context": "https://schema.org",
@@ -59,14 +87,74 @@ export default async function Home() {
       url: "https://sarthakeai.com/",
       description: "Video editor and creator based in New Delhi, India, working with brands and creators worldwide.",
       image: "https://sarthakeai.com/sarthak-about-1600.webp",
-      jobTitle: "Video Editor & Creator",
+      jobTitle: "Video Editor",
+      email: "mailto:work@sarthakeai.com",
       address: { "@type": "PostalAddress", addressLocality: "New Delhi", addressCountry: "IN" },
+      knowsLanguage: ["English", "Hindi"],
+      hasOccupation: {
+        "@type": "Occupation",
+        name: "Freelance Video Editor",
+        occupationLocation: { "@type": "Country", name: "Worldwide" },
+      },
+      knowsAbout: [
+        "YouTube Video Editing",
+        "Short-Form Video Editing",
+        "YouTube Shorts & Instagram Reels Editing",
+        "Podcast & Interview Editing",
+        "Bitcoin & Fintech Video Editing",
+        "Brand Video Production",
+        "2D Motion Graphics",
+        "YouTube Thumbnail Design",
+        "Sound Design",
+      ],
       sameAs: [
         "https://www.instagram.com/sarthak.eai",
         "https://x.com/sarthakeai",
         "https://www.youtube.com/@sarthakeai",
+        "https://www.linkedin.com/in/sarthakeai",
         "https://www.upwork.com/freelancers/~01a047caaf8c8ed5b6",
       ],
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "Service",
+      "@id": "https://sarthakeai.com/#service",
+      name: "Video Editing Services for Brands & Creators",
+      description: "YouTube long-form editing, short-form vertical edits, podcast and interview editing, Bitcoin and fintech video editing, brand introductions, motion graphics and sound design for brands and creators worldwide.",
+      url: "https://sarthakeai.com/services",
+      provider: { "@id": "https://sarthakeai.com/#person" },
+      areaServed: "Worldwide",
+      serviceType: [
+        "YouTube Video Editing",
+        "Short-Form Video Editing",
+        "Podcast & Interview Editing",
+        "Bitcoin & Fintech Video Editing",
+        "Brand Introduction Videos",
+        "Motion Graphics & Sound Design",
+      ],
+      hasOfferCatalog: {
+        "@type": "OfferCatalog",
+        name: "Freelance Video Editing Services",
+        itemListElement: serviceOfferings.map((service, index) => ({
+          "@type": "Offer",
+          position: index + 1,
+          itemOffered: {
+            "@type": "Service",
+            name: service.title,
+            description: service.seoDescription,
+            url: `https://sarthakeai.com/services/${service.slug}`,
+          },
+        })),
+      },
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      mainEntity: homepageFaqs.map((faq) => ({
+        "@type": "Question",
+        name: faq.question,
+        acceptedAnswer: { "@type": "Answer", text: faq.answer },
+      })),
     },
   ];
   return (
@@ -74,47 +162,53 @@ export default async function Home() {
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }} />
         <section className="hero" id="top">
           <HeroTimeline />
-          <div className="hero-copy">
+          <div className="hero-copy" data-home-intro>
             <div className="hero-left-anchor">
               <figure className="hero-portrait hero-reveal">
-                <img src="/sarthak-sharma.webp" alt="Sarthak Sharma, video editor and creator" width="320" height="320" fetchPriority="high" />
+                <img
+                  src="/sarthak-sharma-2026-640.webp"
+                  srcSet="/sarthak-sharma-2026-640.webp 640w, /sarthak-sharma-2026-hq.webp 1254w"
+                  sizes="128px"
+                  alt="Sarthak Sharma, video editor and creator"
+                  width="1254"
+                  height="1254"
+                  fetchPriority="high"
+                />
               </figure>
               <h1 className="hero-reveal hero-delay-1">Hi, I’m Sarthak.</h1>
               <p className="hero-intro hero-reveal hero-delay-2">I’m a video editor and creator based in India. I edit YouTube videos, shorts, podcasts and social content for brands and creators around the world.</p>
             </div>
             <div className="hero-actions hero-reveal hero-delay-2">
-              <a className="button button-secondary" href="#work">See selected work <span aria-hidden="true">↓</span></a>
-              <BookingTrigger className="button button-primary cta-outline hero-connect">Connect <span aria-hidden="true">↗</span></BookingTrigger>
+              <a className="button button-secondary" href="#work">See selected work <span aria-hidden="true"><ActionArrow direction="down" /></span></a>
+              <ConnectButton className="hero-connect" />
             </div>
           </div>
         </section>
 
         {clients.length > 0 ? (
-          <section className="section selected-clients" aria-labelledby="selected-clients-title" data-reveal>
+          <section className="section selected-clients" aria-labelledby="selected-clients-title" data-reveal data-home-intro>
             <div className="clients-intro">
               <p className="kicker" id="selected-clients-title">Selected brands &amp; creators</p>
             </div>
-            <div className="client-strip" aria-label="Selected brands and creators Sarthak has worked with">
-              <div className="client-marquee-track">
-                <ClientLogoSet />
-                <ClientLogoSet duplicate />
-              </div>
-            </div>
-            <p className="clients-note">Across YouTube, short-form, podcasts and social content.</p>
+            <ClientLogoMarquee single={clients.length === 1}>
+              <ClientLogoSet />
+              {clients.length > 1 ? <ClientLogoSet duplicate /> : null}
+            </ClientLogoMarquee>
+            <p className="clients-note">Across YouTube, Shorts, podcasts and 2D motion.</p>
           </section>
         ) : null}
 
         <section className="section work" id="work">
-          <div className="section-head">
+          <div className="section-head" data-reveal>
             <div><p className="kicker">Selected work</p><h2>A look at<br />what I edit.</h2></div>
           </div>
           <PortfolioGrid />
         </section>
 
-        <section className="section about" id="about" data-reveal>
+        <section className="section about" id="about">
           <div className="about-grid">
-            <p className="kicker">About me</p>
-            <figure className="about-portrait">
+            <p className="kicker" data-reveal>About me</p>
+            <figure className="about-portrait" data-reveal>
               <img
                 src="/sarthak-about-960.webp"
                 srcSet="/sarthak-about-960.webp 960w, /sarthak-about-1600.webp 1600w"
@@ -126,7 +220,7 @@ export default async function Home() {
                 decoding="async"
               />
             </figure>
-            <div className="about-copy">
+            <div className="about-copy" data-reveal>
               <h2>I know the edit from both sides of the timeline.</h2>
               <p className="about-intro">{homepageAboutIntro}</p>
               <AboutStoryExperience />
@@ -137,19 +231,54 @@ export default async function Home() {
           </div>
         </section>
 
+        <YouTubeShowcase initialData={youtubeShowcaseData} />
+
         <ClientTestimonials />
 
-        <section className="section services" id="services" data-reveal>
-          <div className="services-intro">
-            <p className="kicker">What I do</p>
-            <p>I can handle the full edit from the first assembly to final exports, or work inside an existing team and workflow.</p>
-          </div>
-          <div className="service-list">
-            {services.map((service) => <article className="service" key={service.number}><span>{service.number}</span><h3>{service.title}</h3><p>{service.copy}</p><i aria-hidden="true">↗</i></article>)}
-          </div>
+        <section className="section home-pricing" id="pricing" aria-labelledby="pricing-heading">
+          <PricingTrio
+            variant="home"
+            finderFormats={finderFormats}
+            finderSteps={finderSteps}
+            headerSlot={
+              <>
+                <p className="kicker">Pricing</p>
+                <h2 id="pricing-heading" className="pricing-heading">Simple, direct rates.</h2>
+              </>
+            }
+            testStripSlot={
+              <>
+                <span className="pricing-match-badge" aria-hidden="true">Best fit</span>
+                <div className="pricing-test-strip__copy">
+                  <p className="pricing-test-strip__title">
+                    <strong>Judge the edit on your own footage.</strong>
+                  </p>
+                  <p className="pricing-test-strip__meta">
+                    Send raw clips for a finished 60s Short or 2-min YouTube cut in 1 day.
+                  </p>
+                </div>
+                <a className="pricing-cta pricing-cta--secondary pricing-test-strip__cta" href="/pricing/test-edit">
+                  Book ${RATES.testEdit} sample
+                </a>
+              </>
+            }
+            workflowNoteSlot={
+              <p className="pricing-workflow-note" data-reveal>
+                I cut every video myself - no templates or hand-offs. Custom 2D motion, custom AI visuals, B-roll, and clean audio are included in every plan whenever the edit calls for them.
+              </p>
+            }
+            homeFootSlot={
+              <div className="pricing-home-foot" data-reveal>
+                <a className="pricing-compare-jump" href="/pricing">
+                  <span>See full plan breakdown</span>
+                  <ActionArrow direction="right" />
+                </a>
+              </div>
+            }
+          />
         </section>
 
-        <YouTubeShowcase initialData={youtubeShowcaseData} />
+        <HomepageFaq />
 
         <section className="section contact" id="contact" data-reveal>
           <p className="kicker">Get in touch</p>
@@ -163,7 +292,7 @@ export default async function Home() {
               <p>Book a 30-minute call.</p>
             </div>
             <div className="contact-actions">
-              <BookingTrigger className="button button-primary cta-outline contact-connect">Connect <span aria-hidden="true">↗</span></BookingTrigger>
+              <ConnectButton className="contact-connect" />
             </div>
           </div>
           <div className="contact-form-intro">
@@ -174,9 +303,22 @@ export default async function Home() {
               </div>
               <p>Send me a project message.</p>
             </div>
-            <a className="contact-email" href="mailto:work@sarthakeai.com"><EnvelopeSimple aria-hidden="true" weight="regular" />work@sarthakeai.com <span aria-hidden="true">↗</span></a>
+            <div className="contact-email-group">
+              <span className="contact-email-inline">
+                <span className="contact-or-prefix">Or email</span>
+                <a className="contact-email" href="mailto:work@sarthakeai.com">work@sarthakeai.com</a>
+              </span>
+              <CopyEmailButton email="work@sarthakeai.com" variant="ghost" />
+            </div>
           </div>
           <ContactForm />
+          <div className="contact-mobile-email-card">
+            <div className="contact-mobile-email-copy">
+              <span className="contact-mobile-email-label">Or email</span>
+              <a className="contact-email" href="mailto:work@sarthakeai.com">work@sarthakeai.com</a>
+            </div>
+            <CopyEmailButton email="work@sarthakeai.com" variant="compact" />
+          </div>
         </section>
     </PageFrame>
   );

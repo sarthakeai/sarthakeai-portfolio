@@ -6,11 +6,38 @@ const rulerSubdivisions = 36;
 const subdivisionsPerMajor = 6;
 const introDuration = 1100;
 const introEasing = "cubic-bezier(0.22, 1, 0.36, 1)";
+const returnDelay = 500;
+const returnDuration = 1000;
+const returnEasing = "cubic-bezier(0.77, 0, 0.175, 1)";
 
 function getTickLevel(index: number) {
   if (index % subdivisionsPerMajor === 0) return "major";
   if (index % 2 === 0) return "medium";
   return "minor";
+}
+
+// Keep equal gaps and stroke edges on the same physical-pixel grid at any zoom.
+// Positions remain in the original SVG coordinate system; its box never changes.
+export function getRulerGeometry(width: number, height: number, left: number, pixelRatio = 1) {
+  if (width <= 0 || height <= 0) return null;
+  const ratio = Number.isFinite(pixelRatio) && pixelRatio > 0 ? pixelRatio : 1;
+  const strokePixels = Math.max(1, Math.round(ratio));
+  const stepPixels = Math.max(1, Math.floor(width * ratio / rulerSubdivisions));
+  const spanPixels = (rulerSubdivisions - 1) * stepPixels;
+  const firstCenter = Math.round(left * ratio + (width * ratio - spanPixels - strokePixels) / 2) + strokePixels / 2;
+
+  return {
+    strokeWidth: strokePixels / ratio,
+    ticks: Array.from({ length: rulerSubdivisions }, (_, index) => {
+      const level = getTickLevel(index);
+      const fraction = level === "major" ? .81 : level === "medium" ? .48 : .31;
+      const tickPixels = Math.round(height * ratio * fraction);
+      return {
+        x: (firstCenter - left * ratio + index * stepPixels) / (width * ratio) * rulerSubdivisions,
+        top: 100 - tickPixels / (height * ratio) * 100,
+      };
+    }),
+  };
 }
 
 type RulerBounds = { left: number; right: number };
@@ -32,6 +59,25 @@ export function HeroTimeline() {
     const playhead = playheadRef.current;
     if (!timeline || !ruler || !clipA || !clipB || !playhead) return;
     const visibleTimeline = timeline.closest<HTMLElement>(".hero") ?? timeline;
+    const ticks = Array.from(ruler.querySelectorAll<SVGLineElement>(".timeline-tick"));
+    let rulerGeometryKey = "";
+    const alignRuler = () => {
+      const rect = ruler.getBoundingClientRect();
+      const height = rect.height - (Number.parseFloat(getComputedStyle(ruler).borderBottomWidth) || 0);
+      const ratio = window.devicePixelRatio || 1;
+      const key = `${rect.width}:${height}:${rect.left}:${ratio}`;
+      if (key === rulerGeometryKey) return;
+      const geometry = getRulerGeometry(rect.width, height, rect.left, ratio);
+      if (!geometry) return;
+      rulerGeometryKey = key;
+      ticks.forEach((tick, index) => {
+        const position = geometry.ticks[index];
+        tick.setAttribute("x1", String(position.x));
+        tick.setAttribute("x2", String(position.x));
+        tick.setAttribute("y1", String(position.top));
+        tick.style.strokeWidth = String(geometry.strokeWidth);
+      });
+    };
 
     let bounds: RulerBounds = { left: 0, right: 0 };
     let normalizedPosition = 0;
@@ -40,6 +86,8 @@ export function HeroTimeline() {
     let pendingPosition: number | null = null;
     let positionFrame: number | null = null;
     let introAnimation: Animation | null = null;
+    let returnTimer: number | null = null;
+    let returningToDefault = false;
     let introComplete = false;
     let manualMode = false;
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -48,7 +96,8 @@ export function HeroTimeline() {
 
     const setPosition = (position: number) => {
       normalizedPosition = clamp(position);
-      timeline.style.setProperty("--playhead-x", `${xForPosition(normalizedPosition)}px`);
+      // Move only the playhead; an inherited variable invalidates the ruler too.
+      playhead.style.transform = `translate3d(${xForPosition(normalizedPosition)}px, 0, 0)`;
     };
 
     const readBounds = () => {
@@ -87,7 +136,8 @@ export function HeroTimeline() {
       setPosition(currentPosition);
     };
 
-    const startIntro = (fromPosition = 0) => {
+    const startIntro = (fromPosition = 0, returning = false) => {
+      returningToDefault = returning;
       const targetPosition = positionAtClipSeam();
       if (reducedMotion) {
         setPosition(targetPosition);
@@ -103,7 +153,11 @@ export function HeroTimeline() {
           { transform: `translate3d(${fromX}px, 0, 0)` },
           { transform: `translate3d(${toX}px, 0, 0)` },
         ],
-        { duration: introDuration * Math.max(.2, Math.abs(targetPosition - fromPosition) / Math.max(targetPosition, .01)), easing: introEasing, fill: "forwards" },
+        {
+          duration: returning ? returnDuration : introDuration * Math.max(.2, Math.abs(targetPosition - fromPosition) / Math.max(targetPosition, .01)),
+          easing: returning ? returnEasing : introEasing,
+          fill: "forwards",
+        },
       );
       introAnimation = animation;
       playhead.classList.add("is-initialized");
@@ -131,18 +185,29 @@ export function HeroTimeline() {
 
     const finishDrag = (event: globalThis.PointerEvent) => {
       if (event.pointerId !== pointerId) return;
-      queuePointerPosition(event.clientX);
+      if (event.type === "pointerup") queuePointerPosition(event.clientX);
       if (positionFrame !== null) {
         cancelAnimationFrame(positionFrame);
         renderPendingPosition();
       }
+      pointerId = null;
       if (playhead.hasPointerCapture(event.pointerId)) playhead.releasePointerCapture(event.pointerId);
       playhead.classList.remove("is-dragging");
-      pointerId = null;
+      returnTimer = window.setTimeout(() => {
+        returnTimer = null;
+        manualMode = false;
+        introComplete = false;
+        startIntro(normalizedPosition, true);
+      }, returnDelay);
     };
 
     const handlePointerDown = (event: globalThis.PointerEvent) => {
       if (event.pointerType === "mouse" && event.button !== 0) return;
+      if (pointerId !== null) return;
+      if (returnTimer !== null) {
+        window.clearTimeout(returnTimer);
+        returnTimer = null;
+      }
       stopIntroAtCurrentPosition();
       manualMode = true;
       const playheadRect = playhead.getBoundingClientRect();
@@ -158,6 +223,7 @@ export function HeroTimeline() {
     };
 
     const handleResize = () => {
+      alignRuler();
       const nextBounds = readBounds();
       const boundsChanged = Math.abs(nextBounds.left - bounds.left) > .5 || Math.abs(nextBounds.right - bounds.right) > .5;
       if (!boundsChanged) return;
@@ -170,10 +236,11 @@ export function HeroTimeline() {
         setPosition(positionAtClipSeam());
       } else {
         setPosition(normalizedPosition);
-        if (wasAnimating) startIntro(normalizedPosition);
+        if (wasAnimating) startIntro(normalizedPosition, returningToDefault);
       }
     };
 
+    alignRuler();
     bounds = readBounds();
     setPosition(0);
     startIntro(0);
@@ -182,6 +249,7 @@ export function HeroTimeline() {
     resizeObserver.observe(ruler);
     resizeObserver.observe(visibleTimeline);
     playhead.addEventListener("pointerdown", handlePointerDown);
+    playhead.addEventListener("lostpointercapture", finishDrag);
     window.addEventListener("pointermove", handlePointerMove, { passive: true });
     window.addEventListener("pointerup", finishDrag);
     window.addEventListener("pointercancel", finishDrag);
@@ -190,11 +258,13 @@ export function HeroTimeline() {
     return () => {
       resizeObserver.disconnect();
       playhead.removeEventListener("pointerdown", handlePointerDown);
+      playhead.removeEventListener("lostpointercapture", finishDrag);
       window.removeEventListener("pointermove", handlePointerMove);
       window.removeEventListener("pointerup", finishDrag);
       window.removeEventListener("pointercancel", finishDrag);
       window.removeEventListener("orientationchange", handleResize);
       if (positionFrame !== null) cancelAnimationFrame(positionFrame);
+      if (returnTimer !== null) window.clearTimeout(returnTimer);
       introAnimation?.cancel();
       playhead.classList.remove("is-initialized", "is-dragging");
     };

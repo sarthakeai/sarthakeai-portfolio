@@ -1,7 +1,12 @@
+import { notFound } from "next/navigation";
 import { getCaseStudy } from "../../case-study-data";
 import { caseStudyMetadata } from "../../case-study-metadata";
 import { ProjectCaseStudy } from "../../ProjectCaseStudy";
 
-const study = getCaseStudy("xiaomi-13-pro-review")!;
-export const metadata = caseStudyMetadata(study);
-export default function XiaomiCaseStudyPage() { return <ProjectCaseStudy study={study} />; }
+const study = getCaseStudy("xiaomi-13-pro-review");
+export const metadata = study ? caseStudyMetadata(study) : undefined;
+
+export default function XiaomiCaseStudyPage() {
+  if (!study) notFound();
+  return <ProjectCaseStudy study={study} />;
+}

@@ -4,8 +4,8 @@ import { clientTestimonials } from "./testimonials-data";
 
 export function ClientTestimonials() {
   return (
-    <section className="section client-testimonials" aria-labelledby="client-testimonials-title" data-reveal>
-      <header className="testimonials-intro">
+    <section className="section client-testimonials" aria-labelledby="client-testimonials-title">
+      <header className="testimonials-intro" data-reveal>
         <p className="kicker">Client testimonials</p>
         <h2 id="client-testimonials-title">What clients say.</h2>
       </header>
@@ -18,7 +18,7 @@ export function ClientTestimonials() {
             aria-label={`${testimonial.name} testimonial`}
           >
             {testimonial.image ? (
-              <figure className="testimonial-portrait">
+              <figure className="testimonial-portrait" data-reveal>
                 <img
                   src={testimonial.image.src}
                   alt={testimonial.image.alt}
@@ -31,7 +31,7 @@ export function ClientTestimonials() {
               </figure>
             ) : null}
 
-            <div className="testimonial-copy">
+            <div className="testimonial-copy" data-reveal>
               <blockquote>
                 <p className="testimonial-pull">“{testimonial.pullQuote}”</p>
                 <p className="testimonial-body">{testimonial.fullQuote}</p>

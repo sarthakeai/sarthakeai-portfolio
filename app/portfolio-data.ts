@@ -50,13 +50,15 @@ export const projects: Project[] = [
       { id: "swan-01", title: "China Is Laughing at America", videoUrl: "/work/swan/swan-short-01-preview.mp4", poster: "/work/swan/swan-short-01-poster.webp", width: 540, height: 960 },
       { id: "swan-02", title: "How Bitcoin Changed Property Forever", videoUrl: "/work/swan/swan-short-02-preview.mp4", poster: "/work/swan/swan-short-02-poster.webp", width: 540, height: 960 },
       { id: "swan-03", title: "Is Bitcoin Playing the Long Game?", videoUrl: "/work/swan/swan-short-03-preview.mp4", poster: "/work/swan/swan-short-03-poster.webp", width: 540, height: 960 },
-      { id: "swan-04", title: "Bitcoin Is Economic Armor", videoUrl: "/work/swan/swan-short-04-preview.mp4", poster: "/work/swan/swan-short-04-economic-armor.jpg", width: 540, height: 960, featured: true },
+      { id: "swan-04", title: "Bitcoin Is Economic Armor", videoUrl: "/work/swan/swan-short-04-preview.mp4", poster: "/work/swan/swan-short-04-economic-armor.webp", width: 540, height: 960, featured: true },
       { id: "swan-05", title: "The Only Money They Cannot Take", videoUrl: "/work/swan/swan-short-05-preview.mp4", poster: "/work/swan/swan-short-05-poster.webp", width: 540, height: 960 },
       { id: "swan-06", title: "The Bitcoin Journey", videoUrl: "/work/swan/swan-short-06-preview.mp4", poster: "/work/swan/swan-short-06-poster.webp", width: 540, height: 960 },
       { id: "swan-07", title: "The $999 iPhone vs. $2,250 Bitcoin", videoUrl: "/work/swan/swan-short-07-preview.mp4", poster: "/work/swan/swan-short-07-poster.webp", width: 540, height: 960, featured: true },
       { id: "swan-08", title: "The Pattern Behind Bitcoin Growth", videoUrl: "/work/swan/swan-short-08-preview.mp4", poster: "/work/swan/swan-short-08-poster.webp", width: 540, height: 960, featured: true },
       { id: "swan-09", title: "When Bitcoin Moves", videoUrl: "/work/swan/swan-short-09-preview.mp4", poster: "/work/swan/swan-short-09-poster.webp", width: 540, height: 960 },
       { id: "swan-10", title: "Why I Am Still Buying Bitcoin", videoUrl: "/work/swan/swan-short-10-preview.mp4", poster: "/work/swan/swan-short-10-poster.webp", width: 540, height: 960 },
+      { id: "swan-11", title: "JP Morgan of Digital Assets", videoUrl: "/work/swan/swan-short-11-preview.mp4", poster: "/work/swan/swan-short-11-poster.webp", width: 540, height: 960 },
+      { id: "swan-12", title: "Michael Saylor 450 Trillion Will Flow Into Bitcoin", videoUrl: "/work/swan/michael-saylor-450-trillion-preview.mp4", poster: "/work/swan/michael-saylor-450-trillion-assets-poster.webp", width: 540, height: 960 },
     ],
   },
   {
@@ -136,6 +138,7 @@ export const projects: Project[] = [
     tone: "sand",
     ratio: "wide",
     layout: "large",
+    caseStudySlug: "motion-brand-animation",
     media: [
       {
         id: "motion-bitcoin-treasuries",
@@ -197,9 +200,10 @@ export const projects: Project[] = [
 ];
 
 // Shared display copy for the combined short-form Work card and its modal.
+const leadShortFormProject = projects.find((project) => project.category === "Short-form video");
 export const shortFormProjectCopy = {
-  title: projects[0].title,
-  description: projects[0].description,
+  title: leadShortFormProject?.title ?? "Short-form video editing",
+  description: leadShortFormProject?.description ?? "",
 } as const;
 
 const selectedShortFormOrder = [
@@ -217,6 +221,8 @@ const selectedShortFormOrder = [
   "swan-09",
   "roxom-03",
   "swan-10",
+  "swan-12",
+  "swan-11",
 ] as const;
 
 const shortFormMediaById = new Map(
@@ -226,11 +232,8 @@ const shortFormMediaById = new Map(
     .map((media) => [media.id, media] as const),
 );
 
-export const selectedShortFormMedia: ProjectMedia[] = selectedShortFormOrder.map((id) => {
-  const media = shortFormMediaById.get(id);
-  if (!media) throw new Error(`Missing selected short-form media: ${id}`);
-  return media;
-});
+export const selectedShortFormMedia: ProjectMedia[] = selectedShortFormOrder.map((id) => shortFormMediaById.get(id))
+  .filter((media): media is ProjectMedia => Boolean(media));
 
 export const categories = [
   "All",
@@ -241,40 +244,33 @@ export const categories = [
   "Podcasts & interviews",
 ];
 
-export const services = [
-  { number: "01", title: "YouTube & long-form", copy: "YouTube videos, explainers and longer edits with clear structure, clean pacing and sound." },
-  { number: "02", title: "Short-form & social", copy: "Shorts, Reels and X clips that get to the point quickly and fit the platform." },
-  { number: "03", title: "Podcasts & conversations", copy: "Full episodes and short clips, with the pauses, repeats and rough edges cleaned up." },
-  { number: "04", title: "Motion & finishing", copy: "Titles, captions, transitions, light motion graphics, colour and final polish." },
-];
-
 export const stats = [
   { value: "5", label: "years of experience" },
-  { value: "350+", label: "long-form videos" },
-  { value: "700+", label: "short-form videos" },
+  { value: "380+", label: "long-form videos" },
+  { value: "800+", label: "short-form videos" },
 ];
 
 export type Client = {
   name: string;
   logo: string;
+  darkLogo?: string;
   width: number;
   height: number;
   url?: string;
   type?: "brand" | "creator";
-  theme?: "invert" | "native";
   size?: "standard" | "wide" | "tall" | "padded";
   presence?: "balanced" | "strong";
 };
 
 // Add, remove or reorder collaborators here. Links remain optional.
 export const clients: Client[] = [
-  { name: "Swan Bitcoin", logo: "/collaborators/swan-bitcoin.svg", width: 719, height: 204, type: "brand", theme: "invert", presence: "strong" },
-  { name: "Bitcoin Treasuries", logo: "/collaborators/bitcoin-treasuries.svg", width: 509, height: 53, type: "brand", theme: "invert", size: "wide", presence: "strong" },
-  { name: "Simply Bitcoin", logo: "/collaborators/simply-bitcoin.svg", width: 785, height: 504, type: "creator", theme: "invert", size: "tall", presence: "strong" },
-  { name: "Roxom", logo: "/collaborators/roxom-tv.png", width: 757, height: 177, type: "brand", theme: "native" },
-  { name: "21st Capital", logo: "/collaborators/21st-capital.svg", width: 80, height: 30, type: "brand", theme: "invert", presence: "strong" },
-  { name: "BTC Sessions", logo: "/collaborators/btc-sessions.webp", width: 1200, height: 800, type: "creator", theme: "native", size: "padded", presence: "strong" },
-  { name: "Zimo Media", logo: "/collaborators/zimo-media.svg", width: 382, height: 105, type: "brand", theme: "invert" },
+  { name: "Bitcoin Treasuries", logo: "/collaborators/bitcoin-treasuries.svg", darkLogo: "/collaborators/bitcoin-treasuries-dark.svg", width: 509, height: 53, type: "brand", size: "wide", presence: "strong" },
+  { name: "Swan Bitcoin", logo: "/collaborators/swan-bitcoin.svg", darkLogo: "/collaborators/swan-bitcoin-dark.svg", width: 719, height: 204, type: "brand", presence: "strong" },
+  { name: "Simply Bitcoin", logo: "/collaborators/simply-bitcoin.svg", width: 785, height: 504, type: "creator", size: "tall", presence: "strong" },
+  { name: "Roxom", logo: "/collaborators/roxom-tv.png", width: 757, height: 177, type: "brand" },
+  { name: "21st Capital", logo: "/collaborators/21st-capital.svg", darkLogo: "/collaborators/21st-capital-dark.svg", width: 80, height: 30, type: "brand", presence: "strong" },
+  { name: "Zimo Media", logo: "/collaborators/zimo-media.svg", darkLogo: "/collaborators/zimo-media-dark.svg", width: 382, height: 105, type: "brand" },
+  { name: "BTC Sessions", logo: "/collaborators/btc-sessions.webp", width: 1200, height: 800, type: "creator", size: "padded", presence: "strong" },
 ];
 
 export const socials = [

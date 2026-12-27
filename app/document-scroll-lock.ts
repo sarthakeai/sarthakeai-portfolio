@@ -1,3 +1,10 @@
+// Fixed-body modal locks preserve the page offset in top while scrollY becomes 0.
+export function getDocumentScrollTop() {
+  const body = document.body;
+  const lockedOffset = body.style.position === "fixed" ? Number.parseFloat(body.style.top) : Number.NaN;
+  return Number.isFinite(lockedOffset) ? Math.max(0, -lockedOffset) : Math.max(0, window.scrollY);
+}
+
 export function lockDocumentScroll() {
   const root = document.documentElement;
   const body = document.body;
@@ -6,6 +13,7 @@ export function lockDocumentScroll() {
   const previous = {
     rootOverflow: root.style.overflow,
     rootScrollBehavior: root.style.scrollBehavior,
+    rootScrollbarGap: root.style.getPropertyValue("--document-scrollbar-gap"),
     bodyOverflow: body.style.overflow,
     bodyPosition: body.style.position,
     bodyTop: body.style.top,
@@ -14,6 +22,7 @@ export function lockDocumentScroll() {
   };
 
   root.style.overflow = "hidden";
+  root.style.setProperty("--document-scrollbar-gap", `${scrollbarGap}px`);
   body.style.overflow = "hidden";
   body.style.position = "fixed";
   body.style.top = `-${scrollY}px`;
@@ -23,6 +32,8 @@ export function lockDocumentScroll() {
   return () => {
     root.style.overflow = previous.rootOverflow;
     root.style.scrollBehavior = "auto";
+    if (previous.rootScrollbarGap) root.style.setProperty("--document-scrollbar-gap", previous.rootScrollbarGap);
+    else root.style.removeProperty("--document-scrollbar-gap");
     body.style.overflow = previous.bodyOverflow;
     body.style.position = previous.bodyPosition;
     body.style.top = previous.bodyTop;

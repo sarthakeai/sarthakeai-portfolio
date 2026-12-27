@@ -1,12 +1,15 @@
 "use client";
 
-import { useEffect, useRef } from "react";
-import { caseStudies } from "./case-study-data";
+import { ActionArrow } from "./ActionArrow";
+import { useLayoutEffect, useRef } from "react";
+import { ModalCloseButton } from "./ModalCloseButton";
+import { getCaseStudy, getCaseStudyPath, getNextCaseStudy } from "./case-study-data";
 import { CaseStudyMedia } from "./CaseStudyMedia";
 import { stopAllMedia, stopMediaWithin } from "./media-playback";
 import { lockDocumentScroll } from "./document-scroll-lock";
 
-const shortFormStudy = caseStudies.find((study) => study.slug === "short-form-video");
+const shortFormStudy = getCaseStudy("short-form-video");
+const nextShortFormStudy = getNextCaseStudy("short-form-video");
 
 export function ShortFormProjectViewer({
   open,
@@ -20,8 +23,8 @@ export function ShortFormProjectViewer({
   const dialogRef = useRef<HTMLDivElement>(null);
   const closeButtonRef = useRef<HTMLButtonElement>(null);
 
-  useEffect(() => {
-    if (!open) return;
+  useLayoutEffect(() => {
+    if (!open || !shortFormStudy) return;
 
     const dialog = dialogRef.current;
     const unlockDocumentScroll = lockDocumentScroll();
@@ -84,36 +87,24 @@ export function ShortFormProjectViewer({
 
   return (
     <div className="video-modal video-modal-short-form short-form-project-viewer" role="dialog" aria-modal="true" aria-label="Short-form project viewer" aria-describedby="short-form-viewer-description" onPointerDown={(event) => { if (event.target === event.currentTarget) onClose(); }}>
-      <div ref={dialogRef} className="video-modal-inner">
+      <div ref={dialogRef} className="video-modal-inner" data-lenis-prevent>
+        <div className="short-form-viewer-close-anchor">
+          <ModalCloseButton ref={closeButtonRef} onClick={onClose} aria-label="Close Short-form project" />
+        </div>
         <div className="video-modal-head">
           <div>
             <div className="short-form-viewer-desktop-copy">
               <h2>{shortFormStudy.title}</h2>
               <p className="short-form-viewer-description" id="short-form-viewer-description">{shortFormStudy.description}</p>
-              <dl className="short-form-viewer-meta" aria-label="Short-form project details">
-                <div><dt>Clients</dt><dd>{shortFormStudy.client}</dd></div>
-                <div><dt>Project type</dt><dd>{shortFormStudy.category}</dd></div>
-                {shortFormStudy.platforms ? <div><dt>Platforms</dt><dd>{shortFormStudy.platforms.join(" · ")}</dd></div> : null}
-              </dl>
             </div>
             <div className="short-form-viewer-mobile-copy">
               <p className="project-eyebrow">Swan &amp; Roxom</p>
               <h2>Vertical edits</h2>
             </div>
           </div>
-          <button ref={closeButtonRef} type="button" onClick={onClose} aria-label="Close Short-form project">Close</button>
-        </div>
-        <div className="case-study-details">
-          <div>
-            <div className="case-study-role-header">
-              <p className="project-label">My role</p>
-            </div>
-            <ul className="case-study-roles" aria-label={`Roles for ${shortFormStudy.title}`}>{shortFormStudy.roles.map((role) => <li key={role}>{role}</li>)}</ul>
-          </div>
-          <p className="short-form-viewer-supporting-copy">{shortFormStudy.supportingCopy}</p>
         </div>
         <CaseStudyMedia media={shortFormStudy.media} projectTitle={shortFormStudy.title} portrait showCenterPlay />
-        <a className="case-study-next short-form-viewer-next" href="/work/21st-capital-introduction"><span className="project-label">Next project</span><strong>21st Capital introduction</strong><i aria-hidden="true">↗</i></a>
+        {nextShortFormStudy ? <a className="case-study-next short-form-viewer-next" href={getCaseStudyPath(nextShortFormStudy.slug)}><span className="project-label">Next project</span><strong>{nextShortFormStudy.title}</strong><i aria-hidden="true"><ActionArrow direction="right" /></i></a> : null}
       </div>
     </div>
   );

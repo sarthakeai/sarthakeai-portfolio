@@ -18,7 +18,7 @@ function getYouTubeId(url?: string) {
   return null;
 }
 
-function CaseStudyMediaItem({ media, projectTitle, showCenterPlay }: { media: ProjectMedia; projectTitle: string; showCenterPlay: boolean }) {
+function CaseStudyMediaItem({ media, projectTitle, showCenterPlay, priority }: { media: ProjectMedia; projectTitle: string; showCenterPlay: boolean; priority: boolean }) {
   const youtubeId = getYouTubeId(media.externalUrl);
   const [youtubeStarted, setYoutubeStarted] = useState(false);
 
@@ -32,13 +32,13 @@ function CaseStudyMediaItem({ media, projectTitle, showCenterPlay }: { media: Pr
   }, [media.id]);
 
   if (youtubeId && youtubeStarted) {
-    return <iframe data-media-player="youtube" src={`https://www.youtube-nocookie.com/embed/${youtubeId}?autoplay=1&rel=0`} title={`${media.title} — ${projectTitle}`} allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowFullScreen />;
+    return <iframe data-media-player="youtube" src={`https://www.youtube-nocookie.com/embed/${youtubeId}?autoplay=1&rel=0`} title={`${media.title} - ${projectTitle}`} allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowFullScreen />;
   }
 
   if (youtubeId) {
     return (
       <button className="case-study-youtube-poster" type="button" onClick={() => { activateMedia(media.id); setYoutubeStarted(true); }} aria-label={`Play ${media.title}`}>
-        <img src={media.poster} alt={`${media.title} — ${projectTitle}`} width={media.width} height={media.height} loading="lazy" decoding="async" />
+        <img src={media.poster} alt={`${media.title} - ${projectTitle}`} width={media.width} height={media.height} loading={priority ? "eager" : "lazy"} fetchPriority={priority ? "high" : "auto"} decoding="async" />
         <span aria-hidden="true" />
       </button>
     );
@@ -48,23 +48,24 @@ function CaseStudyMediaItem({ media, projectTitle, showCenterPlay }: { media: Pr
     return (
       <NativePortfolioVideo
         id={media.id}
-        title={`${media.title} — ${projectTitle}`}
+        title={`${media.title} - ${projectTitle}`}
         src={media.videoUrl}
         poster={media.poster}
+        priority={priority}
         className={showCenterPlay ? "case-study-short-video" : undefined}
       />
     );
   }
 
-  return <img src={media.poster} alt={`${media.title} — ${projectTitle}`} width={media.width} height={media.height} loading="lazy" decoding="async" />;
+  return <img src={media.poster} alt={`${media.title} - ${projectTitle}`} width={media.width} height={media.height} loading={priority ? "eager" : "lazy"} fetchPriority={priority ? "high" : "auto"} decoding="async" />;
 }
 
 export function CaseStudyMedia({ media, projectTitle, portrait = false, showCenterPlay = false }: { media: ProjectMedia[]; projectTitle: string; portrait?: boolean; showCenterPlay?: boolean }) {
   return (
     <div className={`case-study-media${portrait ? " is-portrait" : ""}`} role="region" aria-label={`Selected media for ${projectTitle}`}>
-      {media.map((item) => (
+      {media.map((item, index) => (
         <figure key={item.id}>
-          <div className="case-study-media-frame"><CaseStudyMediaItem media={item} projectTitle={projectTitle} showCenterPlay={showCenterPlay} /></div>
+          <div className="case-study-media-frame"><CaseStudyMediaItem media={item} projectTitle={projectTitle} showCenterPlay={showCenterPlay} priority={index === 0} /></div>
           <figcaption>{item.title}</figcaption>
         </figure>
       ))}
