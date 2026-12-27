@@ -1,44 +1,49 @@
 import type { MetadataRoute } from "next";
 import { guideArticles } from "./guides-data";
-import { pricingPackages } from "./pricing-data";
 import { serviceOfferings } from "./services-data";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const routes = [
-    { path: "/", priority: 1, changeFrequency: "weekly" as const },
-    { path: "/services", priority: 0.95, changeFrequency: "weekly" as const },
-    { path: "/pricing", priority: 0.95, changeFrequency: "weekly" as const },
-    ...pricingPackages.map((pkg) => ({
-      path: `/pricing/${pkg.slug}`,
-      priority: 0.85,
-      changeFrequency: "monthly" as const,
-    })),
-    ...serviceOfferings.map((service) => ({
-      path: `/services/${service.slug}`,
-      priority: 0.9,
-      changeFrequency: "monthly" as const,
-    })),
-    { path: "/services/video-editor-india", priority: 0.9, changeFrequency: "monthly" as const },
-    { path: "/guides", priority: 0.85, changeFrequency: "weekly" as const },
-    ...guideArticles.map((guide) => ({
-      path: `/guides/${guide.slug}`,
-      priority: 0.85,
-      changeFrequency: "monthly" as const,
-    })),
-    { path: "/work", priority: 0.9, changeFrequency: "weekly" as const },
-    { path: "/work/shorts", priority: 0.85, changeFrequency: "monthly" as const },
-    { path: "/work/21st-capital-introduction", priority: 0.8, changeFrequency: "monthly" as const },
-    { path: "/work/xiaomi-13-pro-review", priority: 0.8, changeFrequency: "monthly" as const },
-    { path: "/work/motion-brand-animation", priority: 0.8, changeFrequency: "monthly" as const },
-    { path: "/work/21st-capital-interview", priority: 0.8, changeFrequency: "monthly" as const },
-  ];
+  const siteUrl = "https://sarthakeai.com";
+  const wave1Date = new Date("2026-12-27T00:00:00.000Z");
 
-  const lastModified = new Date("2026-12-25T00:00:00.000Z");
-
-  return routes.map(({ path, priority, changeFrequency }) => ({
-    url: new URL(path, "https://sarthakeai.com").href,
-    lastModified,
-    changeFrequency,
-    priority,
+  const guideEntries: MetadataRoute.Sitemap = guideArticles.map((guide) => ({
+    url: new URL(`/guides/${guide.slug}`, siteUrl).href,
+    lastModified: new Date(`${guide.modifiedDate}T00:00:00.000Z`),
   }));
+
+  return [
+    { url: `${siteUrl}/`, lastModified: wave1Date },
+    { url: `${siteUrl}/services`, lastModified: wave1Date },
+    { url: `${siteUrl}/pricing`, lastModified: wave1Date },
+    { url: `${siteUrl}/pricing/test-edit`, lastModified: wave1Date },
+    { url: `${siteUrl}/pricing/retainer`, lastModified: wave1Date },
+    ...serviceOfferings.map((service) => ({
+      url: new URL(`/services/${service.slug}`, siteUrl).href,
+      lastModified: wave1Date,
+    })),
+    { url: `${siteUrl}/services/video-editor-india`, lastModified: wave1Date },
+    { url: `${siteUrl}/tools/editing-cost-calculator`, lastModified: wave1Date },
+    { url: `${siteUrl}/guides`, lastModified: wave1Date },
+    ...guideEntries,
+    { url: `${siteUrl}/work`, lastModified: wave1Date },
+    { url: `${siteUrl}/work/shorts`, lastModified: wave1Date },
+    {
+      url: `${siteUrl}/work/21st-capital-introduction`,
+      lastModified: wave1Date,
+      videos: [
+        {
+          title: "Unlock Bitcoin's Potential - 21st Capital Brand Introduction",
+          thumbnail_loc: `${siteUrl}/work/21st-capital/21st-capital-intro-poster.webp`,
+          description:
+            "One-minute presenter-led company introduction for 21st Capital combining custom 2D financial diagrams, motion graphics, and sound design.",
+          content_loc: `${siteUrl}/work/21st-capital/21st-capital-intro-preview.mp4`,
+          duration: 61,
+          publication_date: "2026-05-10T00:00:00Z",
+        },
+      ],
+    },
+    { url: `${siteUrl}/work/xiaomi-13-pro-review`, lastModified: new Date("2026-12-27T00:00:00.000Z") },
+    { url: `${siteUrl}/work/motion-brand-animation`, lastModified: wave1Date },
+    { url: `${siteUrl}/work/21st-capital-interview`, lastModified: wave1Date },
+  ];
 }

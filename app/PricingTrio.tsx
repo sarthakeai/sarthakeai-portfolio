@@ -18,14 +18,14 @@ import {
   type PricingPackage,
 } from "./pricing-data";
 
-const getCardHref = (pkg: PricingPackage, complexity: ComplexityTierSlug) =>
-  pkg.hasComplexity ? `/pricing/${pkg.slug}?tier=${complexity}` : `/pricing/${pkg.slug}`;
+const getCardHref = (pkg: PricingPackage) => `/pricing/${pkg.slug}`;
 
 export function PricingTrio({
   variant = "page",
   finderFormats,
   finderSteps,
   headerSlot,
+  gridHeadingSlot,
   testStripSlot,
   workflowNoteSlot,
   homeFootSlot,
@@ -39,6 +39,7 @@ export function PricingTrio({
   finderFormats: readonly (readonly [FinderFormat, string])[];
   finderSteps: Record<FinderFormat, readonly FinderTuple[]>;
   headerSlot?: ReactNode;
+  gridHeadingSlot?: ReactNode;
   testStripSlot?: ReactNode;
   workflowNoteSlot?: ReactNode;
   homeFootSlot?: ReactNode;
@@ -177,7 +178,7 @@ export function PricingTrio({
                     <p>{finderChoice[6]}</p>
                   </div>
                   <div className="pricing-finder-result__actions">
-                    <a className="pricing-finder-go" href={getCardHref(matchedPkg, finderChoice[5] ?? complexity)} tabIndex={finderOpen ? 0 : -1}>
+                    <a className="pricing-finder-go" href={getCardHref(matchedPkg)} tabIndex={finderOpen ? 0 : -1}>
                       <span>Continue</span>
                       <ActionArrow />
                     </a>
@@ -192,6 +193,8 @@ export function PricingTrio({
         </div>
       </header>
 
+      {gridHeadingSlot}
+
       <div
         className={gridClass}
         role="tabpanel"
@@ -203,7 +206,7 @@ export function PricingTrio({
           const activeTier = pkg.hasComplexity && pkg.tiers ? pkg.tiers[complexity] : null;
           const displayPrice = activeTier ? formatUsd(activeTier.baseUsd) : pkg.baseUsd !== null ? formatUsd(pkg.baseUsd) : "Custom";
           const matchState = matchedSlug ? (matchedSlug === pkg.slug ? "yes" : "dim") : undefined;
-          const href = getCardHref(pkg, complexity);
+          const href = getCardHref(pkg);
 
           return (
             <article

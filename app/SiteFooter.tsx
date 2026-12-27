@@ -19,11 +19,13 @@ const footerLinks = [
 const footerServiceLinks = [
   { href: "/services/bitcoin-crypto-video-editing", label: "Bitcoin & Fintech" },
   { href: "/services/youtube-video-editing", label: "YouTube Editing" },
+  { href: "/services/tech-saas-youtube-editor", label: "Tech & SaaS YouTube" },
   { href: "/services/short-form-video-editing", label: "Shorts & Reels" },
   { href: "/services/podcast-video-editing", label: "Podcast Editing" },
   { href: "/services/motion-brand-animation", label: "Brand & 2D Motion" },
   { href: "/services/video-editor-india", label: "India & Remote" },
   { href: "/guides", label: "Editing Guides" },
+  { href: "/tools/editing-cost-calculator", label: "Cost Calculator" },
 ];
 
 const footerSocials = [

@@ -130,8 +130,8 @@ const speculationRules = JSON.stringify({
   }],
 });
 
-const title = "Video Editor for YouTube, Shorts & Brands | Sarthak Sharma";
-const description = "Hire Sarthak Sharma, a freelance video editor in India editing YouTube videos, Shorts, podcasts, brand intros & motion graphics for global brands & creators.";
+const title = "Freelance Video Editor for YouTube & Brands | Sarthak EAI";
+const description = "Hire Sarthak Sharma (Sarthak EAI), freelance video editor for Swan Bitcoin & 21st Capital. YouTube, Shorts, podcasts & 2D motion. $50 test edit.";
 
 // Existing safe-area padding needs an edge-to-edge viewport; pinch zoom stays enabled.
 export const viewport = { width: "device-width", initialScale: 1, viewportFit: "cover" };

@@ -2,8 +2,6 @@
 
 import { useCallback, useEffect, useLayoutEffect, useRef, type CSSProperties, type KeyboardEvent } from "react";
 
-const DIGITS = ["0", "1", "2", "3", "4", "5", "6", "7", "8", "9"] as const;
-
 export type SwitchOption<T extends string> = { value: T; label: string; badge?: string };
 
 export function CheckMark({ className = "pricing-list__icon" }: { className?: string }) {
@@ -144,9 +142,7 @@ export function PriceOdometer({ value, className = "" }: { value: string; classN
             };
             return (
               <span className="pricing-odo__slot" key={`d-${chars.length - index}`}>
-                <span className="pricing-odo__col" style={style}>
-                  {DIGITS.map((d) => <span key={d}>{d}</span>)}
-                </span>
+                <span className="pricing-odo__col" style={style} />
               </span>
             );
           }

@@ -7,6 +7,20 @@ export type ServiceFaq = {
   answer: string;
 };
 
+export type ServiceExtraSection = {
+  id: string;
+  kicker?: string;
+  heading: string;
+  paragraphs?: readonly string[];
+  bullets?: readonly string[];
+  orderedList?: readonly string[];
+  table?: {
+    headers: readonly string[];
+    rows: readonly (readonly string[])[];
+  };
+  afterParagraphs?: readonly string[];
+};
+
 export type ServiceOffering = {
   slug: string;
   navLabel: string;
@@ -27,6 +41,8 @@ export type ServiceOffering = {
   maxPreviewMedia?: number;
   pricingSlug: string;
   pricingLabel: string;
+  extraSections?: readonly ServiceExtraSection[];
+  audienceType?: string;
   faqs: ServiceFaq[];
 };
 
@@ -38,8 +54,8 @@ export const serviceOfferings: ServiceOffering[] = [
     navLabel: "Bitcoin & Fintech Editing",
     eyebrow: "Bitcoin & fintech",
     title: "Bitcoin, Crypto & Fintech Video Editor",
-    seoTitle: "Bitcoin & Crypto Video Editor for Brands | Sarthak Sharma",
-    seoDescription: "Hire a Bitcoin & fintech video editor trusted by Swan Bitcoin, Roxom, 21st Capital, Bitcoin Treasuries and BTC Sessions across YouTube, Shorts & motion.",
+    seoTitle: "Bitcoin & Fintech Video Editing Service | Sarthak EAI",
+    seoDescription: "Hire a Bitcoin & fintech video editor trusted by Swan Bitcoin, Simply Bitcoin, 21st Capital, Roxom & BTC Sessions. Pay in USD, Bitcoin or USDC.",
     heroSummary: "I edit long-form YouTube interviews, daily X and Shorts clips, company introductions, and 2D brand animations for Bitcoin companies, fintech founders, and market educators worldwide.",
     tags: ["YouTube Interviews", "Daily X & Shorts", "2D Financial Diagrams", "AI Visual B-Roll"],
     startingPriceLabel: `From $${hybridStartUsd} / mo`,
@@ -66,6 +82,35 @@ export const serviceOfferings: ServiceOffering[] = [
     maxPreviewMedia: 3,
     pricingSlug: "hybrid",
     pricingLabel: "Channel Hybrid pricing",
+    extraSections: [
+      {
+        id: "btc-usdc-billing",
+        kicker: "Payment rails",
+        heading: "Pay in Bitcoin (BTC), USDC, or USD",
+        paragraphs: [
+          "Most video editing agencies force Bitcoin companies through legacy billing hurdles or add surprise international wire fees. I make paying straightforward whether you run on treasury Bitcoin, stablecoins, or fiat:",
+        ],
+        bullets: [
+          "**Accepted rails:** Bitcoin (BTC), USDC, Wise, PayPal, international bank transfer, and Upwork.",
+          "**Simple billing milestones:** The [$50 Paid Test Edit](/pricing/test-edit) and single Shorts ($60/clip) are billed after scope confirmation. Long-form episodes ($300-$450), brand motion ($400/min), and [monthly retainers](/pricing/retainer) (from $972/mo, 10% off) are billed 50% upfront and 50% on final delivery.",
+          "**Clean invoicing:** Clear itemized invoices sent in USD equivalent with no agency markups or hidden AI surcharges.",
+        ],
+      },
+      {
+        id: "why-specialist-bitcoin",
+        kicker: "Domain literacy",
+        heading: "Why Bitcoin & Fintech Teams Outgrow Generalist Editors",
+        paragraphs: [
+          "Generalist editors can cut jump cuts and slap auto-captions onto footage. Where they break is domain literacy. On Bitcoin, macro, and fintech channels, a single wrong ticker, sloppy chart label, or sensational meme transition quietly erodes trust with sharp buyers and institutional listeners.",
+          "Having delivered ongoing work for **Swan Bitcoin**, **Simply Bitcoin**, **21st Capital**, **Roxom**, **Bitcoin Treasuries**, and **BTC Sessions** (including 2+ years cutting roughly 30 Shorts per month across Swan Bitcoin and Simply Bitcoin), I already speak the vocabulary. You do not need to waste weekly Slack threads explaining cold storage, treasury strategies, hash rate, stablecoin liquidity, or why a calm, data-clear diagram beats loud neon hype.",
+        ],
+        bullets: [
+          "Accurate manual proofreading on financial terminology, tickers, and figures.",
+          "Custom 2D charts, diagrams, and logo motion matched to your brand kit - never reused template packs.",
+          "Overnight IST delivery for US and UK teams so weekly shows and rapid market commentary ship while competitors are still briefing editors.",
+        ],
+      },
+    ],
     faqs: [
       {
         question: "Which Bitcoin and finance brands have you edited for?",
@@ -90,8 +135,8 @@ export const serviceOfferings: ServiceOffering[] = [
     navLabel: "YouTube Video Editing",
     eyebrow: "Long-form YouTube",
     title: "Freelance YouTube Video Editor",
-    seoTitle: "Freelance YouTube Video Editor for Hire | Sarthak Sharma",
-    seoDescription: "Hire a freelance YouTube video editor with 380+ long-form videos edited. Story-driven pacing, 2D motion graphics & sound design for creators and brands.",
+    seoTitle: "YouTube Retention Video Editor (380+ Edits) | Sarthak EAI",
+    seoDescription: "Hire a YouTube retention video editor for tight hooks, pacing, 2D motion & clean audio. 380+ long-form edits, $300-$450/video or $50 paid test edit.",
     heroSummary: "With 380+ long-form videos edited and my own tech YouTube channel, I shape raw footage into structured, watchable videos where pacing, visuals, and sound serve the story.",
     tags: ["Retention Pacing", "2D Motion & AI B-Roll", "Studio Audio", "Optional Thumbnails"],
     startingPriceLabel: `From $${RATES.longStandard} / video`,
@@ -118,6 +163,28 @@ export const serviceOfferings: ServiceOffering[] = [
     maxPreviewMedia: 3,
     pricingSlug: "long-form",
     pricingLabel: "YouTube editing pricing",
+    extraSections: [
+      {
+        id: "retention-breakdown",
+        kicker: "Structural editing",
+        heading: "Retention-First Structural Editing Breakdown",
+        paragraphs: [
+          "Retention editing is not cramming a zoom, meme, and pop SFX into every second of footage. Viewers leave when an edit feels slow, confusing, or dishonest to the thumbnail promise. After 380+ long-form edits and running my own YouTube channel (@sarthakeai) since 2016, I build every timeline around four structural levers:",
+        ],
+        table: {
+          headers: ["Retention Lever", "What Happens in the Timeline", "Viewer Problem It Prevents"],
+          rows: [
+            ["0-30s Hook Engineering", "Confirm the title promise immediately, drop slow greetings/logo bumpers, tease the payoff, and tighten the opening lines down to momentum.", "Early drop-off before the main story even starts."],
+            ["Dead-Air & Filler Cuts", "Trim throat clears, repeated thoughts, stalled transitions, and off-topic detours while preserving natural speaker cadence and pause weight.", "Mid-video drag where viewers lose focus or hit 2x speed."],
+            ["Visual Reset Cadence", "Rotate intentionally between A-roll, product/context B-roll, clean 2D spec diagrams, and AI-built visual explainers when ideas change.", "Flat, static talking-head fatigue during dense segments."],
+            ["Audio & Chapter Momentum", "Level dialogue, strip room noise, shift music beds cleanly at chapter breaks, and place subtle SFX only on meaningful transitions.", "Harsh audio discomfort and unnoticed topic shifts."],
+          ],
+        },
+        afterParagraphs: [
+          "Want to inspect this structure on a real video I scripted, shot, and edited myself? Read the [Xiaomi 13 Pro YouTube review case study](/work/xiaomi-13-pro-review), or test the exact same 0-30s hook and pacing approach on 2 minutes of your own footage via the [$50 Paid Test Edit](/pricing/test-edit) (24-hour delivery).",
+        ],
+      },
+    ],
     faqs: [
       {
         question: "What types of YouTube videos do you edit?",
@@ -142,8 +209,8 @@ export const serviceOfferings: ServiceOffering[] = [
     navLabel: "Short-Form (Shorts & Reels)",
     eyebrow: "Vertical 9:16",
     title: "Short-Form Video Editor for Brands & Creators",
-    seoTitle: "Short-Form Video Editor (Shorts, Reels & X) | Sarthak Sharma",
-    seoDescription: "Hire a short-form video editor with 800+ vertical edits delivered for Swan Bitcoin, Roxom & creators. Sharp hooks, clean captions, motion & sound design.",
+    seoTitle: "Short-Form Video Editor: Shorts, Reels & X | Sarthak EAI",
+    seoDescription: "Human-edited Shorts, Reels & X clips at $60/clip ($54/clip monthly). 800+ vertical edits delivered for Swan Bitcoin & Roxom with 24h turnaround.",
     heroSummary: "Over 800 vertical videos edited for brands and creators across YouTube Shorts, Instagram Reels, and X - built around tight hooks, clear captions, clean cutaways, and crisp sound design.",
     tags: ["9:16 Vertical Cuts", "Custom Captions", "AI Visual Accents", "1-Day Delivery"],
     startingPriceLabel: `From $${RATES.shortSingle} / Short`,
@@ -164,7 +231,7 @@ export const serviceOfferings: ServiceOffering[] = [
       { step: "02 · Visual system", detail: "We establish a clean caption, framing, and cutaway style that makes your feed instantly recognizable." },
       { step: "03 · Batch delivery", detail: "Consistent weekly batches ready to post across YouTube Shorts, Instagram Reels, and X." },
     ],
-    craftNote: "Good short-form editing isn't frantic flashing text - it's clarity at speed. Every clip lands the main point in the first two seconds with custom visuals and tight pacing that keep people watching to the end.",
+    craftNote: "Good short-form editing isn't frantic flashing text - it's clarity at speed. Every clip lands the main point in the first two seconds with custom visuals and tight pacing that keep people watching to the end. Single clips are $60/clip, or $54/clip ($648/mo, 12 Shorts) on a monthly pack.",
     featuredCaseStudySlugs: ["short-form-video"],
     portraitShowcase: true,
     maxPreviewMedia: 6,
@@ -194,8 +261,8 @@ export const serviceOfferings: ServiceOffering[] = [
     navLabel: "Podcast & Interview Editing",
     eyebrow: "Podcasts & interviews",
     title: "Podcast & Interview Video Editor",
-    seoTitle: "Podcast & Interview Video Editor for Hire | Sarthak Sharma",
-    seoDescription: "Hire a podcast and interview video editor for full YouTube episodes and vertical social clips. Clean multi-cam pacing, captions, layout design and sound polish.",
+    seoTitle: "Podcast Video Editing & Human Clipping | Sarthak EAI",
+    seoDescription: "Full YouTube podcast editing ($300-$450) plus human-edited vertical clips, not AI auto-clippers. Multi-cam layouts, clean audio & 24-72h turnaround.",
     heroSummary: "Conversation-led podcast and interview editing that keeps long discussions effortless to watch - paired with custom multi-speaker layouts, clean audio, supporting visuals, and clipped Shorts.",
     tags: ["Multi-Cam & Remote", "Branded Layouts", "AI Audio Cleanup", "Shorts Cutdowns"],
     startingPriceLabel: `From $${RATES.longStandard} / ep`,
@@ -242,8 +309,8 @@ export const serviceOfferings: ServiceOffering[] = [
     navLabel: "Brand Intros & Motion",
     eyebrow: "Brand & 2D motion",
     title: "Brand Intro & Motion Graphics Video Editor",
-    seoTitle: "Brand Intro & 2D Motion Graphics Editor | Sarthak Sharma",
-    seoDescription: "Freelance editor for company intros, 2D motion graphics, explainer diagrams & logo animations. Trusted by 21st Capital, Swan Bitcoin & Bitcoin Treasuries.",
+    seoTitle: "Custom 2D Motion Graphics & Launch Videos | Sarthak EAI",
+    seoDescription: "Custom 2D motion graphics, product launch & explainer edits at $400/min (no agency bloat or templates). Built for 21st Capital, Swan & Bitcoin brands.",
     heroSummary: "Clear company introductions, explainer diagrams, and 2D logo animations that give brands a sharp visual identity across launches, websites, and YouTube.",
     tags: ["Company Intros", "2D Logo Animation", "AI Generated Scenes", "Sound Design"],
     startingPriceLabel: `From $${RATES.brandMotionPerMin} / min`,
@@ -282,6 +349,143 @@ export const serviceOfferings: ServiceOffering[] = [
       {
         question: "What assets do I need to provide to get started?",
         answer: "Share your logo vector files (SVG, AI, or EPS), brand fonts/colors, and any script or footage you already have. If you need help tightening the script pacing, we can shape that together on our kickoff call.",
+      },
+    ],
+  },
+  {
+    slug: "tech-saas-youtube-editor",
+    navLabel: "Tech & SaaS YouTube",
+    eyebrow: "Tech, AI & B2B SaaS",
+    title: "Tech & SaaS YouTube Video Editor",
+    seoTitle: "Tech & B2B SaaS YouTube Video Editor | Sarthak EAI",
+    seoDescription: "Hire a tech and B2B SaaS YouTube video editor who runs his own tech channel. $300-$450 edits, $400/min 2D motion & $50 test edit. No agency bloat.",
+    heroSummary: "I edit YouTube reviews, UI walkthroughs, founder essays, and product launch videos for tech companies, AI tools, and B2B SaaS teams. Solo senior editor running his own tech channel (@sarthakeai) with flat transparent rates ($300-$450/video, $400/min motion, $1,080-$1,620/mo retainers) and a $50 paid test edit.",
+    tags: ["UI Walkthroughs", "Hardware & SaaS Reviews", "2D Diagrams", "Founder Essays"],
+    startingPriceLabel: `From $${RATES.longStandard} / video`,
+    startingUsd: RATES.longStandard,
+    audienceType: "Tech founders, AI startups, B2B SaaS marketing teams, and technology YouTube creators",
+    idealFor: [
+      "Tech, AI, and developer-tool startups turning Loom, OBS, or Riverside product demos into crisp YouTube videos",
+      "B2B SaaS founders publishing thought-leadership essays, launch trailers, and LinkedIn-native video cutdowns",
+      "Hardware and software channels seeking creator-minded pacing, clean spec comparisons, and custom 2D diagrams",
+    ],
+    deliverables: [
+      "Hardware & software reviews: hands-on pacing, spec overlays, benchmark comparisons & balanced verdict arcs",
+      "UI walkthroughs & feature launches: smooth cursor tracking, cropped zoom-ins, blurred sensitive fields & visual cues",
+      "Founder essays & investor explainers: tight J/L cuts, quiet authority pacing & custom 2D motion diagrams ($400/min)",
+      "Native LinkedIn (4:5) & YouTube Shorts / X (9:16) vertical cutdowns reshaped for B2B feeds",
+    ],
+    workflow: [
+      { step: "01 · Raw screen & A-roll drop", detail: "Drop Loom, Riverside, OBS captures, or camera footage via Google Drive, Dropbox, or Frame.io." },
+      { step: "02 · $50 test or direct edit", detail: "Start with a $50 Paid Test Edit (24h) to verify pacing, UI callouts, and audio polish with zero lock-in." },
+      { step: "03 · Overnight IST delivery", detail: "Direct Slack and Frame.io feedback with the editor cutting your timeline - 2-3 days long-form, 1 day Shorts." },
+    ],
+    craftNote: "Most editors only sit behind someone else's timeline. I write, shoot, present, and edit reviews for my own technology channel (@sarthakeai), which changes how I approach every client video. I care about whether the opening 15 seconds earn minute two, not just whether the transitions look clever on a showreel.",
+    featuredCaseStudySlugs: ["xiaomi-13-pro-review", "21st-capital-introduction"],
+    portraitShowcase: false,
+    maxPreviewMedia: 2,
+    pricingSlug: "test-edit",
+    pricingLabel: "Start a $50 Paid Test Edit",
+    extraSections: [
+      {
+        id: "why-generalists-fail",
+        kicker: "Product literacy",
+        heading: "Why Tech, AI & B2B SaaS Channels Fail With Generalist Editors",
+        paragraphs: [
+          "Most freelance video editors learn their pacing from gaming, vlogs, or hyper-active entertainment channels. Put that editing style in front of a CTO, developer, or B2B buyer and two things happen fast: they mute the tab or click back to search.",
+          "Technical audiences punish editors who do not understand the product. Here is what usually breaks with generalist or junior marketplace hires:",
+        ],
+        bullets: [
+          "**No product literacy:** A generalist editor zooms into the wrong button during a software demo, leaves API keys or staging data unblurred, or cuts away right as the actual workflow payoff appears on screen.",
+          "**Loud, cluttered pacing:** Whooshes every two seconds, shaky camera bounces, and rainbow captions signal low-trust hype. Technical buyers want crisp cuts, clear visual hierarchy, and room to actually read a chart or interface.",
+          "**Flat, unreadable screen recordings:** Dropping raw 16:9 desktop captures onto a timeline makes UI text microscopic on laptops and phones. Effective B2B SaaS editing requires smooth camera push-ins, cursor emphasis, dimmed focus masks, and clean callouts.",
+          "**Endless revision loops:** If you have to write a timestamped script telling your editor what latency, fine-tuning, ARR, or cold-storage architecture means, you are paying twice - once for the edit, and once to translate your own video.",
+        ],
+        afterParagraphs: [
+          "I focus specifically on technical, fintech, hardware, and software storytelling. My editing job is making complex products feel effortless to follow without dumbing them down.",
+        ],
+      },
+      {
+        id: "formats-covered",
+        kicker: "Formats",
+        heading: "Formats Covered",
+        paragraphs: [
+          "Every engagement is tailored to the exact format driving your pipeline or subscriber growth:",
+        ],
+        bullets: [
+          "**Hardware & Software Reviews:** Structured hands-on pacing, spec overlays, camera or benchmark comparisons, clean macro B-roll timing, and balanced verdict arcs.",
+          "**UI Walkthroughs & Feature Launches:** Smooth cursor tracking, cropped interface zoom-ins, blurred sensitive fields, and step-by-step visual cues so prospects grasp new features in seconds.",
+          "**Founder Essays & Thought Leadership:** Story-first restructuring from raw talking-head footage, tight J/L cuts, quiet authority pacing, and minimal branded typography.",
+          "**Investor & Product Explainers:** Presenter-led intros and custom [2D motion graphics and explainer diagrams](/services/motion-brand-animation) at $400/min built to clarify architecture, pricing models, or market theses.",
+          "**LinkedIn & Shorts Native Cutdowns:** Vertical 9:16 and 4:5 native clips reshaped specifically for B2B LinkedIn feeds, YouTube Shorts, and X - never sloppy auto-crops.",
+        ],
+      },
+      {
+        id: "creator-proof",
+        kicker: "Proof",
+        heading: "Proof From an Editor Who Actually Runs a Tech YouTube Channel",
+        paragraphs: [
+          "Three real references show how running @sarthakeai translates directly to client channels:",
+        ],
+        orderedList: [
+          "**Owned-channel hardware review - [Xiaomi 13 Pro review case study](/work/xiaomi-13-pro-review):** Built end-to-end as both creator and editor, balancing A-roll commentary, macro product B-roll, camera comparison sequences, on-screen specs, and music shifts so technical details stay watchable through the verdict.",
+          "**Financial & technical explainer - [21st Capital introduction case study](/work/21st-capital-introduction):** A one-minute presenter-led company intro pairing custom financial diagrams, crisp 2D motion graphics, and sound design to explain complex positioning quickly.",
+          "**High-trust fintech roster:** Over 5 years, 380+ long-form videos, and 800+ vertical Shorts delivered for Swan Bitcoin, Simply Bitcoin, Roxom, 21st Capital, Bitcoin Treasuries, BTC Sessions, and Zimo Media.",
+        ],
+      },
+      {
+        id: "saas-agency-comparison",
+        kicker: "Pricing vs agencies",
+        heading: "Transparent Pricing vs. B2B SaaS Video Agencies",
+        paragraphs: [
+          "B2B video agencies routinely hide pricing behind discovery calls and lock startups into $2,500-$5,000+/month retainers (and full mid-market content studios reach far higher) before you even see a cut. Here is how my solo senior rates compare directly:",
+        ],
+        table: {
+          headers: ["Package / Deliverable", "Sarthak EAI (Direct)", "Typical B2B Video Agency", "Turnaround"],
+          rows: [
+            ["Paid Test Edit", "$50 flat (1 Short or 2-min YouTube cut)", "Rarely offered; sales call + 3-month minimum", "1 day (24h)"],
+            ["Standard YouTube / Demo Edit", "$300/video (clean pacing, UI callouts, audio, captions)", "~$750+/video inside agency retainers", "2 days"],
+            ["Complex Motion-Heavy Edit", "$450/video (heavier 2D diagrams, layered B-roll, storytelling)", "~$1,100+/video inside agency retainers", "2-3 days"],
+            ["Custom 2D Motion / Launch Video", "$400/min (brand intros, product explainers, diagrams)", "$1,000-$5,000+/min", "2-4 days"],
+            ["Short-Form / LinkedIn Cutdowns", "$60/clip ($54/clip monthly)", "$100-$150+/clip", "1 day (24h)"],
+            ["Monthly Retainer (4 videos/mo)", "$1,080/mo Std / $1,620/mo Complex (-10%)", "$2,500-$5,000+/mo", "Reserved weekly slots"],
+            ["Custom YouTube Thumbnails", "+$25/video one-off / +$20/ep monthly", "Often billed separately or bundled at $4k+ tiers", "With review cut"],
+          ],
+        },
+        afterParagraphs: [
+          "Monthly retainers also cover flexible [Hybrid bundles starting from $972/mo (-10%)](/pricing/retainer) when you want a mix of long-form episodes plus LinkedIn and Shorts cutdowns. You can pay via Wise, PayPal, bank transfer, Upwork, Bitcoin (BTC), or USDC. Use the [free Editing Cost Calculator](/tools/editing-cost-calculator) to compare your exact mix against DIY founder hours and agency quotes.",
+        ],
+      },
+      {
+        id: "ai-assisted-diagrams",
+        kicker: "Workflow",
+        heading: "AI-Assisted Custom Diagrams, Mockups & Audio Cleanup Included",
+        paragraphs: [
+          "I edit in Premiere Pro and After Effects, and I pair them with AI tools where they legitimately raise visual clarity - never to replace editing judgment. Custom 2D diagrams, original explanatory imagery, clean screen mockups, generated B-roll when stock clips look fake, and AI-assisted dialogue cleanup are built straight into every rate above with zero add-on fees.",
+          "You talk directly to the editor cutting your timeline in Slack or email, review time-coded cuts in Frame.io, and drop raw assets via Google Drive or Dropbox. Because I work from New Delhi (IST), US, UK, and European SaaS teams upload footage at the end of their day and review finished cuts the next morning.",
+        ],
+      },
+    ],
+    faqs: [
+      {
+        question: "How is a tech or B2B SaaS YouTube editor different from a regular YouTube editor?",
+        answer: "Tech and B2B SaaS videos depend on product comprehension, clean UI zoom-ins, sensitive-data blurring, readable charts, and restrained pacing that holds technical buyers. Generalist editors often overuse hype transitions or miss the real screen action, forcing extra revision rounds from your product marketing team.",
+      },
+      {
+        question: "Do you accept raw Loom, Riverside, or OBS screen recordings?",
+        answer: "Yes. Send raw screen captures alongside your camera A-roll through Google Drive, Dropbox, or Frame.io. I sync, crop, smooth out static pauses, zoom cleanly into active UI elements, and polish dialogue audio so browser-recorded demos feel studio-grade.",
+      },
+      {
+        question: "Can you turn one B2B YouTube video into LinkedIn and Shorts clips?",
+        answer: "Yes. Many founders run a Hybrid monthly retainer (from $972/mo, -10%) that delivers long-form YouTube episodes plus native 9:16 or 4:5 vertical cutdowns styled for LinkedIn, YouTube Shorts, and X.",
+      },
+      {
+        question: "What if my launch video needs heavy 2D product explainer animation?",
+        answer: "Dedicated brand intros, launch trailers, and custom 2D explainer sequences are priced transparently at $400/minute (2-4 day delivery), compared to $1,000-$5,000+/minute at typical SaaS motion agencies. For lighter diagrams mixed into talking-head videos, the $450 Complex long-form tier covers most needs.",
+      },
+      {
+        question: "Do you sign NDAs for unreleased software features or pre-launch demos?",
+        answer: "Yes. Standard mutual NDAs are completely fine before you share unreleased dashboards, roadmaps, or pre-launch product footage. Contact me directly at work@sarthakeai.com or start through the $50 Paid Test Edit page.",
       },
     ],
   },

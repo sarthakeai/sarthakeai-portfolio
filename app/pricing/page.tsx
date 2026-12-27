@@ -1,10 +1,12 @@
 import type { Metadata } from "next";
 import { ActionArrow } from "../ActionArrow";
 import { FaqAccordion } from "../FaqAccordion";
+import { PageBreadcrumb } from "../PageBreadcrumb";
 import { PageFrame } from "../PageFrame";
 import { PricingTrio } from "../PricingTrio";
-import { pricingPackages, RATES } from "../pricing-data";
+import { RATES } from "../pricing-data";
 import { compareTables, finderFormats, finderSteps, pricingFaqs, pricingPageSeo, type CompareTableData } from "../pricing-seo";
+import { buildUnitPriceOffer, PERSON_ID, SITE_URL, WEBSITE_ID } from "../schema-entities";
 
 export const metadata: Metadata = {
   title: pricingPageSeo.title,
@@ -81,19 +83,76 @@ export default function PricingPage() {
       name: pricingPageSeo.title,
       description: pricingPageSeo.description,
       url: canonical,
-      isPartOf: { "@id": "https://sarthakeai.com/#website" },
-      about: { "@id": "https://sarthakeai.com/#person" },
+      isPartOf: { "@id": WEBSITE_ID },
+      about: { "@id": PERSON_ID },
       mainEntity: {
         "@type": "OfferCatalog",
-        name: "Freelance Video Editing Packages & Retainers",
-        itemListElement: pricingPackages.map((pkg, index) => ({
-          "@type": "Offer",
-          position: index + 1,
-          name: pkg.checkoutName,
-          description: pkg.role,
-          ...(pkg.baseUsd !== null ? { price: String(pkg.baseUsd), priceCurrency: "USD" } : {}),
-          url: `https://sarthakeai.com/pricing/${pkg.slug}`,
-        })),
+        name: "Sarthak EAI Transparent Video Editing Pricing",
+        itemListElement: [
+          buildUnitPriceOffer({
+            position: 1,
+            name: "Video Editor Paid Test Edit",
+            description: "1 vertical Short (60s) or 2-min YouTube cut, 1-day delivery, 1 revision, 1080p/4K MP4.",
+            url: `${SITE_URL}/pricing/test-edit`,
+            price: RATES.testEdit,
+            unitText: "sample",
+          }),
+          buildUnitPriceOffer({
+            position: 2,
+            name: "Vertical Short-Form Edit (Shorts, Reels & X)",
+            description: "Human-edited 60-90s vertical 9:16 edit with hook pacing, captions, SFX & 2D accents. 1-day delivery, 2 revisions. $54/clip at 5+ clips.",
+            url: `${SITE_URL}/services/short-form-video-editing`,
+            price: RATES.shortSingle,
+            unitText: "video",
+          }),
+          {
+            "@type": "AggregateOffer",
+            position: 3,
+            name: "YouTube & Podcast Long-Form Edit",
+            description: "Standard talking-head/interview ($300) or Complex motion-heavy breakdown ($450). 2-3 day delivery, 2 revisions, 4K MP4.",
+            url: `${SITE_URL}/services/youtube-video-editing`,
+            lowPrice: String(RATES.longStandard),
+            highPrice: String(RATES.longComplex),
+            priceCurrency: "USD",
+            offerCount: 2,
+            availability: "https://schema.org/InStock",
+          },
+          buildUnitPriceOffer({
+            position: 4,
+            name: "Custom 2D Motion & Brand Launch Video",
+            description: "Presenter-led company intros, product launches, explainer diagrams, and logo animation. 2-4 day delivery, 2 revisions, 4K MP4.",
+            url: `${SITE_URL}/services/motion-brand-animation`,
+            price: RATES.brandMotionPerMin,
+            unitText: "minute",
+          }),
+          buildUnitPriceOffer({
+            position: 5,
+            name: "12-Short Monthly Pack (-10%)",
+            description: "12 vertical Shorts, Reels & X clips per month at $54/clip ($648/mo) with unified brand kit and 1-day turnaround.",
+            url: `${SITE_URL}/pricing`,
+            price: RATES.shortMonthly * 12,
+            unitText: "month",
+            billingDuration: "P1M",
+          }),
+          buildUnitPriceOffer({
+            position: 6,
+            name: "4-Video Monthly Retainer - Standard (-10%)",
+            description: "4 standard YouTube or podcast episodes per month ($270/ep), reserved weekly slots, Frame.io/Slack review loop.",
+            url: `${SITE_URL}/pricing/retainer`,
+            price: RATES.retainerStandard * 4,
+            unitText: "month",
+            billingDuration: "P1M",
+          }),
+          buildUnitPriceOffer({
+            position: 7,
+            name: "4-Video Monthly Retainer - Complex Motion (-10%)",
+            description: "4 complex motion-heavy YouTube or podcast episodes per month ($405/ep), reserved weekly slots, 4K MP4.",
+            url: `${SITE_URL}/pricing/retainer`,
+            price: RATES.retainerComplex * 4,
+            unitText: "month",
+            billingDuration: "P1M",
+          }),
+        ],
       },
     },
     {
@@ -121,10 +180,12 @@ export default function PricingPage() {
           finderSteps={finderSteps}
           headerSlot={
             <>
+              <PageBreadcrumb items={[{ name: "Home", href: "/" }, { name: "Pricing" }]} />
               <p className="kicker">Pricing</p>
               <h1 className="pricing-heading pricing-heading--page">Simple, direct rates.</h1>
             </>
           }
+          gridHeadingSlot={<h2 className="pricing-grid-heading">One-off &amp; monthly editing packages</h2>}
           testStripSlot={
             <>
               <span className="pricing-match-badge" aria-hidden="true">Best fit</span>
@@ -182,6 +243,75 @@ export default function PricingPage() {
           compareSingleSlot={<CompareTable data={compareTables.single} />}
           compareMonthlySlot={<CompareTable data={compareTables.monthly} />}
         />
+
+        <section className="pricing-ssr-overview" aria-labelledby="pricing-ssr-overview-title" data-reveal>
+          <div className="pricing-compare__head">
+            <p className="kicker">Direct rates</p>
+            <h2 id="pricing-ssr-overview-title">Monthly retainers &amp; single rates at a glance.</h2>
+            <p className="pricing-compare__sub">
+              I edit every video myself in Premiere Pro and After Effects. Payable via Wise, PayPal, bank transfer, Upwork, Bitcoin (BTC), or USDC.
+            </p>
+          </div>
+          <div className="pricing-ssr-overview__table-wrap">
+            <table className="pricing-ssr-overview__table">
+              <thead>
+                <tr>
+                  <th scope="col">Plan</th>
+                  <th scope="col">Rate</th>
+                  <th scope="col">Turnaround</th>
+                  <th scope="col">What&apos;s included</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row"><a className="editorial-inline-link" href="/pricing/test-edit">Paid Test Edit</a></th>
+                  <td>$50 flat</td>
+                  <td>1 day</td>
+                  <td>1 vertical Short (60s) or 2-min YouTube cut with 1 revision</td>
+                </tr>
+                <tr>
+                  <th scope="row"><a className="editorial-inline-link" href="/services/short-form-video-editing">Shorts, Reels &amp; X</a></th>
+                  <td>$60/clip ($54/clip monthly, $648/mo for 12)</td>
+                  <td>1 day</td>
+                  <td>Human-edited 9:16 clips with captions, light 2D motion &amp; SFX</td>
+                </tr>
+                <tr>
+                  <th scope="row"><a className="editorial-inline-link" href="/services/youtube-video-editing">YouTube</a> &amp; <a className="editorial-inline-link" href="/services/podcast-video-editing">podcast editing</a></th>
+                  <td>$300 Standard / $450 Complex</td>
+                  <td>2-3 days</td>
+                  <td>8-20 min YouTube or up to 45 min interview, multi-cam, clean audio</td>
+                </tr>
+                <tr>
+                  <th scope="row"><a className="editorial-inline-link" href="/services/motion-brand-animation">Brand &amp; 2D motion</a></th>
+                  <td>$400/finished min ($360/min retainer)</td>
+                  <td>2-4 days</td>
+                  <td>Company intros, launch edits, financial diagrams &amp; logo animations</td>
+                </tr>
+                <tr>
+                  <th scope="row"><a className="editorial-inline-link" href="/pricing/retainer">Monthly Retainer</a></th>
+                  <td>$1,080/mo Standard / $1,620/mo Complex (-10%)</td>
+                  <td>2 days / reserved slot</td>
+                  <td>4 episodes/mo, reusable channel kit, Frame.io &amp; Slack review loop</td>
+                </tr>
+                <tr>
+                  <th scope="row">Full-Channel Hybrid</th>
+                  <td>From $972/mo (-10%)</td>
+                  <td>Priority weekly</td>
+                  <td>Custom monthly mix of long-form, Shorts &amp; 2D motion (base: 2 episodes + 8 Shorts)</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p className="pricing-ssr-links">
+            <a className="editorial-inline-link" href="/tools/editing-cost-calculator">Estimate your budget</a>
+            <span aria-hidden="true">·</span>
+            <a className="editorial-inline-link" href="/pricing/test-edit">Start a $50 test edit</a>
+            <span aria-hidden="true">·</span>
+            <a className="editorial-inline-link" href="/pricing/retainer">Explore monthly retainers</a>
+            <span aria-hidden="true">·</span>
+            <a className="editorial-inline-link" href="/services/bitcoin-crypto-video-editing">Bitcoin &amp; fintech editing</a>
+          </p>
+        </section>
 
         <section className="editorial-section pricing-faq-section" id="faq" aria-labelledby="pricing-faq-heading">
           <div className="faq-layout">

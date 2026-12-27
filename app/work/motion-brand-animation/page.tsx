@@ -8,5 +8,5 @@ export const metadata = study ? caseStudyMetadata(study) : undefined;
 
 export default function MotionBrandAnimationCaseStudyPage() {
   if (!study) notFound();
-  return <ProjectCaseStudy study={study} />;
+  return <ProjectCaseStudy study={study} displayTitle="Bitcoin Treasuries, HashrateUp & Swan 2D Motion Case Study" />;
 }

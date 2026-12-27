@@ -1,21 +1,25 @@
 import { ActionArrow } from "./ActionArrow";
 import { ConnectButton } from "./ConnectButton";
 import { FaqAccordion } from "./FaqAccordion";
+import { PageBreadcrumb } from "./PageBreadcrumb";
 import { PageFrame } from "./PageFrame";
 import { RATES } from "./pricing-data";
 import { guideArticles, type GuideArticle } from "./guides-data";
+import { renderRichInline } from "./rich-inline";
+import { buildOrganizationSchema, PERSON_ID, SITE_URL } from "./schema-entities";
 
 export function GuideArticleView({ guide }: { guide: GuideArticle }) {
   const canonical = `https://sarthakeai.com/guides/${guide.slug}`;
   const otherGuides = guideArticles.filter((item) => item.slug !== guide.slug);
 
   const structuredData = [
+    buildOrganizationSchema(),
     {
       "@context": "https://schema.org",
       "@type": "BreadcrumbList",
       itemListElement: [
-        { "@type": "ListItem", position: 1, name: "Home", item: "https://sarthakeai.com/" },
-        { "@type": "ListItem", position: 2, name: "Guides", item: "https://sarthakeai.com/guides" },
+        { "@type": "ListItem", position: 1, name: "Home", item: `${SITE_URL}/` },
+        { "@type": "ListItem", position: 2, name: "Guides", item: `${SITE_URL}/guides` },
         { "@type": "ListItem", position: 3, name: guide.shortTitle, item: canonical },
       ],
     },
@@ -25,22 +29,20 @@ export function GuideArticleView({ guide }: { guide: GuideArticle }) {
       "@id": `${canonical}#article`,
       headline: guide.title,
       description: guide.seoDescription,
-      image: `https://sarthakeai.com/og/${guide.slug}.png`,
+      image: `${SITE_URL}/og/${guide.slug}.png`,
       datePublished: `${guide.publishedDate}T00:00:00.000Z`,
-      dateModified: `${guide.publishedDate}T00:00:00.000Z`,
+      dateModified: `${guide.modifiedDate}T00:00:00.000Z`,
       author: {
         "@type": "Person",
-        "@id": "https://sarthakeai.com/#person",
+        "@id": PERSON_ID,
         name: "Sarthak Sharma",
-        url: "https://sarthakeai.com/",
+        alternateName: "Sarthak EAI",
+        url: `${SITE_URL}/`,
       },
-      publisher: {
-        "@type": "Person",
-        "@id": "https://sarthakeai.com/#person",
-        name: "Sarthak Sharma",
-        url: "https://sarthakeai.com/",
-      },
+      publisher: { "@id": `${SITE_URL}/#organization` },
+      inLanguage: "en",
       mainEntityOfPage: { "@type": "WebPage", "@id": canonical },
+      ...(guide.about ? { about: guide.about } : {}),
     },
     {
       "@context": "https://schema.org",
@@ -57,6 +59,14 @@ export function GuideArticleView({ guide }: { guide: GuideArticle }) {
     <PageFrame>
       <article className="standalone-page editorial-subpage guide-article-page" id="top">
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }} />
+
+        <PageBreadcrumb
+          items={[
+            { name: "Home", href: "/" },
+            { name: "Guides", href: "/guides" },
+            { name: guide.shortTitle },
+          ]}
+        />
 
         <a className="plan-back" href="/guides" data-page-intro>
           <ActionArrow direction="left" />
@@ -85,16 +95,33 @@ export function GuideArticleView({ guide }: { guide: GuideArticle }) {
           </aside>
 
           <div className="guide-prose">
+            {guide.directAnswer ? (
+              <aside className="guide-callout guide-direct-answer" aria-label="Direct answer" data-reveal>
+                <p className="project-label">Quick verdict</p>
+                <p>{renderRichInline(guide.directAnswer)}</p>
+              </aside>
+            ) : null}
             {guide.sections.map((section) => (
               <section key={section.id} id={section.id} className="guide-section" data-reveal>
                 <h2>{section.heading}</h2>
                 {section.paragraphs.map((paragraph) => (
-                  <p key={paragraph}>{paragraph}</p>
+                  <p key={paragraph}>{renderRichInline(paragraph)}</p>
+                ))}
+                {section.subsections?.map((sub) => (
+                  <div className="guide-subsection" key={sub.heading}>
+                    <h3>{sub.heading}</h3>
+                    <p>{renderRichInline(sub.text)}</p>
+                  </div>
                 ))}
                 {section.bullets ? (
                   <ul className="editorial-bullet-list guide-bullet-list">
-                    {section.bullets.map((bullet) => <li key={bullet}>{bullet}</li>)}
+                    {section.bullets.map((bullet) => <li key={bullet}>{renderRichInline(bullet)}</li>)}
                   </ul>
+                ) : null}
+                {section.orderedList ? (
+                  <ol className="plan-editorial__ordered guide-ordered-list">
+                    {section.orderedList.map((item) => <li key={item}>{renderRichInline(item)}</li>)}
+                  </ol>
                 ) : null}
                 {section.table ? (
                   <div className="guide-table-wrap">
@@ -108,7 +135,7 @@ export function GuideArticleView({ guide }: { guide: GuideArticle }) {
                         {section.table.rows.map((row) => (
                           <tr key={row[0]}>
                             {row.map((cell, cellIndex) => (
-                              cellIndex === 0 ? <th key={cell} scope="row">{cell}</th> : <td key={cell}>{cell}</td>
+                              cellIndex === 0 ? <th key={cell} scope="row">{cell}</th> : <td key={`${row[0]}-${cellIndex}`}>{cell}</td>
                             ))}
                           </tr>
                         ))}
@@ -116,11 +143,21 @@ export function GuideArticleView({ guide }: { guide: GuideArticle }) {
                     </table>
                   </div>
                 ) : null}
+                {section.paragraphs2 ? section.paragraphs2.map((paragraph) => (
+                  <p key={paragraph}>{renderRichInline(paragraph)}</p>
+                )) : null}
                 {section.callout ? (
                   <aside className="guide-callout">
                     <p className="project-label">{section.callout.label}</p>
-                    <p>{section.callout.text}</p>
+                    <p>{renderRichInline(section.callout.text)}</p>
                   </aside>
+                ) : null}
+                {section.ctaLink ? (
+                  <p className="guide-cta-inline">
+                    <a className="button button-primary" href={section.ctaLink.href}>
+                      {section.ctaLink.label} <span aria-hidden="true"><ActionArrow /></span>
+                    </a>
+                  </p>
                 ) : null}
               </section>
             ))}

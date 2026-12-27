@@ -50,7 +50,7 @@ export const projects: Project[] = [
       { id: "swan-01", title: "China Is Laughing at America", videoUrl: "/work/swan/swan-short-01-preview.mp4", poster: "/work/swan/swan-short-01-poster.webp", width: 540, height: 960 },
       { id: "swan-02", title: "How Bitcoin Changed Property Forever", videoUrl: "/work/swan/swan-short-02-preview.mp4", poster: "/work/swan/swan-short-02-poster.webp", width: 540, height: 960 },
       { id: "swan-03", title: "Is Bitcoin Playing the Long Game?", videoUrl: "/work/swan/swan-short-03-preview.mp4", poster: "/work/swan/swan-short-03-poster.webp", width: 540, height: 960 },
-      { id: "swan-04", title: "Bitcoin Is Economic Armor", videoUrl: "/work/swan/swan-short-04-preview.mp4", poster: "/work/swan/swan-short-04-economic-armor.webp", width: 540, height: 960, featured: true },
+      { id: "swan-04", title: "Bitcoin Is Economic Armor", videoUrl: "/work/swan/swan-short-04-preview.mp4", poster: "/work/swan/swan-short-04-economic-armor.webp", width: 941, height: 1672, featured: true },
       { id: "swan-05", title: "The Only Money They Cannot Take", videoUrl: "/work/swan/swan-short-05-preview.mp4", poster: "/work/swan/swan-short-05-poster.webp", width: 540, height: 960 },
       { id: "swan-06", title: "The Bitcoin Journey", videoUrl: "/work/swan/swan-short-06-preview.mp4", poster: "/work/swan/swan-short-06-poster.webp", width: 540, height: 960 },
       { id: "swan-07", title: "The $999 iPhone vs. $2,250 Bitcoin", videoUrl: "/work/swan/swan-short-07-preview.mp4", poster: "/work/swan/swan-short-07-poster.webp", width: 540, height: 960, featured: true },

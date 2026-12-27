@@ -47,5 +47,11 @@
 /apple-touch-icon.png
   Cache-Control: public, max-age=2592000, stale-while-revalidate=86400
 
-/og*.png
+/og.png
+  Cache-Control: public, max-age=2592000, stale-while-revalidate=86400
+
+/og-light.png
+  Cache-Control: public, max-age=2592000, stale-while-revalidate=86400
+
+/og-white.png
   Cache-Control: public, max-age=2592000, stale-while-revalidate=86400

@@ -2,7 +2,13 @@ export type GuideSection = {
   id: string;
   heading: string;
   paragraphs: string[];
+  paragraphs2?: string[];
   bullets?: string[];
+  orderedList?: string[];
+  subsections?: {
+    heading: string;
+    text: string;
+  }[];
   table?: {
     headers: string[];
     rows: string[][];
@@ -10,6 +16,10 @@ export type GuideSection = {
   callout?: {
     label: string;
     text: string;
+  };
+  ctaLink?: {
+    href: string;
+    label: string;
   };
 };
 
@@ -22,8 +32,11 @@ export type GuideArticle = {
   seoDescription: string;
   summary: string;
   publishedDate: string;
+  modifiedDate: string;
   readTime: string;
   relatedServiceSlugs: string[];
+  about?: string[];
+  directAnswer?: string;
   sections: GuideSection[];
   faqs: { question: string; answer: string }[];
 };
@@ -34,12 +47,13 @@ export const guideArticles: GuideArticle[] = [
     eyebrow: "Hiring guide · Long-form & retention",
     title: "How to Hire a YouTube Video Editor (Checklist & Red Flags)",
     shortTitle: "How to Hire a YouTube Video Editor",
-    seoTitle: "How to Hire a YouTube Video Editor: Checklist & Red Flags",
+    seoTitle: "How to Hire a YouTube Video Editor: Guide | Sarthak EAI",
     seoDescription:
-      "A practical checklist for hiring a freelance YouTube video editor - what to test, how to judge pacing and retention, and red flags to avoid.",
+      "Step-by-step checklist to hire a YouTube video editor: portfolio signals, how to run a $50 paid test edit, retention checks & 5 red flags to avoid.",
     summary:
       "Most hiring mistakes happen because founders judge flashy transitions instead of story clarity, pacing, and reliable turnaround. Here is the exact process that works across 380+ long-form edits.",
     publishedDate: "2026-12-20",
+    modifiedDate: "2026-12-27",
     readTime: "6 min read",
     relatedServiceSlugs: ["youtube-video-editing", "bitcoin-crypto-video-editing"],
     sections: [
@@ -76,6 +90,7 @@ export const guideArticles: GuideArticle[] = [
         paragraphs: [
           "Free test edits filter out experienced editors who already have paying clients - leaving you with beginners or template mills. A small, paid test edit solves both sides fairly: you see real results on your own footage, and the editor puts in full effort.",
           "Keep the test realistic. Send 3 to 5 minutes of raw footage (or one short segment from a recent episode), your brand colors/fonts if you have them, and a 5-bullet brief describing the target viewer. Do not micromanage every cut - you want to see the editor’s own editorial judgment.",
+          "If you want to skip candidate guesswork and see this exact process in practice, review my [YouTube retention video editing](/services/youtube-video-editing) service and inspect how I structure long-form pacing on my own channel inside the [Xiaomi 13 Pro review case study](/work/xiaomi-13-pro-review). Ready to test your own footage? Book a [$50 Paid Test Edit](/pricing/test-edit) (2-minute YouTube cut or 60-second Short in 24 hours), then compare ongoing costs inside [video editing pricing and retainers](/guides/video-editing-pricing-and-retainers), [monthly retainer plans](/pricing/retainer), and my honest breakdown of a [freelance video editor vs agency](/guides/freelance-video-editor-vs-agency). If you are based in the US, UK, or Europe and want overnight turnaround, see how I work remotely as a [video editor in India](/services/video-editor-india).",
         ],
         callout: {
           label: "Practical tip",
@@ -132,14 +147,15 @@ export const guideArticles: GuideArticle[] = [
   {
     slug: "video-editing-pricing-and-retainers",
     eyebrow: "Pricing & scopes · Commercial guide",
-    title: "YouTube & Short-Form Video Editing Pricing: Test Edits, Per-Video vs Retainers",
+    title: "Video Editing Pricing: Test Edits, Per-Video vs Retainers",
     shortTitle: "Video Editing Pricing & Retainers Guide",
-    seoTitle: "Video Editing Pricing: Test Edits, Projects & Retainers",
+    seoTitle: "Video Editing Pricing & Retainers Guide | Sarthak EAI",
     seoDescription:
-      "What drives YouTube, podcast, and Shorts video editing pricing - and how to pick between a $50 test edit, per-project rates, or -10% monthly retainers.",
+      "Real video editing cost breakdown: why rates span $60/Short to $450/video, how $50 test edits reduce risk & when 10%-off retainers beat per-video.",
     summary:
       "Why two 10-minute videos can take 4 hours or 20 hours to edit - and how brands and creators choose the cleanest billing structure without wasting budget.",
     publishedDate: "2026-12-25",
+    modifiedDate: "2026-12-27",
     readTime: "6 min read",
     relatedServiceSlugs: ["youtube-video-editing", "short-form-video-editing", "podcast-video-editing"],
     sections: [
@@ -179,6 +195,7 @@ export const guideArticles: GuideArticle[] = [
         paragraphs: [
           "Per-video pricing works well for one-off launch videos or occasional brand announcements. Once a channel publishes weekly, negotiating individual quotes and re-briefing style details every Monday slows down your whole publishing calendar.",
           "On a monthly retainer, your editor builds reusable brand motion templates, learns your pacing instincts, memorizes what jokes or tangents you always cut, and reserves predictable turnaround windows every week. By month two, revision rounds usually drop in half.",
+          "Want exact numbers instead of \"request a quote\" walls? Every rate is published openly on my [video editing pricing](/pricing) page - from the [$50 Paid Test Edit](/pricing/test-edit) to 10%-off [monthly retainers](/pricing/retainer) ($1,080/mo Standard, $1,620/mo Complex, or Custom Hybrid from $972/mo). Plug your own monthly mix into the [free Editing Cost Calculator](/tools/editing-cost-calculator), or check format-specific deliverables across [short-form video editing](/services/short-form-video-editing) ($60/clip, $54/clip monthly), [custom 2D motion graphics](/services/motion-brand-animation) ($400/min), and [Bitcoin & fintech video editing](/services/bitcoin-crypto-video-editing) (payable in USD, BTC, or USDC). Still vetting editors before budgeting? Pair this breakdown with my checklist on [how to hire a YouTube video editor](/guides/how-to-hire-a-youtube-video-editor).",
         ],
         callout: {
           label: "How I work with new clients",
@@ -220,14 +237,15 @@ export const guideArticles: GuideArticle[] = [
   {
     slug: "repurpose-bitcoin-podcast-into-shorts",
     eyebrow: "Bitcoin & fintech playbook · Short-form distribution",
-    title: "How to Turn One 60-Minute Bitcoin Podcast Into 15 High-Retention X & Shorts Clips",
+    title: "How to Turn a 60-Minute Bitcoin Podcast Into 15 Shorts (Without AI Auto-Clippers)",
     shortTitle: "Repurpose Bitcoin Podcasts Into X & Shorts Clips",
-    seoTitle: "Turn a 60-Minute Bitcoin Podcast Into 15 X & Shorts Clips",
+    seoTitle: "Bitcoin Podcast Clipping vs AI Auto-Clippers | Sarthak EAI",
     seoDescription:
-      "The editorial workflow used across Bitcoin & fintech media to mine hooks, design readable captions, and cut 15 high-retention vertical clips per episode.",
+      "How to turn a 60-min Bitcoin podcast into 15 high-retention X & Shorts clips using human hook editing instead of generic AI auto-clipping tools.",
     summary:
       "Raw podcast clips with auto-captions get scrolled past in one second on X and YouTube Shorts. Here is the exact editorial system behind high-retention Bitcoin and macro clips.",
     publishedDate: "2026-12-20",
+    modifiedDate: "2026-12-27",
     readTime: "7 min read",
     relatedServiceSlugs: ["bitcoin-crypto-video-editing", "short-form-video-editing", "podcast-video-editing"],
     sections: [
@@ -283,6 +301,7 @@ export const guideArticles: GuideArticle[] = [
         paragraphs: [
           "One 60-minute weekly podcast recorded on Monday can fuel your entire content calendar without extra filming time: one full YouTube episode mid-week plus 10–15 hand-picked vertical clips spaced across X, Shorts, and Reels over the next two weeks.",
           "Because the same editor shapes both the long-form interview and the vertical clips, brand fonts, pacing, and narrative continuity stay tight across every platform.",
+          "To see how this exact human clipping system looks on finished client episodes, watch 16 vertical clips in my [Swan Bitcoin & Roxom Shorts case study](/work/shorts) alongside the full [21st Capital interview case study](/work/21st-capital-interview). If you are comparing auto-clippers against a dedicated editor, read [Opus Clip vs human editor](/guides/opus-clip-vs-human-editor) with real cleanup math. If you run a Bitcoin, macro, or fintech show and want both long-form episodes and daily vertical clips handled under one visual kit, explore [Bitcoin & fintech video editing](/services/bitcoin-crypto-video-editing), [podcast & interview editing](/services/podcast-video-editing), and [short-form video editing](/services/short-form-video-editing). You can test one raw episode segment via the [$50 Paid Test Edit](/pricing/test-edit) or bundle weekly episodes plus clips inside a 10%-off [monthly retainer](/pricing/retainer).",
         ],
       },
     ],
@@ -307,14 +326,15 @@ export const guideArticles: GuideArticle[] = [
   {
     slug: "freelance-video-editor-vs-agency",
     eyebrow: "Decision guide · Creators & brands",
-    title: "Freelance Video Editor vs Video Editing Agency: What Fits Creators & Brands?",
+    title: "Freelance Video Editor vs Video Editing Agency: What Fits?",
     shortTitle: "Freelance Editor vs Video Editing Agency",
-    seoTitle: "Freelance Video Editor vs Video Editing Agency (Guide)",
+    seoTitle: "Freelance Video Editor vs Agency Guide | Sarthak EAI",
     seoDescription:
-      "Compare hiring a dedicated freelance video editor vs a subscription editing agency across consistency, turnaround, communication, motion craft & budget.",
+      "Honest comparison of a dedicated freelance editor vs unlimited editing agencies: quality consistency, turnaround, direct Slack access & real monthly cost.",
     summary:
       "Subscription agencies promise 'unlimited edits' for one flat fee, while dedicated freelance editors work directly on your brand. Here is an honest look at when each option actually makes sense.",
     publishedDate: "2026-12-20",
+    modifiedDate: "2026-12-27",
     readTime: "5 min read",
     relatedServiceSlugs: ["youtube-video-editing", "motion-brand-animation", "short-form-video-editing"],
     sections: [
@@ -355,6 +375,9 @@ export const guideArticles: GuideArticle[] = [
           "You want one direct point of contact who remembers last month’s feedback automatically.",
           "You want long-form YouTube edits, Shorts/Reels clips, and 2D brand motion to share one consistent look.",
         ],
+        paragraphs2: [
+          "If you want one senior editor instead of a rotating ticket queue, inspect my [YouTube retention video editing](/services/youtube-video-editing) service and see how custom identity work comes together in the [21st Capital brand intro case study](/work/21st-capital-introduction). Western teams looking for direct Slack communication plus overnight delivery can review my workflow as a [video editor in India](/services/video-editor-india), compare ongoing slots on the [monthly retainer](/pricing/retainer) page, or verify fit risk-free with a [$50 Paid Test Edit](/pricing/test-edit). For budgeting and vetting frameworks, read [how to hire a YouTube video editor](/guides/how-to-hire-a-youtube-video-editor) and [video editing pricing and retainers](/guides/video-editing-pricing-and-retainers).",
+        ],
       },
       {
         id: "when-agency-wins",
@@ -375,6 +398,172 @@ export const guideArticles: GuideArticle[] = [
         question: "Can one freelance editor handle long-form YouTube, Shorts, and 2D brand animation?",
         answer:
           "Yes - my workflow covers long-form YouTube and podcast editing, vertical Shorts/Reels/X clipping, and custom 2D brand animations and diagrams under one consistent visual direction.",
+      },
+    ],
+  },
+  {
+    slug: "opus-clip-vs-human-editor",
+    eyebrow: "AI clippers vs human editing · 6 min read",
+    title: "Opus Clip vs Human Editor: Real Monthly Cost, Quality & Where AI Breaks",
+    shortTitle: "Opus Clip vs Human Editor",
+    seoTitle: "Opus Clip vs Human Editor: Real Cost & Fit | Sarthak EAI",
+    seoDescription:
+      "Compare Opus Clip vs a human video editor using real monthly math, including creator cleanup hours. See where AI clippers break on tech & Bitcoin podcasts.",
+    summary:
+      "If you record a weekly founder podcast, product walkthrough, or Bitcoin interview, you have probably wondered whether $29/month for an AI auto-clipper beats paying a human editor. Here is the real monthly math including cleanup hours.",
+    publishedDate: "2026-12-27",
+    modifiedDate: "2026-12-27",
+    readTime: "6 min read",
+    relatedServiceSlugs: ["podcast-video-editing", "short-form-video-editing", "bitcoin-crypto-video-editing"],
+    about: [
+      "Opus Clip vs Human Video Editor",
+      "Human Podcast Clipping Service",
+      "Bitcoin and Tech Podcast Repurposing",
+    ],
+    directAnswer:
+      "**Direct answer:** Opus Clip ($29/mo Pro) wins on raw speed and rough volume testing when you want fast drafts from casual shows. A human editor ($54-$60/clip) wins whenever clips represent a serious brand, cover technical, AI, or Bitcoin topics, or drain hours of founder cleanup every week.",
+    sections: [
+      {
+        id: "side-by-side-comparison",
+        heading: "Side-by-Side Comparison: Opus Clip vs. Human Editor vs. Agency",
+        paragraphs: [
+          "I have spent five years editing long-form videos and 800+ vertical Shorts, including over two years cutting roughly 30 Shorts/month for Swan Bitcoin and Simply Bitcoin, plus clips for Roxom and shows like BTC Sessions. I use AI tools every week inside Premiere Pro and After Effects. I am not anti-AI - I am anti-publishing clips that quietly erode trust with smart buyers.",
+        ],
+        table: {
+          headers: ["Factor", "Opus Clip Pro (DIY + Cleanup)", "Human Editor (Sarthak EAI)", "Clipping Agency"],
+          rows: [
+            ["Speed / Turnaround", "5-15 min AI render, plus manual review and timeline fixes", "1-day (24h) delivery; overnight IST turnaround for US/UK teams", "2-4 business days via ticket queue"],
+            ["Monthly Cost (12 clips)", "$29/mo + ~5.4 hrs cleanup ($704/mo effective at $125/hr)", "$648/mo ($54/clip pack) or $720 one-off ($60/clip), ~1 hr review", "$495-$1,500+/mo ($495-$3,000/mo full range)"],
+            ["Jargon & Ticker Accuracy", "Errors on tickers, acronyms, and names (needs full proofing)", "Fluent in Bitcoin, macro, SaaS, and dev terms", "Mixed; entry tiers often rely on auto-captions"],
+            ["Hook Selection", "Scores loud energy spikes and continuous blocks", "Re-builds the opening 3 seconds from the full episode", "Good at $1,500+/mo; weaker at $495/mo"],
+            ["Brand Identity", "Preset templates shared by thousands of channels", "Custom fonts, palette, charts, and 2D motion", "Brand kit applied, often recycled layouts"],
+            ["Audio Polish", "Basic leveling; weak on crosstalk and SFX", "AI cleanup tuned by ear, music beds, subtle SFX", "Standard loudness; SFX varies by editor"],
+          ],
+        },
+      },
+      {
+        id: "five-failure-modes",
+        heading: "5 Ways AI Auto-Clippers Fail on Founder, Tech & Bitcoin Podcasts",
+        paragraphs: [
+          "On comedy or hype clips, auto-clippers are often good enough. On technical, fintech, or B2B founder shows, smart viewers spot shortcuts fast.",
+        ],
+        subsections: [
+          {
+            heading: "1. Garbled Acronyms, Tickers, and Proper Nouns",
+            text: "Auto-caption models still mangle domain vocabulary across crosstalk and varied accents. UTXO, Stratum, FedNow, MSTR, BIP-39, ARR, RAG, and guest names routinely come out garbled. When a CFO or longtime Bitcoiner sees a misspelled ticker in giant bold type, credibility drops immediately.",
+          },
+          {
+            heading: "2. Clipped Punchlines and Orphaned Setup",
+            text: "AI clippers extract continuous 35-60 second chunks with vocal energy. They drop the quiet 4-second premise that makes the answer work, open mid-thought on \"Yeah, so basically...\", or cut the final line right after laughter. They also cannot pair a sharp thesis from minute 42 with its supporting proof from minute 14.",
+          },
+          {
+            heading: "3. Dead Visual Rhythm",
+            text: "Auto-framing handles vertical video with one blunt trick: crop to the active face and sprinkle generic stock B-roll matched loosely by keyword. When a guest explains a balance sheet or monetary shift, stock skyscrapers add zero clarity. Retention comes from relevant visual proof: a clean chart highlight, cropped screenshot, subtle push-in, or knowing when to let a serious line breathe.",
+          },
+          {
+            heading: "4. Identical Yellow Template Captions Viewers Scroll Past",
+            text: "You can spot an Opus Clip export in half a second on X, LinkedIn, and Shorts. Bouncing yellow or green word-pops with emojis train technical buyers to file your clip under recycled content-farm noise. Restrained, high-contrast typography matching your actual site earns far more attention.",
+          },
+          {
+            heading: "5. Zero Narrative Setup for a Cold Viewer",
+            text: "Regular listeners already know the guest and topic. A stranger scrolling X does not. Auto-clippers rarely decide whether a clip needs a 1-second context card, a trimmed host question, or a cold open pulled from the strongest line. Without that setup, even sharp insights get swiped at second two.",
+          },
+        ],
+      },
+      {
+        id: "real-monthly-math",
+        heading: "Real Monthly Math: $29/mo Opus Clip vs. Human Editing vs. Agencies",
+        paragraphs: [
+          "A software fee is never the full cost. Pricing Opus Clip at $29/month assumes your own hours cost zero. Here is a realistic cleanup breakdown for one publishable clip from a 60-minute episode:",
+        ],
+        bullets: [
+          "**Scanning picks:** Reviewing 8-12 AI suggestions to find 1 worth posting (6 min)",
+          "**Fixing cuts:** Re-trimming dead starts, fillers, and clipped endings (7 min)",
+          "**Proofing captions:** Correcting tickers, acronyms, names, and timing (5 min)",
+          "**Visual polish:** Fixing camera jumps, swapping bad stock B-roll, or adding a chart (5 min)",
+          "**Audio & export:** Taming peaks, picking a cover frame, exporting, and uploading (4 min)",
+        ],
+        paragraphs2: [
+          "Total: **27 minutes per clip** (adjustable in my calculator). Across 12 clips/month (4 monthly 60-minute episodes x 3 clips):",
+          "At $125/hour, **$29 cash plus $675 in cleanup time equals $704/month** - meaning my human-edited **$648/month cash rate** already undercuts Opus Clip's effective monthly burden before factoring brand quality. Include your 1 hour of review time and the full time-adjusted breakeven sits around $141/hour at 12 clips/month. (Opus Clip Pro's $29/month plan covers ~300 source minutes/month; annual billing at $14.50/month trims only ~$15 cash while cleanup hours stay identical.)",
+          "Plug your own episode count, clip volume, and hourly rate into the [free Editing Cost Calculator](/tools/editing-cost-calculator) (Tab B: Podcast-to-Shorts Clipping ROI).",
+        ],
+        table: {
+          headers: ["Option (12 Clips/mo)", "Cash Outlay", "Your Time / mo", "Total incl. Time ($125/hr)"],
+          rows: [
+            ["Opus Clip Pro + Cleanup", "$29/mo", "5.4 hrs ($675)", "$704/mo"],
+            ["Sarthak EAI (Monthly Pack)", "$648/mo ($54/clip)", "~1.0 hr review ($125)", "$773/mo"],
+            ["Sarthak EAI (One-Off)", "$720/mo ($60/clip)", "~1.0 hr review ($125)", "$845/mo"],
+            ["Clipping Agency (market curve)", "$831/mo ($495-$3,000/mo range)", "~1.0-1.5 hrs review", "$956-$1,019/mo"],
+          ],
+        },
+      },
+      {
+        id: "hybrid-workflow",
+        heading: "My Hybrid Workflow: AI for Speed, Human Taste for Every Cut",
+        paragraphs: [
+          "The smart move is rarely zero AI or full automation. My workflow splits the work cleanly:",
+        ],
+        bullets: [
+          "**AI for speed & custom assets (zero extra fee):** Dialogue cleanup, stem isolation, fast transcript scanning, custom 2D illustration assets, and generated B-roll when stock looks fake.",
+          "**Human taste on every cut:** Hook selection, story structure, J/L cuts, ticker and jargon proofing, charts, sound design by ear, and brand consistency.",
+        ],
+        paragraphs2: [
+          "Every cut, hook, and visual call stays mine, with zero auto-editor templates and zero AI surcharge.",
+          "Need full episodes alongside clips? See my [podcast video editing service](/services/podcast-video-editing), [short-form video editing](/services/short-form-video-editing), [Bitcoin & fintech video editing](/services/bitcoin-crypto-video-editing), or finished clips in the [Swan Bitcoin & Roxom Shorts case study](/work/shorts). For steady output, a [monthly editing retainer](/pricing/retainer) locks 10% off single rates with reserved weekly slots.",
+        ],
+      },
+      {
+        id: "quick-decision-check",
+        heading: "Quick Decision Check: Which Option Fits Your Stage?",
+        paragraphs: [],
+        bullets: [
+          "**Stay on Opus Clip ($29/mo)** if you publish casual solo updates, have zero editing budget yet, or just want quick draft timestamps from a backlog before committing to weekly shorts.",
+          "**Hire a human editor ($54-$60/clip)** if founders, institutional investors, or technical buyers watch your clips, if jargon mistakes hurt trust, or if cleanup eats more than 4-5 hours of your month.",
+          "**Compare a clipping agency ($495-$3,000/mo)** only if you need 40-90+ clips/month plus full outbound social scheduling and account management layered on top of editing.",
+          "**Test before locking anything:** Do not guess from pricing tables when one side-by-side clip answers the question in 24 hours.",
+        ],
+      },
+      {
+        id: "head-to-head-challenge",
+        heading: "Take the $50 Head-to-Head Challenge",
+        paragraphs: [
+          "Test it on your own footage instead of guessing:",
+        ],
+        orderedList: [
+          "Send **one raw podcast episode** (or clip timestamp) plus **one Opus Clip cut** you considered posting.",
+          "Pay **$50 flat** via Wise, PayPal, bank transfer, Upwork, Bitcoin (BTC), or USDC.",
+          "In **1 day (24 hours)**, get a **human-edited 60-second vertical clip** in 4K MP4 with custom captions, visual framing, audio polish, and SFX.",
+        ],
+        paragraphs2: [
+          "Put both side by side on your phone. If your audience cannot tell immediately, keep your $29/month plan - you only risked $50 to know for sure.",
+        ],
+        ctaLink: {
+          href: "/pricing/test-edit",
+          label: "Start the $50 Paid Test Edit",
+        },
+      },
+    ],
+    faqs: [
+      {
+        question: "Is Opus Clip ever better than hiring a human editor?",
+        answer: "Yes. If you have zero budget for editing, want to rapidly test rough topics from a long backlog, or publish casual personal updates where template styling does not hurt trust, Opus Clip at $29/month is a practical starting tool. Once your clips drive leads, sponsors, or brand credibility, human editing wins on both net cost and output quality.",
+      },
+      {
+        question: "How much cleanup time does an AI auto-clipper actually require?",
+        answer: "For publishable B2B, tech, or Bitcoin clips, expect roughly 20-35 minutes per finished clip (my calculator uses 27 minutes as an editable default). That covers scanning auto-generated candidates, fixing awkward starts and ends, proofreading acronyms and tickers, repairing camera jumps, and replacing irrelevant stock B-roll.",
+      },
+      {
+        question: "Do you accept Opus Clip's Premiere Pro XML export to save editing cost?",
+        answer: "You can send raw footage directly or share timestamps of moments you already like. Working from the clean full-resolution recording usually produces a sharper edit and better audio than patching an auto-cropped XML, and takes no extra fee on my $60/clip ($54/clip monthly) rate.",
+      },
+      {
+        question: "Can you match our existing podcast brand guidelines instead of preset templates?",
+        answer: "Yes. Every client gets a dedicated caption system, palette, font pairing, lower-third style, and chart treatment matched to your existing brand identity. Nothing is recycled from a generic Shorts template pack.",
+      },
+      {
+        question: "How does turnaround work if I record in the US, UK, or Europe?",
+        answer: "I work from New Delhi, India (IST). Most Western teams drop raw footage at the end of their workday and wake up to finished vertical review cuts the next morning inside Frame.io, Google Drive, or Dropbox, with 1-day turnaround on Shorts and 2-3 days on full episodes.",
       },
     ],
   },

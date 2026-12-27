@@ -9,5 +9,5 @@ export const metadata = study ? caseStudyMetadata({ ...study, slug: "shorts" }) 
 
 export default function ShortsPage() {
   if (!study) notFound();
-  return <ProjectCaseStudy study={study} routeSlug="shorts" boxedStory displayTitle="Short-Form Edits" />;
+  return <ProjectCaseStudy study={study} routeSlug="shorts" boxedStory displayTitle="Swan Bitcoin & Roxom Short-Form Video Case Study" />;
 }

@@ -15,35 +15,38 @@ async function render(path = "/") {
 
 test("serves the standalone portfolio and service routes with unique indexable metadata", async () => {
   const routes = [
-    ["/services", "Video Editing Services: YouTube & Shorts | Sarthak Sharma", "Hire Sarthak Sharma for YouTube long-form, Shorts & Reels, podcast editing, Bitcoin/fintech videos, and 2D brand motion graphics for global teams."],
-    ["/pricing", "Video Editing Pricing ($50–$450) & Retainers | Sarthak EAI", "Transparent video editing pricing by Sarthak Sharma: $50 paid test edit, $60 Shorts, $300–$450 YouTube edits, $400/min 2D motion, and -10% monthly retainers."],
-    ["/pricing/test-edit", "Paid Video Editing Test Edit ($50) | Sarthak Sharma", "Book a $50 paid test edit (1 vertical Short or 2-min YouTube sample cut, 1-day delivery, 1080p/4K MP4) to judge pacing, captions & sound on your footage."],
-    ["/pricing/shorts", "Short-Form Video Editing ($60/Short) | Sarthak Sharma", "Vertical 9:16 video editing for YouTube Shorts, Instagram Reels & X at $60 per Short (1-day delivery, 2 revisions, automatic 10% bulk discount at 5+ clips)."],
-    ["/pricing/long-form", "YouTube & Podcast Editing ($300–$450) | Sarthak Sharma", "Full YouTube & podcast video editing: $300 Standard talking-head/interview edit or $450 Complex motion-heavy breakdown (2–3 days, 2 revisions, 4K MP4)."],
-    ["/pricing/brand-motion", "Brand Intro & 2D Motion ($400/min) | Sarthak Sharma", "Company introduction videos, product launch edits & custom 2D brand motion graphics at $400 per finished minute (2–4 day delivery, 2 revisions, 4K MP4)."],
-    ["/pricing/shorts-pack", "Monthly Shorts Editing Pack ($54/Short) | Sarthak Sharma", "Monthly Shorts editing retainer: 8–30 vertical Shorts, Reels & X clips/mo at $54/Short with unified brand captions and 1-day delivery."],
-    ["/pricing/retainer", "YouTube Editing Retainer ($1080–$1620/mo) | Sarthak EAI", "Dedicated weekly YouTube & podcast video editor on monthly retainer - 4 episodes/month from $1080/mo (10% off single rates, reserved weekly slots, 4K MP4)."],
-    ["/pricing/hybrid", "Full-Channel Hybrid Editing Retainer (-10%) | Sarthak EAI", "Build a monthly channel editing mix combining YouTube episodes, vertical Shorts & 2D Brand Motion at 10% off single rates with priority weekly turnaround."],
-    ["/services/bitcoin-crypto-video-editing", "Bitcoin & Crypto Video Editor for Brands | Sarthak Sharma", "Hire a Bitcoin & fintech video editor trusted by Swan Bitcoin, Roxom, 21st Capital, Bitcoin Treasuries and BTC Sessions across YouTube, Shorts & motion."],
-    ["/services/youtube-video-editing", "Freelance YouTube Video Editor for Hire | Sarthak Sharma", "Hire a freelance YouTube video editor with 380+ long-form videos edited. Story-driven pacing, 2D motion graphics & sound design for creators and brands."],
-    ["/services/short-form-video-editing", "Short-Form Video Editor (Shorts, Reels & X) | Sarthak Sharma", "Hire a short-form video editor with 800+ vertical edits delivered for Swan Bitcoin, Roxom & creators. Sharp hooks, clean captions, motion & sound design."],
-    ["/services/podcast-video-editing", "Podcast & Interview Video Editor for Hire | Sarthak Sharma", "Hire a podcast and interview video editor for full YouTube episodes and vertical social clips. Clean multi-cam pacing, captions, layout design and sound polish."],
-    ["/services/motion-brand-animation", "Brand Intro & 2D Motion Graphics Editor | Sarthak Sharma", "Freelance editor for company intros, 2D motion graphics, explainer diagrams & logo animations. Trusted by 21st Capital, Swan Bitcoin & Bitcoin Treasuries."],
-    ["/services/video-editor-india", "Freelance Video Editor in India (Global) | Sarthak Sharma", "Hire Sarthak Sharma, a New Delhi freelance video editor working remotely with US, UK, EU & Indian brands across YouTube, Shorts, podcasts & 2D motion."],
-    ["/guides", "Video Editing Guides: Hiring & Pricing | Sarthak Sharma", "Practical guides on hiring a YouTube editor, pricing test edits vs retainers, turning Bitcoin podcasts into Shorts, and freelancers vs agencies."],
-    ["/guides/how-to-hire-a-youtube-video-editor", "How to Hire a YouTube Video Editor: Checklist & Red Flags", "A practical checklist for hiring a freelance YouTube video editor - what to test, how to judge pacing and retention, and red flags to avoid."],
-    ["/guides/video-editing-pricing-and-retainers", "Video Editing Pricing: Test Edits, Projects & Retainers", "What drives YouTube, podcast, and Shorts video editing pricing - and how to pick between a $50 test edit, per-project rates, or -10% monthly retainers."],
-    ["/guides/repurpose-bitcoin-podcast-into-shorts", "Turn a 60-Minute Bitcoin Podcast Into 15 X & Shorts Clips", "The editorial workflow used across Bitcoin & fintech media to mine hooks, design readable captions, and cut 15 high-retention vertical clips per episode."],
-    ["/guides/freelance-video-editor-vs-agency", "Freelance Video Editor vs Video Editing Agency (Guide)", "Compare hiring a dedicated freelance video editor vs a subscription editing agency across consistency, turnaround, communication, motion craft & budget."],
-    ["/work", "Video Editing Portfolio: YouTube & Shorts | Sarthak Sharma", "Selected video editing portfolio by Sarthak Sharma across YouTube long-form, short-form Shorts & Reels, podcasts, brand introductions and 2D motion graphics."],
-    ["/work/shorts", "Short-Form Video Portfolio (Shorts & Reels) | Sarthak EAI", "16 vertical short-form edits by Sarthak Sharma for Swan Bitcoin and Roxom. Retention hooks, clean captions, visual cutaways, 2D motion and sound design."],
-    ["/work/21st-capital-introduction", "Brand Introduction Video Editing Case Study | Sarthak Sharma", "One-minute company intro edited by Sarthak Sharma for 21st Capital with presenter-led pacing, financial diagrams, 2D motion graphics and sound design."],
-    ["/work/xiaomi-13-pro-review", "YouTube Long-Form Video Editing Case Study | Sarthak Sharma", "Hands-on Xiaomi 13 Pro YouTube tech review created and edited by Sarthak Sharma. Narrative pacing, B-roll rhythm, 2D motion graphics and sound design."],
-    ["/work/motion-brand-animation", "2D Motion & Logo Animation Portfolio | Sarthak Sharma", "2D brand motion graphics and logo animations by Sarthak Sharma for Bitcoin Treasuries, HashrateUp × Swan and Swan. Custom identity motion and sound design."],
-    ["/work/21st-capital-interview", "Podcast & Interview Editing Case Study | Sarthak Sharma", "Long-form podcast and interview editing by Sarthak Sharma for 21st Capital. Conversational pacing, multi-speaker layouts, captions and supporting motion."],
+    ["/services", "Video Editing Services: YouTube & Brands | Sarthak EAI", "Remote video editing by Sarthak Sharma across Bitcoin/fintech, YouTube, Shorts, podcasts & 2D motion. Direct rates from $50 test edit to retainers.", true],
+    ["/pricing", "Video Editing Pricing: $50-$450 & Retainers | Sarthak EAI", "Transparent video editing rates: $50 paid test edit, $60/Short, $300-$450 YouTube & podcast edits, $400/min 2D motion, and 10% off monthly retainers.", true],
+    ["/pricing/test-edit", "Video Editor Paid Test Edit ($50, 24h) | Sarthak EAI", "Book a $50 video editor paid test edit: 1 vertical Short or 2-min YouTube cut in 24 hours with captions, SFX & 4K export. Judge pacing on your footage.", true],
+    ["/pricing/shorts", "Vertical Short-Form Edit ($60/Short) | Sarthak EAI", "Vertical 9:16 video editing for YouTube Shorts, Instagram Reels & X at $60 per Short (1-day delivery, 2 revisions, 10% off at 5+ clips).", false],
+    ["/pricing/long-form", "YouTube & Podcast Editing ($300-$450) | Sarthak EAI", "Full YouTube & podcast video editing: $300 Standard talking-head/interview edit or $450 Complex motion-heavy breakdown (2-3 days, 2 revisions, 4K MP4).", false],
+    ["/pricing/brand-motion", "Brand Intro & 2D Motion ($400/min) | Sarthak EAI", "Company introduction videos, product launch edits & custom 2D brand motion graphics at $400 per finished minute (2-4 day delivery, 2 revisions, 4K MP4).", false],
+    ["/pricing/shorts-pack", "Monthly Shorts Editing Pack ($54/Short) | Sarthak EAI", "Monthly Shorts editing retainer: 12 vertical Shorts, Reels & X clips/mo at $54/Short ($648/mo) with unified brand captions and 1-day delivery.", false],
+    ["/pricing/retainer", "YouTube Video Editing Retainer ($1,080/mo) | Sarthak EAI", "Dedicated monthly YouTube & podcast editing retainer: 4 episodes/mo from $1,080 ($1,620 complex), 10% off single rates, reserved weekly slots & 4K MP4.", true],
+    ["/pricing/hybrid", "Full-Channel Hybrid Editing Retainer (-10%) | Sarthak EAI", "Build a monthly channel editing mix combining YouTube episodes, vertical Shorts & 2D Brand Motion at 10% off single rates with priority weekly turnaround.", false],
+    ["/services/bitcoin-crypto-video-editing", "Bitcoin & Fintech Video Editing Service | Sarthak EAI", "Hire a Bitcoin & fintech video editor trusted by Swan Bitcoin, Simply Bitcoin, 21st Capital, Roxom & BTC Sessions. Pay in USD, Bitcoin or USDC.", true],
+    ["/services/youtube-video-editing", "YouTube Retention Video Editor (380+ Edits) | Sarthak EAI", "Hire a YouTube retention video editor for tight hooks, pacing, 2D motion & clean audio. 380+ long-form edits, $300-$450/video or $50 paid test edit.", true],
+    ["/services/short-form-video-editing", "Short-Form Video Editor: Shorts, Reels & X | Sarthak EAI", "Human-edited Shorts, Reels & X clips at $60/clip ($54/clip monthly). 800+ vertical edits delivered for Swan Bitcoin & Roxom with 24h turnaround.", true],
+    ["/services/podcast-video-editing", "Podcast Video Editing & Human Clipping | Sarthak EAI", "Full YouTube podcast editing ($300-$450) plus human-edited vertical clips, not AI auto-clippers. Multi-cam layouts, clean audio & 24-72h turnaround.", true],
+    ["/services/motion-brand-animation", "Custom 2D Motion Graphics & Launch Videos | Sarthak EAI", "Custom 2D motion graphics, product launch & explainer edits at $400/min (no agency bloat or templates). Built for 21st Capital, Swan & Bitcoin brands.", true],
+    ["/services/tech-saas-youtube-editor", "Tech & B2B SaaS YouTube Video Editor | Sarthak EAI", "Hire a tech and B2B SaaS YouTube video editor who runs his own tech channel. $300-$450 edits, $400/min 2D motion & $50 test edit. No agency bloat.", true],
+    ["/services/video-editor-india", "Hire a Video Editor in India (Global IST) | Sarthak EAI", "Hire Sarthak Sharma in New Delhi for US, UK & EU teams. Overnight IST turnaround, Western-tier quality, fluent English/Hindi & USD/BTC/USDC billing.", true],
+    ["/tools/editing-cost-calculator", "YouTube & Podcast Editing Cost Calculator | Sarthak EAI", "Free interactive video editing cost calculator: compare DIY founder time, Opus Clip cleanup hours, solo editor rates & agencies. Zero email gate.", true],
+    ["/guides", "Video Editing Guides: Hiring & Pricing | Sarthak EAI", "Field-tested video editing playbooks on hiring a YouTube editor, $50 test edits vs retainers, human podcast clipping & freelancer vs agency trade-offs.", true],
+    ["/guides/how-to-hire-a-youtube-video-editor", "How to Hire a YouTube Video Editor: Guide | Sarthak EAI", "Step-by-step checklist to hire a YouTube video editor: portfolio signals, how to run a $50 paid test edit, retention checks & 5 red flags to avoid.", true],
+    ["/guides/video-editing-pricing-and-retainers", "Video Editing Pricing & Retainers Guide | Sarthak EAI", "Real video editing cost breakdown: why rates span $60/Short to $450/video, how $50 test edits reduce risk & when 10%-off retainers beat per-video.", true],
+    ["/guides/repurpose-bitcoin-podcast-into-shorts", "Bitcoin Podcast Clipping vs AI Auto-Clippers | Sarthak EAI", "How to turn a 60-min Bitcoin podcast into 15 high-retention X & Shorts clips using human hook editing instead of generic AI auto-clipping tools.", true],
+    ["/guides/freelance-video-editor-vs-agency", "Freelance Video Editor vs Agency Guide | Sarthak EAI", "Honest comparison of a dedicated freelance editor vs unlimited editing agencies: quality consistency, turnaround, direct Slack access & real monthly cost.", true],
+    ["/guides/opus-clip-vs-human-editor", "Opus Clip vs Human Editor: Real Cost & Fit | Sarthak EAI", "Compare Opus Clip vs a human video editor using real monthly math, including creator cleanup hours. See where AI clippers break on tech & Bitcoin podcasts.", true],
+    ["/work", "Video Editing Portfolio & Case Studies | Sarthak EAI", "Watch video editing case studies for Swan Bitcoin, Roxom, 21st Capital & Bitcoin Treasuries across Shorts, YouTube, podcasts & 2D brand motion.", true],
+    ["/work/shorts", "Swan Bitcoin & Roxom Shorts Portfolio | Sarthak EAI", "16 vertical Shorts & X clips edited for Swan Bitcoin and Roxom. Retention hooks, finance-grade captions, custom 2D motion, cutaways & clean SFX.", true],
+    ["/work/21st-capital-introduction", "21st Capital Brand Intro Case Study | Sarthak EAI", "How a 1-minute presenter-led company intro for 21st Capital combined custom financial diagrams, 2D motion graphics & sound design to explain Bitcoin.", true],
+    ["/work/xiaomi-13-pro-review", "Xiaomi 13 Pro YouTube Review Edit | Sarthak EAI", "Hands-on Xiaomi 13 Pro long-form YouTube tech review created & edited by Sarthak Sharma. Narrative pacing, B-roll rhythm, 2D graphics & audio polish.", true],
+    ["/work/motion-brand-animation", "Bitcoin Treasuries & Swan 2D Motion Work | Sarthak EAI", "Custom 2D logo & brand motion animations for Bitcoin Treasuries, HashrateUp x Swan & Swan Bitcoin. Clean identity motion built without stock templates.", true],
+    ["/work/21st-capital-interview", "21st Capital Podcast Interview Edit | Sarthak EAI", "Long-form Bitcoin podcast & interview edit for 21st Capital featuring clean conversational pacing, multi-speaker layouts, captions & selective motion.", true],
   ];
 
-  for (const [path, title, description] of routes) {
+  for (const [path, title, description, indexable] of routes) {
     const response = await render(path);
     assert.equal(response.status, 200, path);
     const html = await response.text();
@@ -54,10 +57,12 @@ test("serves the standalone portfolio and service routes with unique indexable m
     assert.match(html, new RegExp(`<meta name="description" content="${encodedDescription.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}"\\/>`), path);
     assert.match(html, new RegExp(`<link rel="canonical" href="https://sarthakeai\\.com${path.replaceAll("/", "\\/")}"\\/>`), path);
     assert.equal((html.match(/rel="canonical"/g) ?? []).length, 1, path);
-    assert.doesNotMatch(html, /noindex|localhost|chatgpt\.site/, path);
+    assert.doesNotMatch(html, /localhost|chatgpt\.site/, path);
+    if (indexable) assert.doesNotMatch(html, /noindex/, path);
+    else assert.match(html, /<meta name="robots" content="noindex, follow"\/>/, path);
     assert.doesNotMatch(html, /__sourcePage|__renderObservation/, path);
     if (path.startsWith("/work/")) {
-      assert.match(html, /"uploadDate":"202\d-\d{2}-\d{2}T00:00:00Z"/, path);
+      assert.match(html, /"uploadDate":"202\d-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z"/, path);
     }
     if (path.startsWith("/services/")) {
       assert.match(html, /"@type":"Service"/, path);
@@ -69,6 +74,13 @@ test("serves the standalone portfolio and service routes with unique indexable m
     }
     if (path === "/pricing") {
       assert.match(html, /"@type":"OfferCatalog"/, path);
+      assert.match(html, /"@type":"FAQPage"/, path);
+    }
+    if (path === "/tools/editing-cost-calculator") {
+      assert.match(html, /"@type":"WebApplication"/, path);
+      assert.match(html, /"@type":"FAQPage"/, path);
+    }
+    if (path === "/pricing/test-edit" || path === "/pricing/retainer") {
       assert.match(html, /"@type":"FAQPage"/, path);
     }
     if (path.startsWith("/pricing/")) {
@@ -87,9 +99,14 @@ test("serves the standalone portfolio and service routes with unique indexable m
   const sitemapResponse = await render("/sitemap.xml");
   assert.equal(sitemapResponse.status, 200);
   const sitemap = await sitemapResponse.text();
-  for (const [path] of [["/"], ...routes]) {
-    assert.match(sitemap, new RegExp(`https://sarthakeai\\.com${path === "/" ? "/" : path.replaceAll("/", "\\/")}`));
+  assert.equal((sitemap.match(/<loc>/g) ?? []).length, 25);
+  for (const [path, , , indexable] of [["/", "", "", true], ...routes]) {
+    const re = new RegExp(`<loc>https://sarthakeai\\.com${path === "/" ? "/" : path.replaceAll("/", "\\/")}<\\/loc>`);
+    if (indexable) assert.match(sitemap, re, `Expected in sitemap: ${path}`);
+    else assert.doesNotMatch(sitemap, re, `Expected excluded from sitemap: ${path}`);
   }
+  assert.doesNotMatch(sitemap, /<changefreq>|<priority>/);
+  assert.match(sitemap, /<video:video>/);
   assert.doesNotMatch(sitemap, /work\/short-form-video/);
   assert.doesNotMatch(sitemap, /work\/swan-bitcoin|work\/roxom/);
   assert.doesNotMatch(sitemap, /https:\/\/sarthakeai\.com\/about(?:<|\s)/);
@@ -128,7 +145,7 @@ test("Shorts is a standalone page reusing every original video, poster and capti
     assert.equal(current.length, 16);
     assert.deepEqual(current, matches(original, pattern));
   }
-  assert.match(html, /<h1 data-project-reveal="true">Short-Form Edits<\/h1>/);
+  assert.match(html, /<h1 data-project-reveal="true">Swan Bitcoin &amp; Roxom Short-Form Video Case Study<\/h1>/);
   assert.match(html, /X · YouTube Shorts · Instagram/);
   assert.doesNotMatch(html, /aria-label="Short-form project viewer"/);
   assert.doesNotMatch(html, /shorts-desktop-page/);
@@ -138,7 +155,7 @@ test("Shorts is a standalone page reusing every original video, poster and capti
   assert.doesNotMatch(html, /class="case-study-meta"/);
   const galleryPosition = html.indexOf('class="case-study-media is-portrait"');
   const introPosition = html.indexOf('class="case-study-meta shorts-project-meta"');
-  assert.ok(introPosition > html.indexOf('data-project-reveal="true">Short-Form Edits</h1>') && introPosition < galleryPosition);
+  assert.ok(introPosition > html.indexOf('data-project-reveal="true">Swan Bitcoin &amp; Roxom Short-Form Video Case Study</h1>') && introPosition < galleryPosition);
   assert.ok(html.indexOf('class="case-study-story shorts-project-approach"') > galleryPosition);
   assert.match(html, /href="\/work\/21st-capital-introduction"/);
   assert.match(html, /"item":"https:\/\/sarthakeai.com\/work\/shorts"/);
@@ -164,19 +181,19 @@ test("server-renders the complete Sarthak portfolio", async () => {
   assert.equal(response.status, 200);
   assert.match(response.headers.get("content-type") ?? "", /^text\/html\b/i);
   const html = await response.text();
-  assert.match(html, /<title>Video Editor for YouTube, Shorts &amp; Brands \| Sarthak Sharma<\/title>/);
+  assert.match(html, /<title>Freelance Video Editor for YouTube &amp; Brands \| Sarthak EAI<\/title>/);
   assert.equal((html.match(/<title>/g) ?? []).length, 1);
   assert.match(html, /<meta name="author" content="Sarthak Sharma"\/>/);
   assert.doesNotMatch(html, /<meta name="keywords"|noindex/);
-  assert.match(html, /<meta name="description" content="Hire Sarthak Sharma, a freelance video editor in India editing YouTube videos, Shorts, podcasts, brand intros &amp; motion graphics for global brands &amp; creators\."\/>/);
-  assert.match(html, /<link rel="canonical" href="https:\/\/sarthakeai\.com\/?"\/>/);
-  assert.match(html, /<meta property="og:title" content="Video Editor for YouTube, Shorts &amp; Brands \| Sarthak Sharma"\/>/);
-  assert.match(html, /<meta property="og:description" content="Hire Sarthak Sharma, a freelance video editor in India editing YouTube videos, Shorts, podcasts, brand intros &amp; motion graphics for global brands &amp; creators\."\/>/);
-  assert.match(html, /<meta property="og:url" content="https:\/\/sarthakeai\.com\/?"\/>/);
+  assert.match(html, /<meta name="description" content="Hire Sarthak Sharma \(Sarthak EAI\), freelance video editor for Swan Bitcoin &amp; 21st Capital\. YouTube, Shorts, podcasts &amp; 2D motion\. \$50 test edit\."\/>/);
+  assert.match(html, /<link rel="canonical" href="https:\/\/sarthakeai\.com\/"\/>/);
+  assert.match(html, /<meta property="og:title" content="Freelance Video Editor for YouTube &amp; Brands \| Sarthak EAI"\/>/);
+  assert.match(html, /<meta property="og:description" content="Hire Sarthak Sharma \(Sarthak EAI\), freelance video editor for Swan Bitcoin &amp; 21st Capital\. YouTube, Shorts, podcasts &amp; 2D motion\. \$50 test edit\."\/>/);
+  assert.match(html, /<meta property="og:url" content="https:\/\/sarthakeai\.com\/"\/>/);
   assert.match(html, /<meta property="og:site_name" content="Sarthak EAI"\/>/);
   assert.match(html, /<meta property="og:image" content="https:\/\/sarthakeai\.com\/og-white\.png"\/>/);
-  assert.match(html, /<meta name="twitter:title" content="Video Editor for YouTube, Shorts &amp; Brands \| Sarthak Sharma"\/>/);
-  assert.match(html, /<meta name="twitter:description" content="Hire Sarthak Sharma, a freelance video editor in India editing YouTube videos, Shorts, podcasts, brand intros &amp; motion graphics for global brands &amp; creators\."\/>/);
+  assert.match(html, /<meta name="twitter:title" content="Freelance Video Editor for YouTube &amp; Brands \| Sarthak EAI"\/>/);
+  assert.match(html, /<meta name="twitter:description" content="Hire Sarthak Sharma \(Sarthak EAI\), freelance video editor for Swan Bitcoin &amp; 21st Capital\. YouTube, Shorts, podcasts &amp; 2D motion\. \$50 test edit\."\/>/);
   assert.match(html, /<meta name="twitter:image" content="https:\/\/sarthakeai\.com\/og-white\.png"\/>/);
   assert.match(html, /<link rel="icon" href="\/favicon\.ico" type="image\/x-icon" sizes="any"\/>/);
   assert.match(html, /<link rel="icon" href="\/favicon-16x16\.png" type="image\/png" sizes="16x16"\/>/);
@@ -193,7 +210,7 @@ test("server-renders the complete Sarthak portfolio", async () => {
   const service = entities.find(entity => entity["@type"] === "Service");
   assert.equal(service["@id"], "https://sarthakeai.com/#service");
   assert.equal(service.hasOfferCatalog["@type"], "OfferCatalog");
-  assert.equal(service.hasOfferCatalog.itemListElement.length, 5);
+  assert.equal(service.hasOfferCatalog.itemListElement.length, 6);
   const profilePage = entities.find(entity => entity["@type"] === "ProfilePage");
   assert.equal(profilePage["@id"], "https://sarthakeai.com/#profile");
   const faqPage = entities.find(entity => entity["@type"] === "FAQPage");
@@ -210,7 +227,7 @@ test("server-renders the complete Sarthak portfolio", async () => {
   assert.equal(person["@id"], "https://sarthakeai.com/#person");
   assert.equal(person.name, "Sarthak Sharma");
   assert.equal(person.alternateName, "Sarthak EAI");
-  assert.equal(person.jobTitle, "Video Editor");
+  assert.equal(person.jobTitle, "Freelance Video Editor");
   assert.equal(person.url, website.url);
   assert.equal(person.address.addressLocality, "New Delhi");
   assert.deepEqual(person.sameAs, [
@@ -220,11 +237,14 @@ test("server-renders the complete Sarthak portfolio", async () => {
     "https://www.linkedin.com/in/sarthakeai",
     "https://www.upwork.com/freelancers/~01a047caaf8c8ed5b6",
   ]);
-  assert.match(html, /"image":"https:\/\/sarthakeai\.com\/sarthak-about-1600\.webp"/);
+  const org = entities.find(entity => entity["@type"] === "Organization");
+  assert.equal(org["@id"], "https://sarthakeai.com/#organization");
+  assert.equal(org.logo.url, "https://sarthakeai.com/icon-512.png");
+  assert.match(html, /"image":"https:\/\/sarthakeai\.com\/sarthak-sharma-2026-hq\.webp"/);
   assert.match(html, /https:\/\/www\.upwork\.com\/freelancers\/~01a047caaf8c8ed5b6/);
   assert.doesNotMatch(html, /"@type":"(?:Review|AggregateRating)"/);
   assert.match(html, /Sarthak Sharma, video editor and creator/);
-  assert.match(html, /Video editor and creator based in New Delhi, India, working with brands and creators worldwide\./);
+  assert.match(html, /Freelance video editor and tech YouTube creator in New Delhi, India, working remotely with Bitcoin\/fintech brands, podcasts, and creators worldwide\./);
   assert.doesNotMatch(html, />Sarthak Sharma</);
   assert.match(html, /class="brand-signature brand-logo-only"/);
   assert.match(html, /Hi, I.m Sarthak/);
@@ -271,7 +291,7 @@ test("server-renders the complete Sarthak portfolio", async () => {
   assert.match(html, /\/work\/motion\/motion-bitcoin-treasuries-poster\.webp/);
   assert.match(html, /\/work\/youtube\/21st-capital-interview-poster\.webp/);
   assert.doesNotMatch(html, /\.mp4/);
-  assert.equal((html.match(/class="footer-directory-link/g) ?? []).length, 19);
+  assert.equal((html.match(/class="footer-directory-link/g) ?? []).length, 21);
   assert.match(html, /class="footer-column footer-column-services"/);
   assert.match(html, /class="footer-upper"/);
   assert.match(html, /class="footer-directory"/);
@@ -413,7 +433,7 @@ test("keeps interaction scoped and accessibility preferences explicit", async ()
   assert.doesNotMatch(layout, /generateMetadata/);
   assert.match(layout, /headers\(\)\)\.get\("x-site-script-nonce"\)/);
   assert.match(layout, /metadataBase/);
-  assert.match(layout, /const title = "Video Editor for YouTube, Shorts & Brands \| Sarthak Sharma"/);
+  assert.match(layout, /const title = "Freelance Video Editor for YouTube & Brands \| Sarthak EAI"/);
   assert.match(layout, /siteName: "Sarthak EAI"/);
   assert.match(layout, /icon:\s*\[[\s\S]*?\/favicon\.ico[\s\S]*?favicon-16x16\.png[\s\S]*?favicon-32x32\.png[\s\S]*?favicon-48x48\.png/);
   assert.match(layout, /shortcut: "\/favicon\.ico"/);

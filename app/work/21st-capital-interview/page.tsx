@@ -8,5 +8,5 @@ export const metadata = study ? caseStudyMetadata(study) : undefined;
 
 export default function InterviewCaseStudyPage() {
   if (!study) notFound();
-  return <ProjectCaseStudy study={study} />;
+  return <ProjectCaseStudy study={study} displayTitle="21st Capital Podcast & Interview Editing Case Study" />;
 }

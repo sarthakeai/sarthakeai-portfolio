@@ -5,8 +5,13 @@ import { getCaseStudyEditorial } from "./case-study-editorial";
 export function caseStudyMetadata(study: CaseStudy): Metadata {
   const editorial = getCaseStudyEditorial(study.slug);
   const url = `/work/${study.slug}`;
+  const isShorts = study.slug === "shorts" || study.slug === "short-form-video";
   const image = study.media[0];
-  const images = image ? [{ url: image.poster, width: image.width, height: image.height, alt: study.title }] : [];
+  const images = isShorts
+    ? [{ url: "/og/work-shorts.png", width: 1200, height: 630, alt: editorial.seoTitle }]
+    : image
+      ? [{ url: image.poster, width: image.width, height: image.height, alt: study.title }]
+      : [];
   return {
     title: editorial.seoTitle,
     description: editorial.seoDescription,

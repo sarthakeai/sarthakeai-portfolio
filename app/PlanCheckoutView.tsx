@@ -77,6 +77,8 @@ function StepperRow({
 
 export function PlanCheckoutView({
   initialSlug,
+  h1Override,
+  breadcrumbSlot,
   backSlot,
   detailsToggleSlot,
   termsSlot,
@@ -87,6 +89,8 @@ export function PlanCheckoutView({
   copy,
 }: {
   initialSlug: PackageSlug;
+  h1Override?: string;
+  breadcrumbSlot?: ReactNode;
   backSlot?: ReactNode;
   detailsToggleSlot?: ReactNode;
   termsSlot?: ReactNode;
@@ -171,7 +175,7 @@ export function PlanCheckoutView({
   function syncUrl(slug: PackageSlug, tier: ComplexityTierSlug) {
     if (typeof window === "undefined") return;
     const p = findPricingPackage(slug);
-    window.history.replaceState(null, "", p?.hasComplexity ? `/pricing/${slug}?tier=${tier}` : `/pricing/${slug}`);
+    window.history.replaceState(null, "", p?.hasComplexity && tier === "complex" ? `/pricing/${slug}?tier=complex` : `/pricing/${slug}`);
   }
 
   function handleModeFlip(nextMode: PricingMode) {
@@ -313,6 +317,7 @@ export function PlanCheckoutView({
 
   return (
     <div className="plan-checkout-shell">
+      {breadcrumbSlot}
       {backSlot}
 
       <div className="plan-checkout-grid">
@@ -337,7 +342,7 @@ export function PlanCheckoutView({
 
           <div key={`h-${activePkg.slug}-${complexity}`} className="plan-swap">
             <p className="kicker">{activePkg.eyebrow}</p>
-            <h1 id="plan-title" className="plan-summary__title">{quote.checkoutName}</h1>
+            <h1 id="plan-title" className="plan-summary__title">{!planSwitched && h1Override ? h1Override : quote.checkoutName}</h1>
           </div>
 
           <div className="plan-summary__price">

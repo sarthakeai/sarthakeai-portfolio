@@ -3,13 +3,15 @@ import { ActionArrow } from "../../ActionArrow";
 import { CaseStudyMedia } from "../../CaseStudyMedia";
 import { ConnectButton } from "../../ConnectButton";
 import { FaqAccordion } from "../../FaqAccordion";
+import { PageBreadcrumb } from "../../PageBreadcrumb";
 import { PageFrame } from "../../PageFrame";
 import { RATES } from "../../pricing-data";
 import { getCaseStudy } from "../../case-study-data";
+import { buildUnitPriceOffer, PAYMENT_ACCEPTED, PERSON_ID, PERSON_IMAGE_URL, SITE_URL, VERIFIED_SAME_AS } from "../../schema-entities";
 
-const title = "Freelance Video Editor in India (Global) | Sarthak Sharma";
+const title = "Hire a Video Editor in India (Global IST) | Sarthak EAI";
 const description =
-  "Hire Sarthak Sharma, a New Delhi freelance video editor working remotely with US, UK, EU & Indian brands across YouTube, Shorts, podcasts & 2D motion.";
+  "Hire Sarthak Sharma in New Delhi for US, UK & EU teams. Overnight IST turnaround, Western-tier quality, fluent English/Hindi & USD/BTC/USDC billing.";
 
 export const metadata: Metadata = {
   title,
@@ -76,12 +78,14 @@ export default function VideoEditorIndiaPage() {
       "@context": "https://schema.org",
       "@type": "ProfessionalService",
       "@id": `${canonical}#local-service`,
-      name: "Sarthak Sharma - Freelance Video Editor (New Delhi, India)",
-      alternateName: "Sarthak EAI",
+      name: "Sarthak EAI - Senior Freelance Video Editor (New Delhi, India)",
+      alternateName: "Sarthak Sharma",
       description,
       url: canonical,
-      image: "https://sarthakeai.com/og/video-editor-india.png",
+      image: PERSON_IMAGE_URL,
       email: "mailto:work@sarthakeai.com",
+      priceRange: "$50-$1,620+",
+      paymentAccepted: PAYMENT_ACCEPTED,
       address: {
         "@type": "PostalAddress",
         addressLocality: "New Delhi",
@@ -89,20 +93,15 @@ export default function VideoEditorIndiaPage() {
         addressCountry: "IN",
       },
       areaServed: [
-        { "@type": "Country", name: "India" },
         { "@type": "Country", name: "United States" },
         { "@type": "Country", name: "United Kingdom" },
-        { "@type": "Place", name: "Worldwide" },
+        { "@type": "Country", name: "Canada" },
+        { "@type": "Country", name: "Australia" },
+        { "@type": "Country", name: "India" },
       ],
       knowsLanguage: ["English", "Hindi"],
-      founder: { "@id": "https://sarthakeai.com/#person" },
-      sameAs: [
-        "https://www.youtube.com/@sarthakeai",
-        "https://x.com/sarthakeai",
-        "https://www.instagram.com/sarthak.eai",
-        "https://www.linkedin.com/in/sarthakeai",
-        "https://www.upwork.com/freelancers/~01a047caaf8c8ed5b6",
-      ],
+      founder: { "@id": PERSON_ID },
+      sameAs: [...VERIFIED_SAME_AS],
     },
     {
       "@context": "https://schema.org",
@@ -112,14 +111,15 @@ export default function VideoEditorIndiaPage() {
       serviceType: "Video Editing",
       description,
       url: canonical,
-      provider: { "@id": "https://sarthakeai.com/#person" },
-      areaServed: ["India", "United States", "United Kingdom", "Worldwide"],
-      offers: {
-        "@type": "Offer",
-        price: String(RATES.testEdit),
-        priceCurrency: "USD",
-        url: "https://sarthakeai.com/pricing",
-      },
+      provider: { "@id": PERSON_ID },
+      paymentAccepted: PAYMENT_ACCEPTED,
+      areaServed: ["United States", "United Kingdom", "Canada", "Australia", "India"],
+      offers: buildUnitPriceOffer({
+        name: "Video Editor Paid Test Edit",
+        url: `${SITE_URL}/pricing/test-edit`,
+        price: RATES.testEdit,
+        unitText: "sample",
+      }),
     },
     {
       "@context": "https://schema.org",
@@ -137,6 +137,14 @@ export default function VideoEditorIndiaPage() {
       <article className="standalone-page editorial-subpage service-detail-page" id="top">
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }} />
 
+        <PageBreadcrumb
+          items={[
+            { name: "Home", href: "/" },
+            { name: "Services", href: "/services" },
+            { name: "Video Editor in India" },
+          ]}
+        />
+
         <a className="plan-back" href="/services" data-page-intro>
           <ActionArrow direction="left" />
           <span>All services</span>
@@ -145,7 +153,7 @@ export default function VideoEditorIndiaPage() {
         <header className="standalone-page-header service-hero-header" data-page-intro>
           <div className="service-hero-copy">
             <p className="kicker">New Delhi · Worldwide remote</p>
-            <h1>Freelance Video Editor in India for Global Brands &amp; Creators</h1>
+            <h1>Hire a Senior Video Editor From India (Overnight IST Turnaround)</h1>
             <p className="service-hero-summary">
               Based in New Delhi, I edit YouTube videos, Shorts &amp; Reels, podcasts, company introductions, and 2D brand animations for international fintech/Bitcoin teams, global creators, and Indian brands - combining clean editing and 2D motion with overnight turnaround for US and European teams.
             </p>
@@ -178,6 +186,17 @@ export default function VideoEditorIndiaPage() {
               <li>New Delhi, Bengaluru, Mumbai &amp; brands across India: same-day coordination during IST business hours</li>
               <li>Clean Google Drive, Frame.io, Slack, and WhatsApp review workflow with Wise, PayPal, bank transfer, Upwork, or Bitcoin/USDC</li>
             </ul>
+            <p className="service-craft-note">
+              Most international clients pair this overnight New Delhi workflow with specialized format support across{" "}
+              <a className="editorial-inline-link" href="/services/bitcoin-crypto-video-editing">Bitcoin &amp; fintech video editing</a> and{" "}
+              <a className="editorial-inline-link" href="/services/youtube-video-editing">YouTube retention editing</a>. You can inspect real pacing across{" "}
+              <a className="editorial-inline-link" href="/work/shorts">Swan Bitcoin &amp; Roxom Shorts</a>, the{" "}
+              <a className="editorial-inline-link" href="/work/21st-capital-introduction">21st Capital brand intro</a>, and my own{" "}
+              <a className="editorial-inline-link" href="/work/xiaomi-13-pro-review">Xiaomi 13 Pro YouTube review</a>. Before booking a recurring slot on a 10%-off{" "}
+              <a className="editorial-inline-link" href="/pricing/retainer">monthly retainer</a>, read my checklist on{" "}
+              <a className="editorial-inline-link" href="/guides/how-to-hire-a-youtube-video-editor">how to hire a YouTube video editor</a> or send one clip for a{" "}
+              <a className="editorial-inline-link" href="/pricing/test-edit">$50 Paid Test Edit</a> delivered in 24 hours.
+            </p>
           </div>
         </section>
 

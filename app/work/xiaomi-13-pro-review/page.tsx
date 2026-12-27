@@ -8,5 +8,5 @@ export const metadata = study ? caseStudyMetadata(study) : undefined;
 
 export default function XiaomiCaseStudyPage() {
   if (!study) notFound();
-  return <ProjectCaseStudy study={study} />;
+  return <ProjectCaseStudy study={study} displayTitle="Xiaomi 13 Pro YouTube Long-Form Review Case Study" />;
 }

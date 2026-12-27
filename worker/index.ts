@@ -148,7 +148,23 @@ const site = {
       }, allowedWidths);
     }
 
-    return handler.fetch(request, env, ctx);
+    const response = await handler.fetch(request, env, ctx);
+    if (
+      url.pathname === "/" &&
+      request.method === "GET" &&
+      response.headers.get("Content-Type")?.includes("text/html")
+    ) {
+      const html = await response.text();
+      const normalized = html
+        .replace('<link rel="canonical" href="https://sarthakeai.com"/>', '<link rel="canonical" href="https://sarthakeai.com/"/>')
+        .replace('<meta property="og:url" content="https://sarthakeai.com"/>', '<meta property="og:url" content="https://sarthakeai.com/"/>');
+      return new Response(normalized, {
+        status: response.status,
+        statusText: response.statusText,
+        headers: response.headers,
+      });
+    }
+    return response;
   },
 };
 

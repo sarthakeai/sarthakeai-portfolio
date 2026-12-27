@@ -5,7 +5,7 @@
 
 import { ActionArrow } from "./ActionArrow";
 import { useCallback, useEffect, useRef, useState } from "react";
-import { activateMedia, MEDIA_PLAYBACK_EVENT, stopAllMedia, stopMediaWithin, type MediaPlaybackEvent } from "./media-playback";
+import { activateMedia, getYouTubeId, MEDIA_PLAYBACK_EVENT, stopAllMedia, stopMediaWithin, type MediaPlaybackEvent } from "./media-playback";
 import { lockDocumentScroll } from "./document-scroll-lock";
 import { categories, projects, selectedShortFormMedia, shortFormProjectCopy, type Project, type ProjectMedia } from "./portfolio-data";
 import { NativePortfolioVideo } from "./NativePortfolioVideo";
@@ -16,21 +16,6 @@ import { ModalCloseButton } from "./ModalCloseButton";
 type ViewTransitionDocument = Document & {
   startViewTransition?: (update: () => void) => void;
 };
-
-function getYouTubeId(url?: string) {
-  if (!url) return null;
-  try {
-    const parsed = new URL(url);
-    if (parsed.hostname === "youtu.be") return parsed.pathname.split("/").filter(Boolean)[0] ?? null;
-    if (parsed.hostname.endsWith("youtube.com")) {
-      if (parsed.pathname.startsWith("/embed/")) return parsed.pathname.split("/")[2] ?? null;
-      return parsed.searchParams.get("v");
-    }
-  } catch {
-    return null;
-  }
-  return null;
-}
 
 function PosterImage({ media, alt, sizes, priority = false, fadeIn = false }: { media: ProjectMedia; alt: string; sizes: string; priority?: boolean; fadeIn?: boolean }) {
   const sources = [media.poster, ...(media.posterFallbacks ?? [])];
@@ -138,6 +123,8 @@ function PortfolioVideo({ media, projectLabel, ratio }: { media: ProjectMedia; p
       title={`${media.title} - ${projectLabel}`}
       src={media.videoUrl}
       poster={media.poster}
+      width={media.width}
+      height={media.height}
     />
   );
 }
@@ -273,8 +260,8 @@ function EditorialProjectCard({
             ))}
           </div>
         ) : <div className="project-art" aria-label={`${project.title} visual`}><strong>{project.artLabel}</strong></div>}
-        {project.id === "short-form-video" ? <ShortsProjectLink className="project-open project-open-mobile-cta" aria-label={`View details for ${project.title}`}>
-          <span>View <b aria-hidden="true"><ActionArrow /></b></span>
+        {project.id === "short-form-video" ? <ShortsProjectLink className="project-open project-open-mobile-cta" aria-label="View Swan & Roxom Shorts case study">
+          <span>View<span className="sr-only"> Swan &amp; Roxom Shorts case study</span> <b aria-hidden="true"><ActionArrow /></b></span>
         </ShortsProjectLink> : <button className={`project-open${showMobileProjectCta ? " project-open-mobile-cta" : ""}${hideProjectOverlay ? " project-open-media-only" : ""}`} type="button" onClick={(event) => onOpen(event.currentTarget)} aria-label={`View details for ${project.title}`}>
           {!hideProjectOverlay ? <span>View <b aria-hidden="true"><ActionArrow /></b></span> : null}
         </button>}

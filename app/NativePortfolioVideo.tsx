@@ -16,6 +16,8 @@ export function NativePortfolioVideo({
   title,
   src,
   poster,
+  width,
+  height,
   className,
   priority = true,
 }: {
@@ -23,6 +25,8 @@ export function NativePortfolioVideo({
   title: string;
   src: string;
   poster: string;
+  width?: number;
+  height?: number;
   className?: string;
   priority?: boolean;
 }) {
@@ -172,6 +176,7 @@ export function NativePortfolioVideo({
     >
       <video
         ref={videoRef}
+        src={src}
         className={`portfolio-native-video${className ? ` ${className}` : ""}`}
         controls={false}
         playsInline
@@ -218,7 +223,7 @@ export function NativePortfolioVideo({
       </video>
 
       <div className={`video-modal-poster portfolio-native-video-idle${hasPlayed ? " is-resume" : ""}`}>
-        {!hasPlayed ? <img src={poster} alt={title} loading={priority ? "eager" : "lazy"} fetchPriority={priority ? "high" : "auto"} decoding="async" draggable={false} /> : null}
+        {!hasPlayed ? <img src={poster} alt={title} width={width} height={height} loading={priority ? "eager" : "lazy"} fetchPriority={priority ? "high" : "auto"} decoding="async" draggable={false} /> : null}
         <button className={`portfolio-native-center-control${isPlaying ? " is-playing" : ""}`} type="button" onClick={(event) => { if (revealingTouchControlsRef.current) revealingTouchControlsRef.current = false; else togglePlayback(); if (event.detail > 0) event.currentTarget.blur(); }} aria-label={`${isPlaying ? "Pause" : "Play"} ${title}`}>
           <span aria-hidden="true" />
         </button>

@@ -1,12 +1,13 @@
 import type { Metadata } from "next";
 import { ActionArrow } from "../ActionArrow";
 import { ConnectButton } from "../ConnectButton";
+import { PageBreadcrumb } from "../PageBreadcrumb";
 import { PageFrame } from "../PageFrame";
 import { guideArticles } from "../guides-data";
 
-const title = "Video Editing Guides: Hiring & Pricing | Sarthak Sharma";
+const title = "Video Editing Guides: Hiring & Pricing | Sarthak EAI";
 const description =
-  "Practical guides on hiring a YouTube editor, pricing test edits vs retainers, turning Bitcoin podcasts into Shorts, and freelancers vs agencies.";
+  "Field-tested video editing playbooks on hiring a YouTube editor, $50 test edits vs retainers, human podcast clipping & freelancer vs agency trade-offs.";
 
 export const metadata: Metadata = {
   title,
@@ -64,6 +65,7 @@ export default function GuidesIndexPage() {
 
         <header className="standalone-page-header service-hero-header" data-page-intro>
           <div className="service-hero-copy">
+            <PageBreadcrumb items={[{ name: "Home", href: "/" }, { name: "Guides" }]} />
             <p className="kicker">Guides</p>
             <h1>Practical video editing guides for founders &amp; creators.</h1>
             <p className="service-hero-summary">
@@ -102,7 +104,8 @@ export default function GuidesIndexPage() {
             <p className="kicker">Start with a test edit</p>
             <h2 id="guides-cta-heading">Want to skip the guesswork and test an edit on your footage?</h2>
             <p>
-              Book a free 30-minute call to walk through your channel and turnaround goals, or email{" "}
+              Book a free 30-minute call, start with a{" "}
+              <a className="editorial-inline-link" href="/pricing/test-edit">$50 paid test edit</a>, or email{" "}
               <a className="editorial-inline-link" href="mailto:work@sarthakeai.com">work@sarthakeai.com</a>.
             </p>
           </div>

@@ -271,7 +271,7 @@ function NativeYouTubePlayer({ video, active = true, onPlayerReady, onPlayerStat
         {/* iframe load/API ready do not mean YouTube has painted a video frame.
             Keep an opaque poster above it until playback actually starts. */}
         <div className="youtube-preview" data-hidden={playerVisible} aria-hidden="true">
-          <ImageWithFallback className="youtube-loading-thumbnail" src={video.thumbnail} alt=""
+          <ImageWithFallback className="youtube-loading-thumbnail" src={video.thumbnail} alt={`${video.title} - Sarthak EAI YouTube`}
             width={1280} height={720} loading="lazy" fetchPriority="low" decoding="async" draggable={false}
             fallback={<span className="youtube-thumbnail-fallback">Preview unavailable</span>} />
         </div>

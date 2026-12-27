@@ -2,21 +2,9 @@
 
 /* eslint-disable @next/next/no-img-element -- Existing portfolio posters are already optimized and dimensioned. */
 import { useEffect, useState } from "react";
-import { activateMedia, MEDIA_PLAYBACK_EVENT, type MediaPlaybackEvent } from "./media-playback";
+import { activateMedia, getYouTubeId, MEDIA_PLAYBACK_EVENT, type MediaPlaybackEvent } from "./media-playback";
 import { NativePortfolioVideo } from "./NativePortfolioVideo";
 import type { ProjectMedia } from "./portfolio-data";
-
-function getYouTubeId(url?: string) {
-  if (!url) return null;
-  try {
-    const parsed = new URL(url);
-    if (parsed.hostname === "youtu.be") return parsed.pathname.split("/").filter(Boolean)[0] ?? null;
-    if (parsed.hostname.endsWith("youtube.com")) return parsed.searchParams.get("v");
-  } catch {
-    return null;
-  }
-  return null;
-}
 
 function CaseStudyMediaItem({ media, projectTitle, showCenterPlay, priority }: { media: ProjectMedia; projectTitle: string; showCenterPlay: boolean; priority: boolean }) {
   const youtubeId = getYouTubeId(media.externalUrl);
@@ -51,6 +39,8 @@ function CaseStudyMediaItem({ media, projectTitle, showCenterPlay, priority }: {
         title={`${media.title} - ${projectTitle}`}
         src={media.videoUrl}
         poster={media.poster}
+        width={media.width}
+        height={media.height}
         priority={priority}
         className={showCenterPlay ? "case-study-short-video" : undefined}
       />

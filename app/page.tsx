@@ -22,6 +22,7 @@ import { homepageFaqs } from "./faq-data";
 import { clients, stats } from "./portfolio-data";
 import { RATES } from "./pricing-data";
 import { finderFormats, finderSteps } from "./pricing-seo";
+import { buildOrganizationSchema, PAYMENT_ACCEPTED, PERSON_ID, PERSON_IMAGE_URL, SITE_URL, VERIFIED_SAME_AS, WEBSITE_ID } from "./schema-entities";
 import { serviceOfferings } from "./services-data";
 
 function ClientLogoSet({ duplicate = false }: { duplicate?: boolean }) {
@@ -60,70 +61,67 @@ function ClientLogoSet({ duplicate = false }: { duplicate?: boolean }) {
 export default async function Home() {
   const { data: youtubeShowcaseData } = await loadYouTubeShowcaseData();
   const structuredData = [
+    buildOrganizationSchema(),
     {
       "@context": "https://schema.org",
       "@type": "WebSite",
-      "@id": "https://sarthakeai.com/#website",
+      "@id": WEBSITE_ID,
       name: "Sarthak EAI",
       alternateName: ["sarthakeai", "sarthakeai.com"],
-      url: "https://sarthakeai.com/",
-      publisher: { "@id": "https://sarthakeai.com/#person" },
+      url: `${SITE_URL}/`,
+      publisher: { "@id": PERSON_ID },
     },
     {
       "@context": "https://schema.org",
       "@type": "ProfilePage",
-      "@id": "https://sarthakeai.com/#profile",
-      url: "https://sarthakeai.com/",
-      name: "Sarthak Sharma - Freelance Video Editor Portfolio",
-      isPartOf: { "@id": "https://sarthakeai.com/#website" },
-      mainEntity: { "@id": "https://sarthakeai.com/#person" },
+      "@id": `${SITE_URL}/#profile`,
+      url: `${SITE_URL}/`,
+      name: "Sarthak Sharma (Sarthak EAI) - Freelance Video Editor Portfolio",
+      isPartOf: { "@id": WEBSITE_ID },
+      mainEntity: { "@id": PERSON_ID },
     },
     {
       "@context": "https://schema.org",
       "@type": "Person",
-      "@id": "https://sarthakeai.com/#person",
+      "@id": PERSON_ID,
       name: "Sarthak Sharma",
       alternateName: "Sarthak EAI",
-      url: "https://sarthakeai.com/",
-      description: "Video editor and creator based in New Delhi, India, working with brands and creators worldwide.",
-      image: "https://sarthakeai.com/sarthak-about-1600.webp",
-      jobTitle: "Video Editor",
+      url: `${SITE_URL}/`,
+      description: "Freelance video editor and tech YouTube creator in New Delhi, India, working remotely with Bitcoin/fintech brands, podcasts, and creators worldwide.",
+      disambiguatingDescription: "Freelance video editor behind sarthakeai.com (Sarthak EAI) in New Delhi, India - known for editing for Swan Bitcoin, Simply Bitcoin, Roxom, 21st Capital, Bitcoin Treasuries, BTC Sessions, and Zimo Media. Distinct from other editors named Sarthak Sharma.",
+      image: PERSON_IMAGE_URL,
+      jobTitle: "Freelance Video Editor",
       email: "mailto:work@sarthakeai.com",
-      address: { "@type": "PostalAddress", addressLocality: "New Delhi", addressCountry: "IN" },
+      address: { "@type": "PostalAddress", addressLocality: "New Delhi", addressRegion: "Delhi", addressCountry: "IN" },
       knowsLanguage: ["English", "Hindi"],
       hasOccupation: {
         "@type": "Occupation",
         name: "Freelance Video Editor",
-        occupationLocation: { "@type": "Country", name: "Worldwide" },
+        occupationLocation: { "@type": "Place", name: "Worldwide (Remote from New Delhi, India)" },
       },
       knowsAbout: [
-        "YouTube Video Editing",
+        "YouTube Retention Video Editing",
         "Short-Form Video Editing",
         "YouTube Shorts & Instagram Reels Editing",
-        "Podcast & Interview Editing",
+        "Podcast & Interview Video Editing",
         "Bitcoin & Fintech Video Editing",
-        "Brand Video Production",
-        "2D Motion Graphics",
+        "Custom 2D Motion Graphics",
+        "Brand Launch Video Production",
         "YouTube Thumbnail Design",
         "Sound Design",
       ],
-      sameAs: [
-        "https://www.instagram.com/sarthak.eai",
-        "https://x.com/sarthakeai",
-        "https://www.youtube.com/@sarthakeai",
-        "https://www.linkedin.com/in/sarthakeai",
-        "https://www.upwork.com/freelancers/~01a047caaf8c8ed5b6",
-      ],
+      sameAs: [...VERIFIED_SAME_AS],
     },
     {
       "@context": "https://schema.org",
       "@type": "Service",
-      "@id": "https://sarthakeai.com/#service",
+      "@id": `${SITE_URL}/#service`,
       name: "Video Editing Services for Brands & Creators",
       description: "YouTube long-form editing, short-form vertical edits, podcast and interview editing, Bitcoin and fintech video editing, brand introductions, motion graphics and sound design for brands and creators worldwide.",
-      url: "https://sarthakeai.com/services",
-      provider: { "@id": "https://sarthakeai.com/#person" },
+      url: `${SITE_URL}/services`,
+      provider: { "@id": PERSON_ID },
       areaServed: "Worldwide",
+      paymentAccepted: PAYMENT_ACCEPTED,
       serviceType: [
         "YouTube Video Editing",
         "Short-Form Video Editing",
@@ -138,11 +136,24 @@ export default async function Home() {
         itemListElement: serviceOfferings.map((service, index) => ({
           "@type": "Offer",
           position: index + 1,
+          availability: "https://schema.org/InStock",
+          seller: { "@id": PERSON_ID },
+          priceSpecification: {
+            "@type": "UnitPriceSpecification",
+            price: String(service.slug === "bitcoin-crypto-video-editing" ? RATES.testEdit : service.startingUsd),
+            priceCurrency: "USD",
+            unitText:
+              service.slug === "motion-brand-animation"
+                ? "minute"
+                : service.slug === "bitcoin-crypto-video-editing"
+                  ? "sample"
+                  : "video",
+          },
           itemOffered: {
             "@type": "Service",
             name: service.title,
             description: service.seoDescription,
-            url: `https://sarthakeai.com/services/${service.slug}`,
+            url: `${SITE_URL}/services/${service.slug}`,
           },
         })),
       },

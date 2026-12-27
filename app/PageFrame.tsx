@@ -6,13 +6,11 @@ import { SiteHeader } from "./SiteHeader";
 export function PageFrame({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     <BookingProvider>
-      <main>
-        <a className="skip-link" href="#content">Skip to content</a>
-        <MotionController />
-        <SiteHeader />
-        <div id="content">{children}</div>
-        <SiteFooter />
-      </main>
+      <a className="skip-link" href="#content">Skip to content</a>
+      <MotionController />
+      <SiteHeader />
+      <main id="content">{children}</main>
+      <SiteFooter />
     </BookingProvider>
   );
 }

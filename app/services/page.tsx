@@ -2,12 +2,14 @@ import type { Metadata } from "next";
 import { ActionArrow } from "../ActionArrow";
 import { ConnectButton } from "../ConnectButton";
 import { guideArticles } from "../guides-data";
+import { PageBreadcrumb } from "../PageBreadcrumb";
 import { PageFrame } from "../PageFrame";
 import { RATES } from "../pricing-data";
+import { buildUnitPriceOffer, PAYMENT_ACCEPTED, PERSON_ID, SITE_URL, WEBSITE_ID } from "../schema-entities";
 import { serviceOfferings } from "../services-data";
 
-const title = "Video Editing Services: YouTube & Shorts | Sarthak Sharma";
-const description = "Hire Sarthak Sharma for YouTube long-form, Shorts & Reels, podcast editing, Bitcoin/fintech videos, and 2D brand motion graphics for global teams.";
+const title = "Video Editing Services: YouTube & Brands | Sarthak EAI";
+const description = "Remote video editing by Sarthak Sharma across Bitcoin/fintech, YouTube, Shorts, podcasts & 2D motion. Direct rates from $50 test edit to retainers.";
 
 export const metadata: Metadata = {
   title,
@@ -34,21 +36,31 @@ export default function ServicesPage() {
       name: title,
       description,
       url: "https://sarthakeai.com/services",
-      isPartOf: { "@id": "https://sarthakeai.com/#website" },
-      about: { "@id": "https://sarthakeai.com/#person" },
+      isPartOf: { "@id": WEBSITE_ID },
+      about: { "@id": PERSON_ID },
       mainEntity: {
         "@type": "OfferCatalog",
-        name: "Video Editing Services by Sarthak Sharma",
+        name: "Video Editing Services by Sarthak Sharma (Sarthak EAI)",
         itemListElement: serviceOfferings.map((service, index) => ({
-          "@type": "Offer",
-          position: index + 1,
-          price: String(service.startingUsd),
-          priceCurrency: "USD",
+          ...buildUnitPriceOffer({
+            position: index + 1,
+            name: service.title,
+            description: service.seoDescription,
+            url: `${SITE_URL}/services/${service.slug}`,
+            price: service.slug === "bitcoin-crypto-video-editing" ? RATES.testEdit : service.startingUsd,
+            unitText:
+              service.slug === "motion-brand-animation"
+                ? "minute"
+                : service.slug === "bitcoin-crypto-video-editing"
+                  ? "sample"
+                  : "video",
+          }),
           itemOffered: {
             "@type": "Service",
             name: service.title,
             description: service.seoDescription,
-            url: `https://sarthakeai.com/services/${service.slug}`,
+            url: `${SITE_URL}/services/${service.slug}`,
+            paymentAccepted: PAYMENT_ACCEPTED,
           },
         })),
       },
@@ -62,6 +74,7 @@ export default function ServicesPage() {
 
         <header className="standalone-page-header service-hero-header" data-page-intro>
           <div className="service-hero-copy">
+            <PageBreadcrumb items={[{ name: "Home", href: "/" }, { name: "Services" }]} />
             <p className="kicker">Services</p>
             <h1>Editing built for brands &amp; creators.</h1>
             <p className="service-hero-summary">
@@ -80,7 +93,7 @@ export default function ServicesPage() {
           <div className="editorial-section-head" data-page-intro="body" data-reveal>
             <div>
               <p className="kicker">What I edit</p>
-              <h2 id="services-catalogue-heading">Five formats. One consistent look.</h2>
+              <h2 id="services-catalogue-heading">Six formats. One consistent look.</h2>
             </div>
             <p className="editorial-section-aside">
               I edit every video myself. I use AI tools to build custom visuals, 2D graphics, and B-roll when a shot needs it - no templates, no outsourcing.
@@ -154,7 +167,8 @@ export default function ServicesPage() {
             <h2 id="services-cta-heading">Not sure which setup fits your channel or brand?</h2>
             <p>
               Book a free 30-minute call, start with a{" "}
-              <a className="editorial-inline-link" href="/pricing/test-edit">${RATES.testEdit} paid test edit</a>, or email{" "}
+              <a className="editorial-inline-link" href="/pricing/test-edit">${RATES.testEdit} paid test edit</a>, explore{" "}
+              <a className="editorial-inline-link" href="/pricing/retainer">monthly retainers</a>, or email{" "}
               <a className="editorial-inline-link" href="mailto:work@sarthakeai.com">work@sarthakeai.com</a>.
             </p>
           </div>

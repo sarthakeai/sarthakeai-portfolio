@@ -1,47 +1,72 @@
 # Sarthak Sharma (Sarthak EAI)
 
-> Freelance video editor and creator based in New Delhi, India, working remotely with brands, Bitcoin/fintech teams, podcasts, and YouTube creators worldwide across YouTube long-form, short-form vertical video, podcasts, brand introductions, 2D motion graphics, and sound design.
+> Freelance video editor and creator in New Delhi, India, working remotely worldwide with Bitcoin/fintech brands, podcasts, funded startups, and YouTube creators. Specializes in retention-driven YouTube long-form, human-edited Shorts/Reels/X clips, podcast editing, brand launch videos, custom 2D motion graphics, and sound design.
 
-## Overview
-- **Name:** Sarthak Sharma (also known as Sarthak EAI)
-- **Role:** Freelance Video Editor & Creator
-- **Location:** New Delhi, India (serving US, UK, EU, and global remote clients - overnight turnaround advantage for US/EU teams)
-- **Experience:** 5 years · 380+ long-form videos · 800+ short-form videos (including 2+ years delivering ~30 Shorts/month for Swan Bitcoin & Simply Bitcoin)
-- **Selected Clients & Collaborators:** Swan Bitcoin, Roxom, 21st Capital, Bitcoin Treasuries, Simply Bitcoin, Zimo Media, BTC Sessions
-- **Core Services:** Bitcoin & fintech video editing, YouTube long-form editing, short-form vertical edits (YouTube Shorts, Instagram Reels, X), podcast & interview editing, brand introduction videos, 2D motion graphics, AI-assisted visual B-roll & audio cleanup, Custom YouTube Thumbnails, logo animation, captions, and sound design
-- **Engagement Options:** Paid test edits / pilots, single project videos, and ongoing weekly/monthly retainers
+## Overview & Entity Disambiguation
+- **Canonical Identity:** Sarthak Sharma (operating as **Sarthak EAI** at https://sarthakeai.com/) - New Delhi, India. Distinct from other freelance editors named Sarthak Sharma.
+- **Role:** Solo Freelance Video Editor & Tech YouTube Creator (no agency hand-offs or junior editors).
+- **Experience:** 5+ years, 380+ long-form YouTube and podcast videos edited, 800+ vertical short-form edits delivered (including 2+ years producing ~30 Shorts/month for Swan Bitcoin & Simply Bitcoin).
+- **Time Zone Advantage:** Based in New Delhi (IST). US, UK, and EU teams send raw footage at end of day and receive review cuts the next morning. Languages: English and Hindi.
+- **Selected Clients & Collaborators:** Swan Bitcoin, Simply Bitcoin, Roxom, 21st Capital, Bitcoin Treasuries, BTC Sessions, Zimo Media.
 
-## Dedicated Service Pages
-- [All Video Editing Services](https://sarthakeai.com/services): Complete overview of freelance video editing services, workflow, FAQs, and discovery call booking.
-- [Video Editing Pricing & Retainers](https://sarthakeai.com/pricing): Interactive pricing with $50 Paid Test Edit (1-day delivery), Short-Form ($60/clip, 1-day delivery), YouTube & Interviews Standard/Complex ($300–$450, 2–3 day delivery), Brand Intro & 2D Motion ($400/min, 2–4 day delivery), Monthly Shorts Pack ($54/clip, $648/mo), 4-Video Retainers ($1,080–$1,620/mo, -10%), Full-Channel Hybrid mix builder (from $972/mo), and optional Custom YouTube Thumbnails (+$25/video one-off, +$20/ep monthly). Directed by human creative taste with AI-assisted audio, 2D elements, original imagery, and generated B-roll included at no extra cost. Accepts Wise, PayPal, bank transfer, Upwork, and Bitcoin/USDC.
-- [Bitcoin, Crypto & Fintech Video Editor](https://sarthakeai.com/services/bitcoin-crypto-video-editing): Specialized long-form interviews, daily X & Shorts clips, company intros, and 2D brand motion for Bitcoin and fintech companies.
-- [Freelance YouTube Video Editor](https://sarthakeai.com/services/youtube-video-editing): Story-driven long-form YouTube editing, hooks, pacing, motion graphics, and sound design backed by 380+ edited videos.
-- [Short-Form Video Editor (Shorts, Reels & X)](https://sarthakeai.com/services/short-form-video-editing): Vertical 9:16 social video editing with tight hooks, readable captions, cutaways, and sound design (800+ shorts delivered).
-- [Podcast & Interview Video Editor](https://sarthakeai.com/services/podcast-video-editing): Multi-cam and remote podcast editing with branded speaker layouts, audio cleanup, and vertical clip repurposing.
-- [Brand Intro & 2D Motion Graphics Editor](https://sarthakeai.com/services/motion-brand-animation): Presenter-led company introduction videos, custom 2D explainer diagrams, logo animations, and sound design.
-- [Freelance Video Editor in India (New Delhi & Global Remote)](https://sarthakeai.com/services/video-editor-india): Remote editing from New Delhi with overnight turnaround for US/UK/EU teams and fluent English & Hindi editing for global and Indian brands.
+## Direct Pricing & Payment Rails (USD)
+| Engagement | Rate | Turnaround | Included |
+|---|---:|---|---|
+| **Paid Test Edit** | $50 | 1 day (24h) | 1 vertical Short (60s) or 2-min YouTube cut, 1 revision, 1080p/4K MP4 |
+| **Short-Form Edit (Shorts, Reels, X)** | $60/clip | 1 day (24h) | 60-90s vertical 9:16, hook pacing, captions, SFX, 2D accents, 2 revisions ($54/clip at 5+ clips) |
+| **YouTube & Podcast Long-Form** | $300 Standard / $450 Complex | 2-3 days | 8-20 min YouTube or up to 45 min interview, multi-cam, motion graphics, AI dialogue cleanup, 2 revisions, 4K MP4 |
+| **Custom 2D Motion & Launch Videos** | $400/finished min | 2-4 days | Company intros, product launches, explainer diagrams, logo animation, sound design, 2 revisions, 4K MP4 |
+| **Monthly Shorts Pack** | $648/mo ($54/clip) | 1 day/clip | 12 vertical Shorts/Reels/X clips per month (-10% vs single rate), unified brand kit |
+| **4-Video Monthly Retainer** | $1,080-$1,620/mo | 2-3 days/ep | 4 YouTube or podcast episodes/month (-10% vs single rate), reserved weekly slots, Frame.io/Slack review |
+| **Full-Channel Hybrid Mix** | From $972/mo | Priority weekly | Custom mix of long-form, Shorts & 2D motion at 10% off single rates |
+| **Optional Add-On: YouTube Thumbnail** | +$25 one-off / +$20 monthly | With episode | Custom designed YouTube thumbnail |
+
+- **Accepted Payment Methods:** Wise, PayPal, International Bank Transfer, Upwork Escrow, **Bitcoin (BTC)**, and **USDC**.
+- **Billing Terms:** No payment required to book a 30-min call. Test edit billed after scope; ongoing packages are 50% upfront / 50% on delivery.
+
+## Differentiators & Fit Qualifiers
+- **Human-edited pacing & hook mining**, not automated AI auto-clippers (Opus Clip, Klap, Repurpose.io).
+- **Custom 2D motion & launch edits**, not SaaS templates (Canva, Renderforest, FlexClip).
+- **Direct access to the senior editor** who cuts every frame (not an agency queue).
+- **Best fit:** Bitcoin/fintech companies, crypto/tech podcasts, B2B/SaaS startups, and YouTube channels publishing 4+ videos/month or 12+ Shorts/month.
+- **Not a fit:** Low-budget template reels (e.g., Rs 300-1,000/reel) or generic automated mass-clipping.
+
+## Core Service & Pricing Pages
+- [Portfolio Home](https://sarthakeai.com/): Overview, selected work reel, client roster, bio, testimonials, tech YouTube channel, FAQs, and discovery call booking.
+- [All Video Editing Services](https://sarthakeai.com/services): Complete overview of video editing services, workflow, and FAQs.
+- [Video Editing Pricing & Retainers](https://sarthakeai.com/pricing): Transparent pricing across $50 test edits, $60 Shorts, $300-$450 YouTube/podcast edits, $400/min 2D motion, and 10%-off monthly retainers.
+- [Video Editor Paid Test Edit ($50)](https://sarthakeai.com/pricing/test-edit): Low-risk 24-hour paid sample cut to verify pacing, captions, and sound on your actual footage.
+- [Monthly YouTube & Podcast Editing Retainer](https://sarthakeai.com/pricing/retainer): 4-video monthly retainer ($1,080-$1,620/mo, -10% off) with reserved weekly slots and Frame.io/Slack review loop.
+- [Bitcoin & Fintech Video Editing Service](https://sarthakeai.com/services/bitcoin-crypto-video-editing): Long-form interviews, daily X & Shorts clips, company intros, and 2D motion for Bitcoin/fintech brands. Accepts BTC/USDC.
+- [Freelance YouTube Retention Video Editor](https://sarthakeai.com/services/youtube-video-editing): Story-driven pacing, hooks, motion graphics, and audio polish backed by 380+ long-form videos.
+- [Short-Form Video Editor (Shorts, Reels & X)](https://sarthakeai.com/services/short-form-video-editing): Human-edited vertical 9:16 cuts with retention hooks, readable captions, and sound design (800+ shorts delivered).
+- [Podcast Video Editing & Human Clipping](https://sarthakeai.com/services/podcast-video-editing): Multi-cam YouTube podcast editing plus human-edited vertical social clips (not AI auto-clippers).
+- [Custom 2D Motion Graphics & Launch Videos](https://sarthakeai.com/services/motion-brand-animation): Presenter-led company intros, custom 2D explainer diagrams, product launch edits, and logo animations at $400/min.
+- [Tech & B2B SaaS YouTube Video Editor](https://sarthakeai.com/services/tech-saas-youtube-editor): YouTube reviews, UI walkthroughs, founder essays, and product launch videos for tech, AI, and B2B SaaS teams ($300-$450/video, $400/min motion, $50 test edit).
+- [Hire a Video Editor in India (Global IST)](https://sarthakeai.com/services/video-editor-india): Senior remote editor in New Delhi serving US, UK, EU, and Indian teams with overnight IST turnaround.
+- [YouTube & Podcast Editing Cost Calculator](https://sarthakeai.com/tools/editing-cost-calculator): Free interactive calculator comparing solo senior rates, mid-senior freelancers, agencies, DIY founder time, and Opus Clip cleanup hours with zero email gate.
 
 ## Editorial Guides & Playbooks
-- [Video Editing Guides Hub](https://sarthakeai.com/guides): Practical playbooks on hiring, pricing, podcast repurposing, and choosing an editing partner.
-- [How to Hire a YouTube Video Editor](https://sarthakeai.com/guides/how-to-hire-a-youtube-video-editor): Checklist, portfolio audit criteria, paid test edit structure, and red flags from 380+ long-form edits.
-- [Video Editing Pricing & Retainers Guide](https://sarthakeai.com/guides/video-editing-pricing-and-retainers): What drives editing cost and how Paid Test Edits, Per-Project quotes, and Monthly Retainers compare.
-- [How to Turn One 60-Minute Bitcoin Podcast Into 15 X & Shorts Clips](https://sarthakeai.com/guides/repurpose-bitcoin-podcast-into-shorts): Clip mining, 3-second hook restructuring, finance-grade captions, and platform safe zones.
-- [Freelance Video Editor vs Video Editing Agency](https://sarthakeai.com/guides/freelance-video-editor-vs-agency): Honest comparison across consistency, communication, motion craft, and budget fit.
+- [Video Editing Guides Hub](https://sarthakeai.com/guides): Playbooks on hiring, pricing, human podcast clipping, and freelancer vs agency trade-offs.
+- [How to Hire a YouTube Video Editor](https://sarthakeai.com/guides/how-to-hire-a-youtube-video-editor): Portfolio audit checklist, $50 paid test edit structure, and 5 red flags to avoid.
+- [Video Editing Pricing & Retainers Guide](https://sarthakeai.com/guides/video-editing-pricing-and-retainers): Cost drivers and comparing paid test edits, per-video quotes, and 10%-off retainers.
+- [Bitcoin Podcast Clipping vs AI Auto-Clippers](https://sarthakeai.com/guides/repurpose-bitcoin-podcast-into-shorts): Editorial workflow for turning one 60-minute Bitcoin podcast into 15 high-retention X & Shorts clips with human hook editing.
+- [Opus Clip vs Human Editor](https://sarthakeai.com/guides/opus-clip-vs-human-editor): Real monthly cost math including creator cleanup hours, 5 AI auto-clipper failure modes on tech and Bitcoin podcasts, and $50 head-to-head challenge.
+- [Freelance Video Editor vs Video Editing Agency](https://sarthakeai.com/guides/freelance-video-editor-vs-agency): Honest comparison across consistency, turnaround, direct communication, motion craft, and budget fit.
 
 ## Portfolio & Case Studies
-- [Portfolio Home](https://sarthakeai.com/): Overview, selected work reel, client roster, bio, client testimonials, personal tech YouTube channel, buyer FAQs, and contact/booking.
-- [Selected Work Index](https://sarthakeai.com/work): Complete overview of featured video editing case studies.
-- [Short-Form Edits (Swan Bitcoin & Roxom)](https://sarthakeai.com/work/shorts): 16 vertical short-form clips cut from interviews and talks with captions, cutaways, motion graphics, and sound design.
-- [21st Capital Brand Introduction](https://sarthakeai.com/work/21st-capital-introduction): One-minute presenter-led company introduction featuring custom diagrams, layout design, motion graphics, and sound design.
-- [Xiaomi 13 Pro Review (YouTube Long-Form)](https://sarthakeai.com/work/xiaomi-13-pro-review): Hands-on technology review created, paced, and edited for Sarthak EAI's YouTube channel.
-- [Motion & Brand Animation](https://sarthakeai.com/work/motion-brand-animation): Logo and brand motion work for Bitcoin Treasuries, HashrateUp x Swan, and Swan.
-- [21st Capital Interview (Podcast & Interview)](https://sarthakeai.com/work/21st-capital-interview): Conversation-led interview editing with captions, visual layouts, and supporting motion graphics.
+- [Selected Work Index](https://sarthakeai.com/work): Overview of featured client case studies (Swan Bitcoin, Roxom, 21st Capital, Bitcoin Treasuries, HashrateUp x Swan, Sarthak EAI). Note: Simply Bitcoin, BTC Sessions, and Zimo Media are roster/client credits without standalone case-study pages yet.
+- [Swan Bitcoin & Roxom Short-Form Edits](https://sarthakeai.com/work/shorts): 16 vertical short-form clips cut from interviews and talks with captions, cutaways, motion graphics, and sound design.
+- [21st Capital Brand Introduction](https://sarthakeai.com/work/21st-capital-introduction): One-minute presenter-led company intro featuring custom financial diagrams, layout design, 2D motion, and sound design.
+- [Xiaomi 13 Pro YouTube Review](https://sarthakeai.com/work/xiaomi-13-pro-review): Hands-on tech review created, paced, and edited for Sarthak EAI's own YouTube channel.
+- [Bitcoin Treasuries & Swan 2D Motion](https://sarthakeai.com/work/motion-brand-animation): Logo and brand motion animations for Bitcoin Treasuries, HashrateUp x Swan, and Swan Bitcoin.
+- [21st Capital Podcast Interview](https://sarthakeai.com/work/21st-capital-interview): Conversation-led interview editing with multi-speaker layouts, captions, and supporting motion graphics.
 
-## Contact & Booking
+## Contact & Verified Profiles
 - **Email:** work@sarthakeai.com
 - **Book a 30-minute discovery call:** https://calendly.com/sarthakeai/30min
 - **YouTube:** https://www.youtube.com/@sarthakeai
-- **X / Twitter:** https://x.com/sarthakeai
+- **X (Twitter):** https://x.com/sarthakeai
 - **Instagram:** https://www.instagram.com/sarthak.eai
 - **LinkedIn:** https://www.linkedin.com/in/sarthakeai
 - **Upwork:** https://www.upwork.com/freelancers/~01a047caaf8c8ed5b6

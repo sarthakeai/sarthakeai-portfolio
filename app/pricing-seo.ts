@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { findPricingPackage, pricingPackages, RATES, type FinderFormat, type FinderTuple, type PackageSlug, type PricingMode } from "./pricing-data";
+import { buildUnitPriceOffer, PAYMENT_ACCEPTED, PERSON_ID, SITE_URL } from "./schema-entities";
 
 export type CompareTableData = {
   headers: readonly { name: string; sub: string; slug: PackageSlug; featured?: boolean }[];
@@ -49,39 +50,46 @@ export const compareTables: Record<PricingMode, CompareTableData> = {
 };
 
 export const pricingPageSeo = {
-  title: `Video Editing Pricing ($${RATES.testEdit}–$${RATES.longComplex}) & Retainers | Sarthak EAI`,
-  description: `Transparent video editing pricing by Sarthak Sharma: $${RATES.testEdit} paid test edit, $${RATES.shortSingle} Shorts, $${RATES.longStandard}–$${RATES.longComplex} YouTube edits, $${RATES.brandMotionPerMin}/min 2D motion, and -10% monthly retainers.`,
+  title: "Video Editing Pricing: $50-$450 & Retainers | Sarthak EAI",
+  description: "Transparent video editing rates: $50 paid test edit, $60/Short, $300-$450 YouTube & podcast edits, $400/min 2D motion, and 10% off monthly retainers.",
 } as const;
+
+const INDEXABLE_PLAN_SLUGS = new Set<PackageSlug>(["test-edit", "retainer"]);
+
+const PLAN_OG_IMAGES: Partial<Record<PackageSlug, string>> = {
+  "test-edit": "/og/test-edit.png",
+  retainer: "/og/retainer.png",
+};
 
 export const planSeoMap: Record<PackageSlug, { title: string; description: string; serviceType: string }> = {
   "test-edit": {
-    title: `Paid Video Editing Test Edit ($${RATES.testEdit}) | Sarthak Sharma`,
-    description: `Book a $${RATES.testEdit} paid test edit (1 vertical Short or 2-min YouTube sample cut, 1-day delivery, 1080p/4K MP4) to judge pacing, captions & sound on your footage.`,
+    title: "Video Editor Paid Test Edit ($50, 24h) | Sarthak EAI",
+    description: "Book a $50 video editor paid test edit: 1 vertical Short or 2-min YouTube cut in 24 hours with captions, SFX & 4K export. Judge pacing on your footage.",
     serviceType: "Paid Video Editing Test Edit",
   },
   shorts: {
-    title: `Short-Form Video Editing ($${RATES.shortSingle}/Short) | Sarthak Sharma`,
-    description: `Vertical 9:16 video editing for YouTube Shorts, Instagram Reels & X at $${RATES.shortSingle} per Short (1-day delivery, 2 revisions, automatic 10% bulk discount at 5+ clips).`,
+    title: "Vertical Short-Form Edit ($60/Short) | Sarthak EAI",
+    description: "Vertical 9:16 video editing for YouTube Shorts, Instagram Reels & X at $60 per Short (1-day delivery, 2 revisions, 10% off at 5+ clips).",
     serviceType: "Short-Form Video Editing",
   },
   "long-form": {
-    title: `YouTube & Podcast Editing ($${RATES.longStandard}–$${RATES.longComplex}) | Sarthak Sharma`,
-    description: `Full YouTube & podcast video editing: $${RATES.longStandard} Standard talking-head/interview edit or $${RATES.longComplex} Complex motion-heavy breakdown (2–3 days, 2 revisions, 4K MP4).`,
+    title: "YouTube & Podcast Editing ($300-$450) | Sarthak EAI",
+    description: "Full YouTube & podcast video editing: $300 Standard talking-head/interview edit or $450 Complex motion-heavy breakdown (2-3 days, 2 revisions, 4K MP4).",
     serviceType: "YouTube & Podcast Video Editing",
   },
   "brand-motion": {
-    title: `Brand Intro & 2D Motion ($${RATES.brandMotionPerMin}/min) | Sarthak Sharma`,
-    description: `Company introduction videos, product launch edits & custom 2D brand motion graphics at $${RATES.brandMotionPerMin} per finished minute (2–4 day delivery, 2 revisions, 4K MP4).`,
+    title: "Brand Intro & 2D Motion ($400/min) | Sarthak EAI",
+    description: "Company introduction videos, product launch edits & custom 2D brand motion graphics at $400 per finished minute (2-4 day delivery, 2 revisions, 4K MP4).",
     serviceType: "Brand Intro & 2D Motion Graphics",
   },
   "shorts-pack": {
-    title: `Monthly Shorts Editing Pack ($${RATES.shortMonthly}/Short) | Sarthak Sharma`,
-    description: `Monthly Shorts editing retainer: 8–30 vertical Shorts, Reels & X clips/mo at $${RATES.shortMonthly}/Short with unified brand captions and 1-day delivery.`,
+    title: "Monthly Shorts Editing Pack ($54/Short) | Sarthak EAI",
+    description: "Monthly Shorts editing retainer: 12 vertical Shorts, Reels & X clips/mo at $54/Short ($648/mo) with unified brand captions and 1-day delivery.",
     serviceType: "Monthly Short-Form Video Editing Retainer",
   },
   retainer: {
-    title: `YouTube Editing Retainer ($${RATES.retainerStandard * 4}–$${RATES.retainerComplex * 4}/mo) | Sarthak EAI`,
-    description: `Dedicated weekly YouTube & podcast video editor on monthly retainer - 4 episodes/month from $${RATES.retainerStandard * 4}/mo (10% off single rates, reserved weekly slots, 4K MP4).`,
+    title: "YouTube Video Editing Retainer ($1,080/mo) | Sarthak EAI",
+    description: "Dedicated monthly YouTube & podcast editing retainer: 4 episodes/mo from $1,080 ($1,620 complex), 10% off single rates, reserved weekly slots & 4K MP4.",
     serviceType: "Monthly YouTube & Podcast Editing Retainer",
   },
   hybrid: {
@@ -91,26 +99,43 @@ export const planSeoMap: Record<PackageSlug, { title: string; description: strin
   },
 };
 
+const UNIT_TEXT_BY_SLUG: Record<PackageSlug, { unitText: string; billingDuration?: string }> = {
+  "test-edit": { unitText: "sample" },
+  shorts: { unitText: "video" },
+  "long-form": { unitText: "video" },
+  "brand-motion": { unitText: "minute" },
+  "shorts-pack": { unitText: "month", billingDuration: "P1M" },
+  retainer: { unitText: "month", billingDuration: "P1M" },
+  hybrid: { unitText: "month", billingDuration: "P1M" },
+};
+
 export function buildPlanMetadata(slug: PackageSlug): Metadata {
   const seo = planSeoMap[slug];
   const path = `/pricing/${slug}`;
+  const ogImage = PLAN_OG_IMAGES[slug] ?? "/og/pricing.png";
+  const indexable = INDEXABLE_PLAN_SLUGS.has(slug);
   return {
     title: seo.title,
     description: seo.description,
     alternates: { canonical: path },
+    robots: {
+      index: indexable,
+      follow: true,
+      googleBot: { index: indexable, follow: true },
+    },
     openGraph: {
       title: seo.title,
       description: seo.description,
       siteName: "Sarthak EAI",
       url: path,
       type: "website",
-      images: [{ url: "/og/pricing.png", width: 1200, height: 630, alt: seo.title }],
+      images: [{ url: ogImage, width: 1200, height: 630, alt: seo.title }],
     },
     twitter: {
       card: "summary_large_image",
       title: seo.title,
       description: seo.description,
-      images: ["/og/pricing.png"],
+      images: [ogImage],
     },
   };
 }
@@ -118,23 +143,44 @@ export function buildPlanMetadata(slug: PackageSlug): Metadata {
 export function buildPlanStructuredData(slug: PackageSlug) {
   const pkg = findPricingPackage(slug) ?? pricingPackages[0];
   const seo = planSeoMap[slug];
-  const url = `https://sarthakeai.com/pricing/${pkg.slug}`;
+  const url = `${SITE_URL}/pricing/${pkg.slug}`;
+  const unitMeta = UNIT_TEXT_BY_SLUG[pkg.slug];
   const offers = pkg.hasComplexity && pkg.tiers
     ? [
-        { "@type": "Offer", name: pkg.tiers.standard.checkoutName, price: String(pkg.tiers.standard.baseUsd), priceCurrency: "USD", url: `${url}?tier=standard` },
-        { "@type": "Offer", name: pkg.tiers.complex.checkoutName, price: String(pkg.tiers.complex.baseUsd), priceCurrency: "USD", url: `${url}?tier=complex` },
+        buildUnitPriceOffer({
+          name: pkg.tiers.standard.checkoutName,
+          url,
+          price: pkg.tiers.standard.baseUsd,
+          unitText: unitMeta.unitText,
+          billingDuration: unitMeta.billingDuration,
+        }),
+        buildUnitPriceOffer({
+          name: pkg.tiers.complex.checkoutName,
+          url,
+          price: pkg.tiers.complex.baseUsd,
+          unitText: unitMeta.unitText,
+          billingDuration: unitMeta.billingDuration,
+        }),
       ]
     : pkg.baseUsd !== null
-      ? [{ "@type": "Offer", name: pkg.checkoutName, price: String(pkg.baseUsd), priceCurrency: "USD", url }]
-      : [{ "@type": "Offer", name: pkg.checkoutName, url }];
+      ? [
+          buildUnitPriceOffer({
+            name: pkg.checkoutName,
+            url,
+            price: pkg.baseUsd,
+            unitText: unitMeta.unitText,
+            billingDuration: unitMeta.billingDuration,
+          }),
+        ]
+      : [{ "@type": "Offer", name: pkg.checkoutName, url, availability: "https://schema.org/InStock", seller: { "@id": PERSON_ID } }];
 
   return [
     {
       "@context": "https://schema.org",
       "@type": "BreadcrumbList",
       itemListElement: [
-        { "@type": "ListItem", position: 1, name: "Home", item: "https://sarthakeai.com/" },
-        { "@type": "ListItem", position: 2, name: "Pricing", item: "https://sarthakeai.com/pricing" },
+        { "@type": "ListItem", position: 1, name: "Home", item: `${SITE_URL}/` },
+        { "@type": "ListItem", position: 2, name: "Pricing", item: `${SITE_URL}/pricing` },
         { "@type": "ListItem", position: 3, name: pkg.name, item: url },
       ],
     },
@@ -146,8 +192,9 @@ export function buildPlanStructuredData(slug: PackageSlug) {
       serviceType: seo.serviceType,
       description: seo.description,
       url,
-      provider: { "@id": "https://sarthakeai.com/#person" },
+      provider: { "@id": PERSON_ID },
       areaServed: "Worldwide",
+      paymentAccepted: PAYMENT_ACCEPTED,
       offers,
     },
   ];

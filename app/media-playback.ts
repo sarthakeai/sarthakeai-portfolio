@@ -30,4 +30,18 @@ export function stopMediaWithin(container: HTMLElement | null) {
   });
 }
 
+export function getYouTubeId(url?: string) {
+  if (!url) return null;
+  try {
+    const parsed = new URL(url);
+    if (parsed.hostname === "youtu.be") return parsed.pathname.split("/").filter(Boolean)[0] ?? null;
+    if (parsed.hostname.endsWith("youtube.com")) {
+      return parsed.pathname.startsWith("/embed/") ? parsed.pathname.split("/")[2] ?? null : parsed.searchParams.get("v");
+    }
+  } catch {
+    return null;
+  }
+  return null;
+}
+
 export type MediaPlaybackEvent = CustomEvent<PlaybackDetail>;
